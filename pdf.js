@@ -57,7 +57,16 @@
     function need(h) { if (y - h < M) { pages.push([]); y = H - M; } }
     blocks.forEach(function (b) {
       if (b.style === 'gap') { y -= 8; return; }
-      if (b.style === 'rule') { need(10); page().push('0.05 0.42 0.28 rg ' + M + ' ' + (y - 4).toFixed(1) + ' ' + MAXW + ' 2.2 re f'); y -= 14; return; }
+      if (b.style === 'logo') {
+        need(48); var top = y;
+        page().push('0.043 0.447 0.522 rg ' + M + ' ' + (top - 36) + ' 26 34 re f');
+        page().push('1 1 1 rg ' + (M + 5) + ' ' + (top - 36) + ' 16 28 re f');
+        page().push('1 0.541 0.357 rg ' + (M + 16) + ' ' + (top - 24) + ' 3 3 re f');
+        page().push('0.05 0.17 0.2 rg BT /F2 22 Tf ' + (M + 36) + ' ' + (top - 20) + ' Td (' + bytes(b.text || '') + ') Tj ET');
+        if (b.sub) page().push('0.28 0.38 0.42 rg BT /F1 10.5 Tf ' + (M + 36) + ' ' + (top - 34) + ' Td (' + bytes(b.sub) + ') Tj ET');
+        y -= 46; return;
+      }
+      if (b.style === 'rule') { need(10); page().push('0.043 0.447 0.522 rg ' + M + ' ' + (y - 4).toFixed(1) + ' ' + MAXW + ' 2.2 re f'); y -= 14; return; }
       var s = STYLE[b.style] || STYLE.p, lh = s.size * s.lead;
       y -= s.before;
       wrap(b.text, s.size, s.bold).forEach(function (line) {

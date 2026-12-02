@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Tell your story once. Find the loan, guarantee or grant your small business can get, and where to go for it.">
-<meta name="theme-color" content="#0c6b47">
+<meta name="description" content="One door, open to everyone. Tell your story once and find the loan, guarantee or grant your small business can get.">
+<meta name="theme-color" content="#121212">
 <link rel="manifest" href="manifest.webmanifest">
 <title>OneDoor</title>
 <style>
@@ -35,10 +35,11 @@ h2 { font-size: 1.45rem; font-weight: 700 }
 h2:focus { outline: none }
 h3 { font-size: 1.12rem; font-weight: 700 }
 p { margin: 0 }
-.top { display: flex; flex-direction: column; gap: 8px }
+.wrap > .top { display: flex; flex-direction: column; gap: 8px }
 .brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--display); font-weight: 700 }
-.brand small { font: 600 .9rem var(--body); color: var(--muted) }
-.track { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden }
+.logo { display: inline-flex; align-items: center; gap: 8px; font-size: 1.25rem }
+.eyebrow { font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--brand) }
+.x-track { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden }
 .track i { display: block; height: 100%; width: 33%; background: linear-gradient(90deg, var(--brand) 0 85%, var(--gold) 85% 100%); border-radius: 4px }
 @media (prefers-reduced-motion: no-preference) { .track i { transition: width .25s } }
 .lede { color: var(--muted) }
@@ -72,7 +73,7 @@ label.check input { width: 26px; height: 26px; accent-color: var(--brand); flex:
 .paper { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--line) }
 .paper label { font-weight: 600 }
 .card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px }
-.hero-card { background: var(--brand); color: var(--brand-ink); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px }
+.hero-card { background: var(--hero-bg); color: var(--hero-ink); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px }
 .hero-card .sub { color: inherit; opacity: .85; margin: 0 }
 .hero-card p.big { font: 700 1.3rem/1.25 var(--display) }
 details.match { background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px }
@@ -111,127 +112,210 @@ footer { border-top: 1px solid var(--line); padding-top: 14px; font-size: .92rem
 details.boxed { background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 0 16px }
 details.boxed[open] { padding-bottom: 16px }
 .actions .primary { grid-column: 1 / -1 }
+:root { --hero-bg: var(--brand); --hero-ink: var(--brand-ink) }
+:root[data-look="island"] { --bg: #fffdf4; --surface: #ffffff; --ink: #121212; --muted: #4a4a40; --line: #e4dfc8; --brand: #00843d; --brand-ink: #ffffff; --gold: #fed100; --tint: #f3f0d8; --hero-bg: #121212; --hero-ink: #fed100; }
+@media (prefers-color-scheme: dark) { :root[data-look="island"]:not([data-theme="light"]) { --bg: #0f0f0c; --surface: #1b1b16; --ink: #f5f2e3; --muted: #b5b09a; --line: #33312a; --brand: #2fbf71; --brand-ink: #06200f; --gold: #fed100; --tint: #24231c; --hero-bg: #fed100; --hero-ink: #121212; color-scheme: dark } }
+:root[data-look="island"][data-theme="dark"] { --bg: #0f0f0c; --surface: #1b1b16; --ink: #f5f2e3; --muted: #b5b09a; --line: #33312a; --brand: #2fbf71; --brand-ink: #06200f; --gold: #fed100; --tint: #24231c; --hero-bg: #fed100; --hero-ink: #121212; color-scheme: dark }
+:root[data-look="reef"] { --bg: #f2f9f9; --surface: #ffffff; --ink: #0d2b33; --muted: #47626a; --line: #cfe2e4; --brand: #0b7285; --brand-ink: #ffffff; --gold: #ff8a5b; --tint: #e0f1f3; --hero-bg: #0b7285; --hero-ink: #ffffff; }
+@media (prefers-color-scheme: dark) { :root[data-look="reef"]:not([data-theme="light"]) { --bg: #0a1a1f; --surface: #11272e; --ink: #e6f4f6; --muted: #9fbcc2; --line: #20404a; --brand: #4cc9d8; --brand-ink: #052228; --gold: #ff8a5b; --tint: #16323a; --hero-bg: #4cc9d8; --hero-ink: #052228; color-scheme: dark } }
+:root[data-look="reef"][data-theme="dark"] { --bg: #0a1a1f; --surface: #11272e; --ink: #e6f4f6; --muted: #9fbcc2; --line: #20404a; --brand: #4cc9d8; --brand-ink: #052228; --gold: #ff8a5b; --tint: #16323a; --hero-bg: #4cc9d8; --hero-ink: #052228; color-scheme: dark }
+:root[data-look="sunrise"] { --bg: #fff7ef; --surface: #ffffff; --ink: #2a1a12; --muted: #6b5446; --line: #f0dccb; --brand: #c2410c; --brand-ink: #ffffff; --gold: #f5b301; --tint: #fde8d6; --hero-bg: #c2410c; --hero-ink: #ffffff; }
+@media (prefers-color-scheme: dark) { :root[data-look="sunrise"]:not([data-theme="light"]) { --bg: #1a120d; --surface: #261a13; --ink: #fbeee4; --muted: #c9ad9b; --line: #40291c; --brand: #ff8a4c; --brand-ink: #2a1205; --gold: #f5b301; --tint: #33221a; --hero-bg: #ff8a4c; --hero-ink: #2a1205; color-scheme: dark } }
+:root[data-look="sunrise"][data-theme="dark"] { --bg: #1a120d; --surface: #261a13; --ink: #fbeee4; --muted: #c9ad9b; --line: #40291c; --brand: #ff8a4c; --brand-ink: #2a1205; --gold: #f5b301; --tint: #33221a; --hero-bg: #ff8a4c; --hero-ink: #2a1205; color-scheme: dark }
+.wrap > .top { background: var(--hero-bg); color: var(--hero-ink); border-radius: 20px; padding: 16px; gap: 12px }
+.wrap > .top .langsel { background: var(--surface); color: var(--ink) }
+.wrap { max-width: 760px }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px }
+.tile { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px; min-height: 88px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; text-align: left }
+.tile b { font-family: var(--display); font-size: 1.05rem }
+.tile span { font-weight: 400; font-size: .9rem; color: var(--muted) }
+.tile:first-child { background: var(--gold); border-color: var(--gold); color: #2a1205 }
+.tile:first-child span { color: #2a1205 }
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px }
+.tabs button { background: transparent; color: var(--hero-ink); border-color: var(--hero-ink); border-radius: 999px; min-height: 44px; padding: 8px 6px; font-size: .95rem }
+.tabs button[aria-pressed="true"] { background: var(--bg); color: var(--ink); border-color: var(--bg) }
+#progress { display: flex; flex-direction: column; gap: 6px }
+#progress small { font: 600 .85rem var(--body); color: var(--hero-ink) }
+.dots { display: flex; gap: 5px }
+.dots i { flex: 1; height: 6px; border-radius: 3px; background: var(--hero-ink); opacity: .28 }
+.dots i.done { opacity: 1 }
+.dots i.now { opacity: 1 }
+.dots i.now { background: var(--gold) }
+.hero-card .big { font-size: 1.5rem }
+.news time, .news .src { font-size: .88rem; color: var(--muted) }
+.news h3 { font-size: 1.08rem }
+.res { display: flex; flex-direction: column; gap: 4px }
+.res .for { font-weight: 700; font-family: var(--display); font-size: 1.08rem }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand"><span id="appName">OneDoor</span>
-      <span class="row"><small id="progText"></small><select id="lang" class="langsel"></select></span></div>
-    <div class="track" aria-hidden="true"><i id="progBar"></i></div>
+    <div class="brand">
+      <span class="logo"><svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="29" rx="4" fill="var(--hero-ink)"/><rect x="6" y="6" width="14" height="24.5" rx="2" fill="var(--hero-bg)"/><circle cx="16.5" cy="18.5" r="1.8" fill="var(--gold)"/></svg><span id="appName">OneDoor</span></span>
+      <span class="row"><select id="look" class="langsel" aria-label="Colour"></select><select id="lang" class="langsel"></select></span>
+    </div>
+    <div class="tabs" id="tabs">
+      <button type="button" data-tab="find" aria-pressed="true" data-t="tab.find"></button>
+      <button type="button" data-tab="news" aria-pressed="false" data-t="tab.news"></button>
+      <button type="button" data-tab="help" aria-pressed="false" data-t="tab.help"></button>
+    </div>
+    <div id="progress"><small id="progText"></small><div class="dots" id="dots" aria-hidden="true"></div></div>
     <div class="banner" id="helperBar" hidden><span id="helperText"></span></div>
   </div>
 
-  <section id="st1">
-    <div class="stack" id="hero">
-      <h1 data-t="tagline">Tell your story once. Find the door.</h1>
-      <p class="lede" id="lede"></p>
-    </div>
-    <h2 data-t="s1.title"></h2>
-    <div class="banner" id="banner"><span id="bannerText"></span><button class="ghost" id="forgetBtn" type="button" data-t="banner.forget" hidden></button></div>
-    <label for="story"><span data-t="s1.label"></span>
-      <textarea id="story"></textarea>
-    </label>
-    <button class="ghost wide" id="speakBtn" type="button" hidden></button>
-    <p class="note" id="micStatus" role="status"></p>
-    <div>
-      <p class="sub" data-t="s1.examples"></p>
-      <div class="row" id="examples"></div>
-    </div>
-    <details class="more">
-      <summary data-t="s1.more"></summary>
-      <div>
-        <div class="stack" id="openBox" hidden>
-          <label for="openId"><span data-t="open.title"></span><input type="text" id="openId" autocapitalize="characters" autocomplete="off" placeholder="OD-XXXX-XXXX"></label>
-          <button class="ghost wide" id="openBtn" type="button" data-t="open.button"></button>
-          <p class="note" id="openStatus" role="status"></p>
+  <div id="viewFind">
+    <section id="st1">
+      <div class="stack" id="hero">
+        <p class="eyebrow" data-t="themeLine"></p>
+        <h1 data-t="tagline">Tell your story once. Find the door.</h1>
+        <p class="lede" id="lede"></p>
+        <div class="tiles">
+          <button type="button" class="tile" id="tileStart"><b data-t="tile.start"></b><span data-t="tile.startNote"></span></button>
+          <button type="button" class="tile" id="tileNews"><b data-t="tab.news"></b><span data-t="tile.newsNote"></span></button>
+          <button type="button" class="tile" id="tileHelp"><b data-t="tab.help"></b><span data-t="tile.helpNote"></span></button>
+          <button type="button" class="tile" id="tileOpen" hidden><b data-t="open.title"></b><span data-t="tile.openNote"></span></button>
         </div>
-        <label class="check" for="helper"><input type="checkbox" id="helper"><span data-t="s1.helper"></span></label>
-        <button class="ghost wide" id="clearBtn" type="button" data-t="s1.clear"></button>
       </div>
-    </details>
-  </section>
+      <h2 data-t="s1.title"></h2>
+      <div class="banner" id="banner"><span id="bannerText"></span><button class="ghost" id="forgetBtn" type="button" data-t="banner.forget" hidden></button></div>
+      <label for="story"><span data-t="s1.label"></span>
+        <textarea id="story"></textarea>
+      </label>
+      <button class="ghost wide" id="speakBtn" type="button" hidden></button>
+      <p class="note" id="micStatus" role="status"></p>
+      <div>
+        <p class="sub" data-t="s1.examples"></p>
+        <div class="row" id="examples"></div>
+      </div>
+      <details class="more">
+        <summary data-t="s1.more"></summary>
+        <div>
+          <div class="stack" id="openBox" hidden>
+            <label for="openId"><span data-t="open.title"></span><input type="text" id="openId" autocapitalize="characters" autocomplete="off" placeholder="OD-XXXX-XXXX"></label>
+            <button class="ghost wide" id="openBtn" type="button" data-t="open.button"></button>
+            <p class="note" id="openStatus" role="status"></p>
+          </div>
+          <label class="check" for="helper"><input type="checkbox" id="helper"><span data-t="s1.helper"></span></label>
+          <button class="ghost wide" id="clearBtn" type="button" data-t="s1.clear"></button>
+        </div>
+      </details>
+    </section>
 
-  <section id="st2" hidden>
-    <h2 data-t="s2.title"></h2>
-    <p class="note" id="readStatus" role="status"></p>
-    <div class="grid" id="fields"></div>
-  </section>
+    <section id="st2" hidden>
+      <h2 data-t="s2.title"></h2>
+      <p class="note" id="readStatus" role="status"></p>
+      <div class="grid" id="fieldsA"></div>
+    </section>
 
-  <section id="st3" hidden>
-    <h2 data-t="s3.title"></h2>
-    <div class="hero-card"><p class="sub" data-t="s3.nextStep"></p><p class="big" id="nextStepText"></p></div>
-    <p class="note" id="matchSummary"></p>
-    <h3 id="loanHead" data-t="s3.loans"></h3>
-    <div class="stack" id="matches"></div>
-    <div id="grantBlock" class="stack">
-      <h3 data-t="s3.grants"></h3>
+    <section id="st2b" hidden>
+      <h2 data-t="s2b.title"></h2>
+      <p class="note" data-t="s2.hint"></p>
+      <div class="grid" id="fieldsB"></div>
+    </section>
+
+    <section id="st3" hidden>
+      <h2 data-t="s3.title"></h2>
+      <div class="hero-card"><p class="sub" data-t="s3.nextStep"></p><p class="big" id="nextStepText"></p></div>
+      <p class="note" id="matchSummary"></p>
+      <div class="stack" id="topMatch"></div>
+    </section>
+
+    <section id="st4" hidden>
+      <h2 data-t="s3.grants"></h2>
       <p class="note" id="grantsNote"></p>
       <div class="stack" id="grants"></div>
-    </div>
-    <div class="card" id="reliefBlock" hidden>
-      <h3 data-t="s3.relief"></h3>
-      <p id="reliefText"></p>
-    </div>
-    <details class="more boxed" id="papersBox">
-      <summary data-t="papers.title"></summary>
-      <div>
-        <p class="note" data-t="papers.note"></p>
-        <div id="papers"></div>
-        <div class="card" id="vouchBox" hidden>
-          <h3 data-t="vouch.title"></h3>
-          <p class="note" data-t="vouch.note"></p>
-          <div class="grid">
-            <label for="v1name"><span data-t="vouch.name1"></span><input type="text" id="v1name" autocomplete="off"></label>
-            <label for="v1role"><span data-t="vouch.role"></span><select id="v1role"></select></label>
-            <label for="v2name"><span data-t="vouch.name2"></span><input type="text" id="v2name" autocomplete="off"></label>
-            <label for="v2role"><span data-t="vouch.role"></span><select id="v2role"></select></label>
-          </div>
-          <p class="caution" id="vouchNote"></p>
-          <div><p class="sub" data-t="vouch.replace"></p><ul id="replace"></ul></div>
+      <div class="card" id="reliefBlock" hidden>
+        <h3 data-t="s3.relief"></h3>
+        <p id="reliefText"></p>
+      </div>
+    </section>
+
+    <section id="st5" hidden>
+      <h2 data-t="s5.title"></h2>
+      <div class="stack" id="matches"></div>
+    </section>
+
+    <section id="st6" hidden>
+      <h2 data-t="papers.title"></h2>
+      <p class="note" data-t="papers.note"></p>
+      <div id="papers"></div>
+      <div class="card" id="vouchBox" hidden>
+        <h3 data-t="vouch.title"></h3>
+        <p class="note" data-t="vouch.note"></p>
+        <div class="grid">
+          <label for="v1name"><span data-t="vouch.name1"></span><input type="text" id="v1name" autocomplete="off"></label>
+          <label for="v1role"><span data-t="vouch.role"></span><select id="v1role"></select></label>
+          <label for="v2name"><span data-t="vouch.name2"></span><input type="text" id="v2name" autocomplete="off"></label>
+          <label for="v2role"><span data-t="vouch.role"></span><select id="v2role"></select></label>
         </div>
+        <p class="caution" id="vouchNote"></p>
+        <div><p class="sub" data-t="vouch.replace"></p><ul id="replace"></ul></div>
       </div>
-    </details>
-    <div class="card" id="saveCard" hidden>
-      <h3 data-t="save.title"></h3>
-      <p class="note" data-t="save.note"></p>
-      <div class="grid">
-        <label for="cName"><span data-t="save.name"></span><input type="text" id="cName" autocomplete="name" required></label>
-        <label for="cPhone"><span data-t="save.phone"></span><input type="text" id="cPhone" inputmode="tel" autocomplete="tel" required></label>
+    </section>
+
+    <section id="st7" hidden>
+      <h2 data-t="take.title"></h2>
+      <div class="script">
+        <p class="sub" data-t="take.say"></p>
+        <blockquote id="scriptText"></blockquote>
+        <div class="actions">
+          <button class="primary" id="listenBtn" type="button" hidden></button>
+          <a class="btn ghost" id="waLink" target="_blank" rel="noopener" href="https://wa.me/" data-t="take.whatsapp"></a>
+          <button class="ghost" id="pdfBtn" type="button" data-t="take.pdf"></button>
+          <button class="ghost" id="copyBtn" type="button" data-t="take.copy"></button>
+          <button class="ghost" id="saveBtn" type="button" data-t="take.save"></button>
+          <button class="ghost" id="fileBtn" type="button" data-t="take.file"></button>
+        </div>
+        <p class="note" id="copyStatus" role="status"></p>
       </div>
-      <label class="check" for="consent"><input type="checkbox" id="consent"><span data-t="save.consent"></span></label>
-      <button class="primary wide" id="sendBtn" type="button"></button>
-      <p class="idline" id="saveStatus" role="status"></p>
-    </div>
-    <h3 data-t="take.title"></h3>
-    <div class="script">
-      <p class="sub" data-t="take.say"></p>
-      <blockquote id="scriptText"></blockquote>
-      <div class="actions">
-        <button class="primary" id="listenBtn" type="button" hidden></button>
-        <a class="btn ghost" id="waLink" target="_blank" rel="noopener" href="https://wa.me/" data-t="take.whatsapp"></a>
-        <button class="ghost" id="saveBtn" type="button" data-t="take.save"></button>
-        <button class="ghost" id="copyBtn" type="button" data-t="take.copy"></button>
-        <button class="ghost" id="fileBtn" type="button" data-t="take.file"></button>
-        <button class="ghost" id="pdfBtn" type="button" data-t="take.pdf"></button>
+      <div class="card">
+        <h3 data-t="take.bring"></h3>
+        <ul id="bring"></ul>
+        <p class="note" id="docsNote"></p>
       </div>
-      <p class="note" id="copyStatus" role="status"></p>
-    </div>
-    <div class="card">
-      <h3 data-t="take.bring"></h3>
-      <ul id="bring"></ul>
-      <p class="note" id="docsNote"></p>
-    </div>
-    <footer>
-      <p><strong data-t="foot.fee"></strong></p>
-      <p id="pilot"></p>
-      <p data-t="foot.content"></p>
-      <p id="sources"></p>
-    </footer>
-  </section>
+    </section>
+
+    <section id="st8" hidden>
+      <h2 data-t="save.title"></h2>
+      <div class="card" id="saveCard">
+        <p class="note" data-t="save.note"></p>
+        <div class="grid">
+          <label for="cName"><span data-t="save.name"></span><input type="text" id="cName" autocomplete="name" required></label>
+          <label for="cPhone"><span data-t="save.phone"></span><input type="text" id="cPhone" inputmode="tel" autocomplete="tel" required></label>
+        </div>
+        <label class="check" for="consent"><input type="checkbox" id="consent"><span data-t="save.consent"></span></label>
+        <button class="primary wide" id="sendBtn" type="button"></button>
+        <p class="idline" id="saveStatus" role="status"></p>
+      </div>
+    </section>
+  </div>
+
+  <div id="viewNews" hidden>
+    <section>
+      <h2 data-t="news.title"></h2>
+      <p class="note" id="newsNote"></p>
+      <div class="stack" id="news"></div>
+      <div class="card"><h3 data-t="news.more"></h3><p id="newsLinks"></p></div>
+    </section>
+  </div>
+
+  <div id="viewHelp" hidden>
+    <section>
+      <h2 data-t="help.title"></h2>
+      <p class="note" data-t="help.note"></p>
+      <div class="stack" id="resources"></div>
+      <footer>
+        <p><strong data-t="foot.fee"></strong></p>
+        <p id="pilot"></p>
+        <p data-t="foot.content"></p>
+        <p id="sources"></p>
+      </footer>
+    </section>
+  </div>
 </div>
 
-<div class="nav"><div>
+<div class="nav" id="nav"><div>
   <button class="ghost" id="backBtn" type="button" data-t="nav.back" hidden></button>
   <button class="primary" id="fwdBtn" type="button"></button>
 </div></div>

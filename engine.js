@@ -160,7 +160,7 @@
     meta = meta || {};
     var F = fields(country, t), D = [];
     var add = function (style, text) { D.push({ style: style, text: text }); };
-    add('h1', t('appName') + ': ' + t('pdf.title')); add('rule');
+    D.push({ style: 'logo', text: t('appName'), sub: t('themeLine') }); add('rule'); add('h2', t('pdf.title'));
     add('b', t('pdf.id') + ': ' + (meta.id || t('pdf.notSaved')));
     add('p', t('pdf.date') + ': ' + (meta.date || new Date().toISOString().slice(0, 10)));
     add('h2', t('pdf.applicant'));

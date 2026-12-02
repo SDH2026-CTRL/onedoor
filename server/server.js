@@ -134,7 +134,7 @@ const server = http.createServer(async (req, res) => {
   try {
     if (req.method === 'OPTIONS') return send(res, 204, '');
     if (p === '/' || p === '/index.html') return send(res, 200, fs.readFileSync(path.join(ROOT, 'index.html')), TYPES['.html']);
-    if (p === '/config.js') return send(res, 200, "window.ONEDOOR_CONFIG = { country: '" + (process.env.COUNTRY || 'jamaica') + "', readerEndpoint: '', apiBase: '/api' };", TYPES['.js']);
+    if (p === '/config.js') return send(res, 200, "window.ONEDOOR_CONFIG = { country: '" + (process.env.COUNTRY || 'jamaica') + "', readerEndpoint: '', look: 'reef', apiBase: '/api' };", TYPES['.js']);
     if (p === '/staff') return send(res, 200, fs.readFileSync(path.join(__dirname, 'staff.html')), TYPES['.html']);
     if (req.method === 'GET' && STATIC.test(p)) {
       const f = path.join(ROOT, p); if (!fs.existsSync(f)) return send(res, 404, { error: 'Not found' });

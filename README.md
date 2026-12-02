@@ -76,6 +76,10 @@ onedoor/
   LICENSE                 MIT
 ```
 
+## Screens, colours, news and resources
+
+The app shows one thing per screen, like a slideshow, with Back and Next at the bottom. Three tabs sit in the header: Find money, News and Help. News and Help are filled from the country file (`news`, `newsLinks`, `resources`), so each country supplies its own. There are three colour looks, Reef (the default), Island and Sunrise, chosen with the selector in the header or `look` in `config.js`.
+
 ## The application as a PDF
 
 On the last screen, "PDF" saves the whole application as a PDF file: the applicant, the nine details, their story, lost papers and who is vouching, the next step, matched programmes, what to say at the bank and papers to bring. It is made on the phone by `pdf.js`, a small PDF writer with no dependencies, so it works offline. Bank staff get the same PDF for any saved application from the staff screen.

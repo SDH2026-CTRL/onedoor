@@ -949,5 +949,116 @@
       "DBJ loans",
       "https://dbankjm.com/loan-products/"
     ]
+  ],
+  "themeNote": "",
+  "news": [
+    {
+      "date": "16 November 2026",
+      "tag": "Closed",
+      "title": "The Ministry's MSME Restoration Grant has closed to new applications",
+      "text": "It was open from 6 October. Ask the Ministry whether a new round is planned.",
+      "source": "Ministry of Industry, Investment and Commerce",
+      "url": "https://melissabizrelief.miic.gov.jm/?page_id=199"
+    },
+    {
+      "date": "26 September 2026",
+      "tag": "Cash grant",
+      "title": "1,600 farmers, fishers and small operators to share J$192 million",
+      "text": "About J$120,000 each, through the Jamaica Red Cross. The people were chosen in advance.",
+      "source": "JIS",
+      "url": "https://jis.gov.jm/1600-farmers-fishers-small-business-operators-to-receive-192-million-cash-grant/"
+    },
+    {
+      "date": "24 September 2026",
+      "tag": "Grants",
+      "title": "Grants help 10 Treasure Beach businesses reopen",
+      "text": "Blue Mahoe Charitable Foundation and BREDS gave grants with no conditions. More rounds are planned.",
+      "source": "The Gleaner",
+      "url": "https://jamaica-gleaner.com/article/news/20260924/grants-help-10-treasure-beach-businesses-reopen-after-melissa"
+    },
+    {
+      "date": "3 July 2026",
+      "tag": "Loans",
+      "title": "JMMB joins DBJ's M5 recovery programme",
+      "text": "More lenders now offer the recovery loan: up to J$50 million at about 8% fixed.",
+      "source": "JMMB",
+      "url": "https://jm.jmmb.com/node/3066"
+    },
+    {
+      "date": "31 March 2026",
+      "tag": "Loans",
+      "title": "JN Bank and other lenders partner with DBJ on recovery loans",
+      "text": "JN Bank, First Global Bank, Sagicor Bank and EXIM Bank signed on to the M5 programme.",
+      "source": "JN Bank",
+      "url": "https://www.jnbank.com/jn-among-afis-partnering-with-the-dbj-to-hasten-msme-recovery-from-melissa/"
+    },
+    {
+      "date": "28 November 2025",
+      "tag": "Loans",
+      "title": "DBJ launches a J$10 billion business recovery programme",
+      "text": "For businesses hit by Hurricane Melissa: easing old loans, day-to-day cash and rebuilding.",
+      "source": "JIS",
+      "url": "https://jis.gov.jm/dbj-launches-10-billion-business-recovery-programme/"
+    }
+  ],
+  "newsLinks": [
+    [
+      "Jamaica Information Service",
+      "https://jis.gov.jm/"
+    ],
+    [
+      "Development Bank of Jamaica",
+      "https://dbankjm.com/"
+    ]
+  ],
+  "resources": [
+    {
+      "for": "Loans and guarantees for your business",
+      "name": "Development Bank of Jamaica (DBJ)",
+      "how": "DBJ lends through banks and credit unions. Its site lists every programme.",
+      "url": "https://dbankjm.com/"
+    },
+    {
+      "for": "Starting, registering or planning a business",
+      "name": "Jamaica Business Development Corporation (JBDC)",
+      "how": "Help to register, plan and rebuild a small business.",
+      "url": "https://www.jbdc.net/"
+    },
+    {
+      "for": "Hurricane grants for small businesses",
+      "name": "Ministry of Industry, Investment and Commerce",
+      "how": "Call (658) 207-6791 or (658) 207-6176 to ask about the next grant round.",
+      "url": "https://melissabizrelief.miic.gov.jm/"
+    },
+    {
+      "for": "A lost TRN card",
+      "name": "Tax Administration Jamaica",
+      "how": "Visit any tax office to replace it.",
+      "url": "https://www.jamaicatax.gov.jm/"
+    },
+    {
+      "for": "Lost business registration papers",
+      "name": "Companies Office of Jamaica",
+      "how": "Ask for a copy of your registration.",
+      "url": "https://www.orcjamaica.com/"
+    },
+    {
+      "for": "A lost land title",
+      "name": "National Land Agency",
+      "how": "Ask how to replace a title.",
+      "url": "https://www.nla.gov.jm/"
+    },
+    {
+      "for": "Farmers and fishers",
+      "name": "RADA",
+      "how": "Your extension officer knows which support lists you are on.",
+      "url": "https://www.rada.gov.jm/"
+    },
+    {
+      "for": "Relief for you and your family",
+      "name": "Ministry of Labour and Social Security",
+      "how": "Ask at your parish office about relief for individuals.",
+      "url": "https://www.mlss.gov.jm/"
+    }
   ]
 }
