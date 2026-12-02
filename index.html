@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Tell your story once. Find the loan, guarantee or grant your small business can get, and where to go for it.">
+<meta name="theme-color" content="#0c6b47">
+<link rel="manifest" href="manifest.webmanifest">
+<title>OneDoor</title>
+<style>
+:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}
+/* Layout: a three-step phone wizard (story, details, your door) with a fixed Back/Next bar; one question group per screen. System fonts, no images, so it loads on weak mobile data. */
+:root {
+  --bg: #f5f8f4; --surface: #ffffff; --ink: #10261d; --muted: #4c5f56; --line: #d3ddd5;
+  --brand: #0c6b47; --brand-ink: #ffffff; --gold: #f2c230;
+  --tint: #e6f1ea; --warn-bg: #fdf3d3; --warn-ink: #5c4500;
+  --display: "Avenir Next", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1713; --surface: #15231d; --ink: #e8f1ec; --muted: #a9bbb1; --line: #2a3d34;
+  --brand: #3fbf8a; --brand-ink: #06231a; --gold: #f2c230;
+  --tint: #1b2f27; --warn-bg: #3a2f0c; --warn-ink: #f6e2a0; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1713; --surface: #15231d; --ink: #e8f1ec; --muted: #a9bbb1; --line: #2a3d34;
+  --brand: #3fbf8a; --brand-ink: #06231a; --gold: #f2c230;
+  --tint: #1b2f27; --warn-bg: #3a2f0c; --warn-ink: #f6e2a0; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 17px/1.5 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 120px }
+.wrap { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15 }
+h1 { font-size: clamp(1.6rem, 6.5vw, 2.1rem); font-weight: 700 }
+h2 { font-size: 1.45rem; font-weight: 700 }
+h2:focus { outline: none }
+h3 { font-size: 1.12rem; font-weight: 700 }
+p { margin: 0 }
+.top { display: flex; flex-direction: column; gap: 8px }
+.brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--display); font-weight: 700 }
+.brand small { font: 600 .9rem var(--body); color: var(--muted) }
+.track { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden }
+.track i { display: block; height: 100%; width: 33%; background: linear-gradient(90deg, var(--brand) 0 85%, var(--gold) 85% 100%); border-radius: 4px }
+@media (prefers-reduced-motion: no-preference) { .track i { transition: width .25s } }
+.lede { color: var(--muted) }
+section { display: flex; flex-direction: column; gap: 16px }
+.stack { display: flex; flex-direction: column; gap: 12px }
+textarea, select, input[type=text] { font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; width: 100%; padding: 13px; min-height: 50px }
+textarea { min-height: 170px; resize: vertical }
+textarea:focus-visible, select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+button, .btn { font: 600 1rem var(--body); border-radius: 12px; border: 1.5px solid transparent; padding: 13px 18px; min-height: 50px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center }
+.primary { background: var(--brand); color: var(--brand-ink) }
+.ghost { background: var(--surface); color: var(--ink); border-color: var(--line) }
+.chip { background: var(--tint); color: var(--ink); padding: 9px 14px; min-height: 44px; border-radius: 999px; font-weight: 500 }
+.wide { width: 100% }
+.note { font-size: .95rem; color: var(--muted) }
+.sub { font-size: .85rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 6px }
+.banner { background: var(--warn-bg); color: var(--warn-ink); border-radius: 12px; padding: 11px 14px; font-size: .95rem; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between }
+.banner button { padding: 6px 12px; min-height: 40px; font-size: .9rem }
+.caution { color: var(--warn-ink); background: var(--warn-bg); border-radius: 12px; padding: 11px 14px; font-size: .97rem }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 1rem; font-weight: 600; min-width: 0 }
+label select, label textarea, label input { font-weight: 400 }
+label.unset select { border-color: var(--gold); border-width: 2px }
+label small.need { display: none; font-size: .85rem; font-weight: 500; color: var(--muted) }
+label.unset small.need { display: block }
+.seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px }
+.seg button { background: var(--surface); color: var(--ink); border-color: var(--line) }
+.seg button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand) }
+label.check { flex-direction: row; align-items: center; gap: 10px }
+label.check input { width: 26px; height: 26px; accent-color: var(--brand); flex: none; min-height: 0 }
+.paper { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--line) }
+.paper label { font-weight: 600 }
+.card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px }
+.hero-card { background: var(--brand); color: var(--brand-ink); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px }
+.hero-card .sub { color: inherit; opacity: .85; margin: 0 }
+.hero-card p.big { font: 700 1.3rem/1.25 var(--display) }
+details.match { background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px }
+details.match.top { border-color: var(--brand); border-width: 2.5px }
+details.match > summary { list-style: none; cursor: pointer; padding: 16px; display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; min-height: 50px }
+details.match > summary::-webkit-details-marker { display: none }
+details.match > summary::after { content: attr(data-show); grid-column: 2; grid-row: 1 / span 2; font: 600 .9rem var(--body); color: var(--brand); border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 12px }
+details.match[open] > summary::after { content: attr(data-hide) }
+details.match > summary h3 { grid-column: 1 }
+details.match > summary .pill { grid-column: 1; justify-self: start }
+.body { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 14px }
+.pill { font-size: .8rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px }
+.pill.strong { background: var(--brand); color: var(--brand-ink) }
+.pill.possible, .pill.grant { background: var(--warn-bg); color: var(--warn-ink) }
+.terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 0 }
+.terms dt { font-size: .82rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600 }
+.terms dd { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums }
+ul { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 6px }
+.go { background: var(--tint); border-radius: 12px; padding: 12px 14px }
+.go, .body p, blockquote, .hero-card p { overflow-wrap: anywhere }
+a { color: var(--brand) }
+.script { background: var(--surface); border: 1.5px dashed var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 14px }
+.script blockquote { margin: 0; font-size: 1.1rem; line-height: 1.5 }
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+details.more > summary { cursor: pointer; font-weight: 600; padding: 12px 0; min-height: 48px; color: var(--brand) }
+details.more > div { display: flex; flex-direction: column; gap: 12px; padding-top: 4px }
+footer { border-top: 1px solid var(--line); padding-top: 14px; font-size: .92rem; color: var(--muted); display: flex; flex-direction: column; gap: 8px }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--surface); border-top: 1px solid var(--line);
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)) }
+.nav > div { max-width: 640px; margin: 0 auto; display: flex; gap: 10px }
+.nav .primary { flex: 1 }
+.langsel { width: auto; min-height: 40px; padding: 6px 10px; font-size: .9rem }
+.brand .row { gap: 8px; flex-wrap: nowrap }
+details.boxed { background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 0 16px }
+details.boxed[open] { padding-bottom: 16px }
+.actions .primary { grid-column: 1 / -1 }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span id="appName">OneDoor</span>
+      <span class="row"><small id="progText"></small><select id="lang" class="langsel"></select></span></div>
+    <div class="track" aria-hidden="true"><i id="progBar"></i></div>
+    <div class="banner" id="helperBar" hidden><span id="helperText"></span></div>
+  </div>
+
+  <section id="st1">
+    <div class="stack" id="hero">
+      <h1 data-t="tagline">Tell your story once. Find the door.</h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <h2 data-t="s1.title"></h2>
+    <div class="banner" id="banner"><span id="bannerText"></span><button class="ghost" id="forgetBtn" type="button" data-t="banner.forget" hidden></button></div>
+    <label for="story"><span data-t="s1.label"></span>
+      <textarea id="story"></textarea>
+    </label>
+    <button class="ghost wide" id="speakBtn" type="button" hidden></button>
+    <p class="note" id="micStatus" role="status"></p>
+    <div>
+      <p class="sub" data-t="s1.examples"></p>
+      <div class="row" id="examples"></div>
+    </div>
+    <details class="more">
+      <summary data-t="s1.more"></summary>
+      <div>
+        <label class="check" for="helper"><input type="checkbox" id="helper"><span data-t="s1.helper"></span></label>
+        <button class="ghost wide" id="clearBtn" type="button" data-t="s1.clear"></button>
+      </div>
+    </details>
+  </section>
+
+  <section id="st2" hidden>
+    <h2 data-t="s2.title"></h2>
+    <p class="note" id="readStatus" role="status"></p>
+    <div class="grid" id="fields"></div>
+  </section>
+
+  <section id="st3" hidden>
+    <h2 data-t="s3.title"></h2>
+    <div class="hero-card"><p class="sub" data-t="s3.nextStep"></p><p class="big" id="nextStepText"></p></div>
+    <p class="note" id="matchSummary"></p>
+    <h3 id="loanHead" data-t="s3.loans"></h3>
+    <div class="stack" id="matches"></div>
+    <div id="grantBlock" class="stack">
+      <h3 data-t="s3.grants"></h3>
+      <p class="note" id="grantsNote"></p>
+      <div class="stack" id="grants"></div>
+    </div>
+    <div class="card" id="reliefBlock" hidden>
+      <h3 data-t="s3.relief"></h3>
+      <p id="reliefText"></p>
+    </div>
+    <details class="more boxed" id="papersBox">
+      <summary data-t="papers.title"></summary>
+      <div>
+        <p class="note" data-t="papers.note"></p>
+        <div id="papers"></div>
+        <div class="card" id="vouchBox" hidden>
+          <h3 data-t="vouch.title"></h3>
+          <p class="note" data-t="vouch.note"></p>
+          <div class="grid">
+            <label for="v1name"><span data-t="vouch.name1"></span><input type="text" id="v1name" autocomplete="off"></label>
+            <label for="v1role"><span data-t="vouch.role"></span><select id="v1role"></select></label>
+            <label for="v2name"><span data-t="vouch.name2"></span><input type="text" id="v2name" autocomplete="off"></label>
+            <label for="v2role"><span data-t="vouch.role"></span><select id="v2role"></select></label>
+          </div>
+          <p class="caution" id="vouchNote"></p>
+          <div><p class="sub" data-t="vouch.replace"></p><ul id="replace"></ul></div>
+        </div>
+      </div>
+    </details>
+    <h3 data-t="take.title"></h3>
+    <div class="script">
+      <p class="sub" data-t="take.say"></p>
+      <blockquote id="scriptText"></blockquote>
+      <div class="actions">
+        <button class="primary" id="listenBtn" type="button" hidden></button>
+        <a class="btn ghost" id="waLink" target="_blank" rel="noopener" href="https://wa.me/" data-t="take.whatsapp"></a>
+        <button class="ghost" id="saveBtn" type="button" data-t="take.save"></button>
+        <button class="ghost" id="copyBtn" type="button" data-t="take.copy"></button>
+        <button class="ghost" id="fileBtn" type="button" data-t="take.file"></button>
+      </div>
+      <p class="note" id="copyStatus" role="status"></p>
+    </div>
+    <div class="card">
+      <h3 data-t="take.bring"></h3>
+      <ul id="bring"></ul>
+      <p class="note" id="docsNote"></p>
+    </div>
+    <footer>
+      <p><strong data-t="foot.fee"></strong></p>
+      <p id="pilot"></p>
+      <p data-t="foot.content"></p>
+      <p id="sources"></p>
+    </footer>
+  </section>
+</div>
+
+<div class="nav"><div>
+  <button class="ghost" id="backBtn" type="button" data-t="nav.back" hidden></button>
+  <button class="primary" id="fwdBtn" type="button"></button>
+</div></div>
+
+<script src="config.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

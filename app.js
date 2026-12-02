@@ -1,0 +1,311 @@
+/* OneDoor app: the phone interface. All matching lives in engine.js; all country rules in countries/*.json;
+   all interface words in i18n/*.json. This file only wires the three screens together. */
+(function () {
+  'use strict';
+  var E = window.OneDoor, CFG = window.ONEDOOR_CONFIG || {};
+  var $ = function (id) { return document.getElementById(id); };
+  var LANGS = { en: 'English', es: 'Español', fr: 'Français', ht: 'Kreyòl' };
+  var SPEECH = { en: null, es: 'es', fr: 'fr-FR', ht: 'ht' };
+  var KEY = 'onedoor-profile', LANGKEY = 'onedoor-lang';
+  var inClaude = !!(window.claude && window.claude.use);
+
+  var en = {}, strings = {}, country = null, lang = 'en', FIELDS = [];
+  var answers = {}, papers = {}, isExample = true, helper = false, helped = 0, step = 0, lastRead = null;
+  var sample = null, tts = null, dict = null, dl = null, listening = false, speaking = false, rec = null;
+  var story;
+
+  function t(k, v) {
+    var s = strings[k] != null ? strings[k] : en[k];
+    if (s == null) return k;
+    return s.replace(/\{(\w+)\}/g, function (m, n) { return v && v[n] != null ? v[n] : m; });
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function getJSON(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }); }
+  function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  // ---- Words on the page ------------------------------------------------------------------------
+  function applyStrings() {
+    document.documentElement.lang = lang;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (n) { n.textContent = t(n.getAttribute('data-t')); });
+    $('appName').textContent = t('appName');
+    $('story').placeholder = t('s1.placeholder');
+    $('lede').textContent = t('lede', { event: country.event });
+    $('grantsNote').textContent = t('s3.grantsNote', { date: country.checked });
+    $('reliefText').textContent = country.relief;
+    $('vouchNote').textContent = country.vouchNote;
+    $('docsNote').textContent = country.documentsNote;
+    $('pilot').textContent = t('foot.pilot', { bank: country.developmentBank, date: country.checked });
+    $('lang').setAttribute('aria-label', t('lang'));
+    var src = $('sources'); src.textContent = t('foot.sources') + ': ';
+    country.sources.forEach(function (s, i) { var a = el('a', null, s[0]); a.href = s[1]; a.target = '_blank'; a.rel = 'noopener'; if (i) src.append(' · '); src.append(a); });
+    setSpeakLabel(); setListenLabel();
+  }
+
+  function buildFields() {
+    FIELDS = E.fields(country, t);
+    var box = $('fields'); box.textContent = '';
+    FIELDS.forEach(function (f) {
+      var lab = el('label'); lab.htmlFor = 'f-' + f.key; lab.id = 'l-' + f.key; lab.append(el('span', null, f.label));
+      var sel = el('select'); sel.id = 'f-' + f.key;
+      var blank = el('option', null, t('notSure')); blank.value = ''; sel.append(blank);
+      f.options.forEach(function (o) { var op = el('option', null, o[1]); op.value = o[0]; sel.append(op); });
+      sel.addEventListener('change', function () { if (sel.value) answers[f.key] = sel.value; else delete answers[f.key]; isExample = false; render(); });
+      lab.append(sel, el('small', 'need', t('s2.need'))); box.append(lab);
+    });
+  }
+  function buildPapers() {
+    var box = $('papers'); box.textContent = '';
+    country.papers.forEach(function (p) {
+      var row = el('div', 'paper'), lab = el('label', null, p.label); lab.htmlFor = 'p-' + p.id;
+      var sel = el('select'); sel.id = 'p-' + p.id;
+      [['', t('choose')], ['have', t('papers.have')], ['lost', t('papers.lost')], ['never', t('papers.never')]].forEach(function (o) { var op = el('option', null, o[1]); op.value = o[0]; sel.append(op); });
+      sel.addEventListener('change', function () { if (sel.value) papers[p.id] = sel.value; else delete papers[p.id]; render(); });
+      row.append(lab, sel); box.append(row);
+    });
+    ['v1role', 'v2role'].forEach(function (id) {
+      var keep = $(id).value; $(id).textContent = '';
+      var blank = el('option', null, t('choose')); blank.value = ''; $(id).append(blank);
+      ['jp', 'pastor', 'principal', 'police', 'customer', 'leader'].forEach(function (r) { var op = el('option', null, t('role.' + r)); op.value = r; $(id).append(op); });
+      $(id).value = keep;
+    });
+  }
+  function buildExamples() {
+    var box = $('examples'); box.textContent = '';
+    country.examples.forEach(function (ex) {
+      var b = el('button', 'chip', ex.label); b.type = 'button';
+      b.addEventListener('click', function () { story.value = ex.story; answers = E.readStory(country, ex.story); lastRead = ex.story; isExample = true; render(); });
+      box.append(b);
+    });
+  }
+
+  // ---- State ------------------------------------------------------------------------------------
+  function extra() {
+    var lost = [], missing = [];
+    country.papers.forEach(function (p) { if (papers[p.id] === 'lost') { lost.push(p.id); missing.push(p.id); } else if (papers[p.id] === 'never') missing.push(p.id); });
+    var v = [['v1name', 'v1role'], ['v2name', 'v2role']].map(function (ids) { var n = $(ids[0]).value.trim(), r = $(ids[1]).value; return n ? n + (r ? ' (' + t('role.' + r) + ')' : '') : ''; }).filter(Boolean);
+    return { lost: lost, missing: missing, vouchers: v };
+  }
+  function current() { return { ms: E.matchProducts(country, answers), gs: E.matchGrants(country, answers) }; }
+  function saveProfile() {
+    if (helper) return;
+    if (isExample) store(KEY, null); else store(KEY, JSON.stringify({ story: story.value, answers: answers, papers: papers }));
+  }
+  function loadProfile() {
+    try {
+      var p = JSON.parse(read(KEY) || 'null');
+      if (!p || typeof p.story !== 'string') return null;
+      var pp = {}; country.papers.forEach(function (x) { var v = p.papers && p.papers[x.id]; if (v === 'have' || v === 'lost' || v === 'never') pp[x.id] = v; });
+      return { story: p.story, answers: E.validAnswers(FIELDS, p.answers), papers: pp };
+    } catch (e) { return null; }
+  }
+  function resetPerson(keepSaved) {
+    story.value = ''; answers = {}; papers = {}; isExample = false; lastRead = null;
+    ['v1name', 'v1role', 'v2name', 'v2role'].forEach(function (id) { $(id).value = ''; });
+    if (!keepSaved) store(KEY, null);
+  }
+  function useExample() { var ex = country.examples[0]; story.value = ex.story; answers = E.readStory(country, ex.story); lastRead = ex.story; papers = {}; isExample = true; }
+  function restoreOwn() {
+    var s = loadProfile();
+    if (s && s.story.trim()) { story.value = s.story; answers = s.answers; papers = s.papers; lastRead = s.story; isExample = false; } else useExample();
+  }
+
+  // ---- Screens ----------------------------------------------------------------------------------
+  var STEPS = ['st1', 'st2', 'st3'];
+  function go(n, quiet) {
+    step = Math.max(0, Math.min(STEPS.length - 1, n));
+    STEPS.forEach(function (id, i) { $(id).hidden = i !== step; });
+    $('progText').textContent = t('step', { n: step + 1, total: STEPS.length });
+    $('progBar').style.width = Math.round((step + 1) / STEPS.length * 100) + '%';
+    $('backBtn').hidden = step === 0;
+    var f = $('fwdBtn');
+    if (step === 0) { f.hidden = false; f.textContent = t('nav.next1'); }
+    else if (step === 1) { f.hidden = false; f.textContent = t('nav.next2'); }
+    else { f.hidden = !helper; f.textContent = t('nav.nextPerson'); }
+    if (!quiet) { window.scrollTo(0, 0); var h = $(STEPS[step]).querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} } }
+  }
+
+  function card(m, open) {
+    var d = el('details', 'match' + (open ? ' top' : '')); d.open = !!open;
+    var s = el('summary'); s.setAttribute('data-show', t('card.show')); s.setAttribute('data-hide', t('card.hide'));
+    s.append(el('h3', null, m.p.name), el('span', 'pill ' + m.fit, t('fit.' + m.fit))); d.append(s);
+    var b = el('div', 'body'); b.append(el('p', 'note', m.p.kind));
+    var dlist = el('dl', 'terms'); m.p.terms.forEach(function (x) { var w = el('div'); w.append(el('dt', null, x[0]), el('dd', null, x[1])); dlist.append(w); }); b.append(dlist);
+    var why = el('div'); why.append(el('p', 'sub', t('card.why'))); var ul = el('ul'); ul.append(el('li', null, m.p.what));
+    m.why.forEach(function (w) { ul.append(el('li', null, w)); });
+    if (m.cost) ul.append(el('li', null, t('card.cost', { amount: E.money(country, m.cost.amount), years: m.cost.years, rate: m.cost.rate, monthly: E.wholeMoney(country, m.cost.monthly) })));
+    why.append(ul); b.append(why);
+    var go2 = el('div', 'go'); go2.append(el('p', 'sub', t('card.where')), el('p', null, E.lenderAdvice(country, m, answers, t))); b.append(go2);
+    var caut = m.caution.slice(); if (m.overCap) caut.push(t('card.overCap'));
+    if (caut.length) b.append(el('p', 'caution', t('card.know') + ': ' + caut.join(' ')));
+    var src = el('p', 'note'), a = el('a', null, t('card.source')); a.href = m.p.url; a.target = '_blank'; a.rel = 'noopener'; src.append(a); b.append(src);
+    d.append(b); return d;
+  }
+  function grantCard(g) {
+    var d = el('details', 'match');
+    var s = el('summary'); s.setAttribute('data-show', t('card.show')); s.setAttribute('data-hide', t('card.hide'));
+    s.append(el('h3', null, g.name), el('span', 'pill grant', E.grantStatus(g, t))); d.append(s);
+    var b = el('div', 'body'); b.append(el('p', 'note', g.from), el('p', null, g.what));
+    var how = el('div', 'go'); how.append(el('p', 'sub', t('card.how')), el('p', null, g.how)); b.append(how);
+    var src = el('p', 'note'), a = el('a', null, t('card.source') + ': ' + g.source); a.href = g.url; a.target = '_blank'; a.rel = 'noopener'; src.append(a); b.append(src);
+    d.append(b); return d;
+  }
+
+  function renderOutputs() {
+    var c = current(), x = extra();
+    $('vouchBox').hidden = !x.missing.length;
+    var rp = $('replace'); rp.textContent = ''; E.replaceTips(country, papers).forEach(function (tip) { rp.append(el('li', null, tip)); });
+    $('nextStepText').textContent = E.nextStep(country, answers, c.ms, c.gs, t);
+    $('scriptText').textContent = E.bankScript(country, answers, c.ms, x, t);
+    var b = $('bring'); b.textContent = ''; E.documents(country, answers, x).forEach(function (y) { b.append(el('li', null, y)); });
+    $('waLink').href = 'https://wa.me/?text=' + encodeURIComponent((E.nextStep(country, answers, c.ms, c.gs, t) + '\n\n' + t('take.say') + ': ' + E.bankScript(country, answers, c.ms, x, t)).slice(0, 900));
+  }
+  function render() {
+    FIELDS.forEach(function (f) { $('f-' + f.key).value = answers[f.key] || ''; $('l-' + f.key).classList.toggle('unset', !answers[f.key]); });
+    country.papers.forEach(function (p) { $('p-' + p.id).value = papers[p.id] || ''; });
+    $('bannerText').textContent = isExample ? t('banner.example') : t('banner.saved');
+    $('banner').hidden = helper || (!isExample && !story.value.trim());
+    $('forgetBtn').hidden = isExample;
+    $('helperBar').hidden = !helper; $('helperText').textContent = t('helper.bar', { n: helped });
+    var c = current(), ms = c.ms, gs = c.gs;
+    $('matchSummary').textContent = ms.length || gs.length ? t('s3.summary', { loans: ms.length, grants: gs.length }) : '';
+    var gb = $('grants'); gb.textContent = ''; $('grantBlock').hidden = !gs.length; gs.forEach(function (g) { gb.append(grantCard(g)); });
+    $('reliefBlock').hidden = !(E.test(country.reliefWhen, answers) || answers.need === 'refinance');
+    var mb = $('matches'); mb.textContent = ''; $('loanHead').hidden = !ms.length; ms.forEach(function (m, i) { mb.append(card(m, i === 0)); });
+    renderOutputs(); saveProfile(); go(step, true);
+  }
+
+  // ---- Reading the story --------------------------------------------------------------------------
+  function askClaude(prompt) {
+    if (sample) return sample.json(prompt, { modelTier: 'quick' });
+    if (CFG.readerEndpoint) return fetch(CFG.readerEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: prompt }) }).then(function (r) { if (!r.ok) throw new Error('reader ' + r.status); return r.json(); });
+    return null;
+  }
+  function readNow() {
+    var text = story.value.trim();
+    if (!text || text === lastRead) return;
+    lastRead = text;
+    isExample = country.examples.some(function (e) { return e.story === text; });
+    answers = E.readStory(country, text); render();
+    var p = askClaude(E.claudePrompt(country, FIELDS, text));
+    if (!p) return;
+    $('readStatus').textContent = t('s2.reading');
+    p.then(function (obj) {
+      if (story.value.trim() !== text) return;
+      var got = E.validAnswers(FIELDS, obj); Object.keys(got).forEach(function (k) { answers[k] = got[k]; });
+      render(); $('readStatus').textContent = t('s2.readClaude');
+    }, function (e) { if (e && /not_granted|sampling_disabled|not_declared|capability_disabled/.test(e.code || '')) sample = null; $('readStatus').textContent = t('s2.hint'); });
+  }
+
+  // ---- Voice in: Claude dictation where offered, else the browser's speech recognition ---------------
+  var SR = !inClaude && (window.SpeechRecognition || window.webkitSpeechRecognition);
+  function setSpeakLabel() { $('speakBtn').textContent = listening ? t('s1.stop') : t('s1.speak'); }
+  function setListening(on) { listening = on; setSpeakLabel(); $('micStatus').textContent = on ? t('s1.listening') : ''; }
+  function addWords(text) { if (!text) return; if (isExample) { story.value = ''; isExample = false; } story.value = (story.value ? story.value.trim() + ' ' : '') + text.trim(); }
+  function toggleSpeak() {
+    if (dict) { if (listening) dict.stop().catch(function () {}); else { if (isExample) { story.value = ''; isExample = false; } dict.start().catch(function () { $('micStatus').textContent = t('s1.micOff'); }); } return; }
+    if (!SR) return;
+    if (listening && rec) { rec.stop(); return; }
+    try {
+      rec = new SR(); rec.lang = SPEECH[lang] || country.speechLanguage || 'en'; rec.continuous = true; rec.interimResults = false;
+      rec.onresult = function (ev) { for (var i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) addWords(ev.results[i][0].transcript); };
+      rec.onerror = function () { setListening(false); $('micStatus').textContent = t('s1.micOff'); };
+      rec.onend = function () { var had = listening; setListening(false); if (had) render(); };
+      if (isExample) { story.value = ''; isExample = false; }
+      rec.start(); setListening(true);
+    } catch (e) { setListening(false); $('micStatus').textContent = t('s1.micOff'); }
+  }
+
+  // ---- Voice out: Claude voice where offered, else the phone's own voice -----------------------------
+  var synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+  function setListenLabel() { $('listenBtn').textContent = speaking ? t('take.stopListen') : t('take.listen'); }
+  function setSpeaking(on) { speaking = on; setListenLabel(); }
+  function toggleListen() {
+    var c = current(), text = E.spokenPlan(country, answers, c.ms, c.gs, extra(), t);
+    if (speaking) { if (tts) tts.stop().catch(function () {}); else if (synth) synth.cancel(); setSpeaking(false); return; }
+    if (tts) { setSpeaking(true); tts.speak(text, lang === 'en' ? undefined : { language: lang === 'ht' ? 'fr' : lang }).then(function () { setSpeaking(false); }, function () { setSpeaking(false); }); return; }
+    if (!synth) { $('copyStatus').textContent = t('take.noAudio'); return; }
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(text); u.lang = lang === 'en' ? (country.speechLanguage || 'en') : (SPEECH[lang] || lang); u.rate = 0.95;
+    u.onend = u.onerror = function () { setSpeaking(false); };
+    setSpeaking(true); synth.speak(u);
+  }
+
+  // ---- Saving -----------------------------------------------------------------------------------
+  function saveFile(name, text, mime) {
+    var st = $('copyStatus');
+    if (dl) { dl.save({ filename: name, data: text }).then(function () { st.textContent = t('take.saved'); }, function () { st.textContent = t('take.notSaved'); }); return; }
+    try {
+      var url = URL.createObjectURL(new Blob([text], { type: mime })), a = el('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000); st.textContent = t('take.saved');
+    } catch (e) { st.textContent = t('take.notSaved'); }
+  }
+
+  // ---- Start ------------------------------------------------------------------------------------
+  function setLang(code, first) {
+    lang = LANGS[code] ? code : 'en';
+    var p = lang === 'en' ? Promise.resolve(en) : getJSON('i18n/' + lang + '.json').catch(function () { return {}; });
+    return p.then(function (s) {
+      strings = s; if (!first) store(LANGKEY, lang);
+      $('lang').value = lang; applyStrings(); buildFields(); buildPapers(); buildExamples(); render();
+    });
+  }
+
+  function wire() {
+    Object.keys(LANGS).forEach(function (k) { var o = el('option', null, LANGS[k]); o.value = k; $('lang').append(o); });
+    $('lang').addEventListener('change', function () { setLang($('lang').value); });
+    story.addEventListener('input', function () { isExample = false; });
+    $('fwdBtn').addEventListener('click', function () {
+      if (step === 0) { readNow(); if (!$('readStatus').textContent || $('readStatus').textContent === t('s2.readClaude')) $('readStatus').textContent = t('s2.hint'); go(1); }
+      else if (step === 1) go(2);
+      else if (helper) { helped += 1; resetPerson(true); render(); go(0); story.focus(); }
+    });
+    $('backBtn').addEventListener('click', function () { go(step - 1); });
+    $('clearBtn').addEventListener('click', function () { resetPerson(); render(); story.focus(); });
+    $('forgetBtn').addEventListener('click', function () { resetPerson(); useExample(); render(); });
+    $('helper').addEventListener('change', function () { helper = $('helper').checked; resetPerson(true); if (!helper) restoreOwn(); render(); if (helper) story.focus(); });
+    ['v1name', 'v1role', 'v2name', 'v2role'].forEach(function (id) { $(id).addEventListener('input', renderOutputs); $(id).addEventListener('change', renderOutputs); });
+    $('speakBtn').addEventListener('click', toggleSpeak);
+    $('listenBtn').addEventListener('click', toggleListen);
+    $('copyBtn').addEventListener('click', function () {
+      var c = current(), txt = E.planText(country, answers, c.ms, c.gs, extra(), t), st = $('copyStatus');
+      var fallback = function () { var r = document.createRange(); r.selectNodeContents($('scriptText')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); st.textContent = t('take.selected'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { st.textContent = t('take.copied'); }, fallback); else fallback();
+    });
+    $('saveBtn').addEventListener('click', function () { var c = current(); saveFile('my-financing-plan.txt', E.planText(country, answers, c.ms, c.gs, extra(), t), 'text/plain'); });
+    $('fileBtn').addEventListener('click', function () {
+      var c = current(), x = extra();
+      saveFile('onedoor-application.json', JSON.stringify(E.exportApplication(country, lang, story.value, answers, papers, x.vouchers, c.ms, c.gs), null, 2), 'application/json');
+    });
+  }
+
+  function capabilities() {
+    $('listenBtn').hidden = !synth;
+    $('speakBtn').hidden = !SR;
+    $('saveBtn').hidden = $('fileBtn').hidden = inClaude;   // a page inside Claude can only save through the downloads capability
+    if (!inClaude) return;
+    var use = function (n) { return window.claude.use(n).catch(function () { return null; }); };
+    use('sample').then(function (s) { sample = s || null; });
+    use('tts').then(function (x) { if (x) { tts = x; $('listenBtn').hidden = false; } });
+    use('downloads').then(function (d) { if (d) { dl = d; $('saveBtn').hidden = $('fileBtn').hidden = false; } });
+    use('dictation').then(function (d) {
+      if (!d) return; dict = d; $('speakBtn').hidden = false;
+      d.onFinal(function (e) { addWords(e.text); });
+      d.onState(function (e) { var was = listening; setListening(e.state === 'listening'); if (was && !listening) render(); });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    story = $('story');
+    Promise.all([getJSON('i18n/en.json'), getJSON('countries/' + (CFG.country || 'jamaica') + '.json')]).then(function (r) {
+      en = r[0]; country = r[1]; strings = en;
+      wire(); FIELDS = E.fields(country, t);
+      var saved = read(LANGKEY), nav = (navigator.language || 'en').slice(0, 2);
+      lang = LANGS[saved] ? saved : (LANGS[nav] ? nav : 'en');
+      buildFields(); buildPapers(); restoreOwn(); capabilities();
+      return setLang(lang, true);
+    }).then(function () { go(0, true); document.body.classList.add('ready'); })
+      .catch(function (e) { $('lede').textContent = 'Could not load. Check your connection and reload. (' + e.message + ')'; });
+    if (!inClaude && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+})();

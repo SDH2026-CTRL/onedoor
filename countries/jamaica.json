@@ -1,0 +1,953 @@
+{
+  "schema": "onedoor.country/v1",
+  "id": "jamaica",
+  "country": "Jamaica",
+  "developmentBank": "the Development Bank of Jamaica (DBJ)",
+  "event": "Hurricane Melissa",
+  "contentLanguage": "en",
+  "speechLanguage": "en-JM",
+  "checked": "2 December 2026",
+  "currency": {
+    "symbol": "J$",
+    "unit": 1000000,
+    "unitWord": "million",
+    "regex": "j?\\$"
+  },
+  "regionLabel": "Parish",
+  "regions": [
+    "Clarendon",
+    "Hanover",
+    "Kingston",
+    "Manchester",
+    "Portland",
+    "St. Andrew",
+    "St. Ann",
+    "St. Catherine",
+    "St. Elizabeth",
+    "St. James",
+    "St. Mary",
+    "St. Thomas",
+    "Trelawny",
+    "Westmoreland"
+  ],
+  "amountBands": [
+    {
+      "value": "0.4",
+      "label": "Under J$500,000",
+      "upTo": 0.5
+    },
+    {
+      "value": "3",
+      "label": "J$500,000 to J$5 million",
+      "upTo": 5
+    },
+    {
+      "value": "8",
+      "label": "J$5 to J$10 million",
+      "upTo": 10
+    },
+    {
+      "value": "20",
+      "label": "J$10 to J$30 million",
+      "upTo": 30.0001
+    },
+    {
+      "value": "40",
+      "label": "J$30 to J$50 million",
+      "upTo": 50.0001
+    },
+    {
+      "value": "60",
+      "label": "Over J$50 million"
+    }
+  ],
+  "salesBands": [
+    {
+      "value": "10",
+      "label": "Under J$15 million",
+      "upTo": 15
+    },
+    {
+      "value": "50",
+      "label": "J$15 to J$75 million",
+      "upTo": 75
+    },
+    {
+      "value": "200",
+      "label": "J$75 to J$425 million",
+      "upTo": 425.0001
+    },
+    {
+      "value": "500",
+      "label": "Over J$425 million"
+    }
+  ],
+  "lenders": {
+    "jn": "JN Bank",
+    "ncb": "NCB",
+    "jmmb": "JMMB Bank",
+    "fgb": "First Global Bank",
+    "sagicor": "Sagicor Bank",
+    "scotia": "Scotiabank",
+    "exim": "EXIM Bank",
+    "cu": "Credit union",
+    "otherbank": "Another bank",
+    "none": "No bank account"
+  },
+  "genericLenders": [
+    "cu",
+    "otherbank",
+    "none"
+  ],
+  "products": [
+    {
+      "id": "m5",
+      "type": "loan",
+      "name": "M5 Business Recovery Programme",
+      "kind": "Loan through a partner lender",
+      "terms": [
+        [
+          "Up to",
+          "J$50M"
+        ],
+        [
+          "Interest",
+          "About 8% fixed"
+        ],
+        [
+          "Repay over",
+          "Up to 10 years"
+        ],
+        [
+          "Collateral support",
+          "Up to 80%"
+        ]
+      ],
+      "cap": 50,
+      "rate": 8,
+      "years": 10,
+      "lenders": [
+        "jn",
+        "fgb",
+        "sagicor",
+        "exim",
+        "jmmb"
+      ],
+      "url": "https://dbankjm.com/m5-recovery/",
+      "what": "DBJ's J$10 billion response to Hurricane Melissa. It covers easing old loans, day-to-day cash and rebuilding.",
+      "when": {
+        "disaster": "yes"
+      },
+      "score": 100,
+      "adjust": [
+        {
+          "when": {
+            "sector": {
+              "notIn": [
+                "farm",
+                "fish",
+                "food",
+                "manu",
+                "tourism",
+                "distribution"
+              ]
+            }
+          },
+          "add": -12
+        }
+      ],
+      "why": [
+        {
+          "text": "It was built for businesses that lost out to Hurricane Melissa."
+        },
+        {
+          "text": "Your kind of business is one of its priority sectors.",
+          "when": {
+            "sector": [
+              "farm",
+              "fish",
+              "food",
+              "manu",
+              "tourism",
+              "distribution"
+            ]
+          }
+        },
+        {
+          "text": "Your kind of business is not a priority sector, but you can still apply if you show the hurricane hurt you and you have a workable plan to recover.",
+          "when": {
+            "sector": {
+              "notIn": [
+                "farm",
+                "fish",
+                "food",
+                "manu",
+                "tourism",
+                "distribution"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Your need fits its \"Rebuild\" window.",
+          "when": {
+            "need": [
+              "rebuild",
+              "equipment"
+            ]
+          }
+        },
+        {
+          "text": "Your need fits its \"Reboot\" window.",
+          "when": {
+            "need": "working"
+          }
+        },
+        {
+          "text": "Your need fits its \"Refinance\" window.",
+          "when": {
+            "need": "refinance"
+          }
+        }
+      ],
+      "caution": [
+        {
+          "text": "DBJ asks for a good credit history and proof of how the disaster hit you."
+        }
+      ]
+    },
+    {
+      "id": "orbit",
+      "type": "loan",
+      "name": "ORBIT Loan",
+      "kind": "Loan through a partner lender",
+      "terms": [
+        [
+          "Up to",
+          "J$30M"
+        ],
+        [
+          "Interest",
+          "8% fixed for 5 years"
+        ],
+        [
+          "Repay over",
+          "Up to 10 years"
+        ],
+        [
+          "Guarantee",
+          "Up to 90%"
+        ]
+      ],
+      "cap": 30,
+      "rate": 8,
+      "years": 10,
+      "lenders": [
+        "jn",
+        "jmmb",
+        "ncb",
+        "fgb"
+      ],
+      "url": "https://dbankjm.com/orbit/",
+      "what": "Money for equipment and growth, with up to 12 months before you start repaying the principal.",
+      "when": {
+        "sales": {
+          "max": 425,
+          "unknownOk": true
+        },
+        "sector": [
+          "farm",
+          "fish",
+          "food",
+          "manu",
+          "health",
+          "creative"
+        ],
+        "need": [
+          "equipment",
+          "expand",
+          "energy",
+          "rebuild"
+        ]
+      },
+      "score": 72,
+      "adjust": [
+        {
+          "when": {
+            "need": "equipment"
+          },
+          "add": 14
+        }
+      ],
+      "why": [
+        {
+          "text": "Your kind of business is in one of ORBIT's four target sectors."
+        },
+        {
+          "text": "It pays for equipment, upgrades, saving energy and reaching new markets."
+        }
+      ],
+      "caution": [
+        {
+          "text": "At least 60% of the loan must go on equipment or machinery."
+        },
+        {
+          "text": "ORBIT lists agriculture. Ask the lender to confirm fishing counts.",
+          "when": {
+            "sector": "fish"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cef",
+      "type": "guarantee",
+      "name": "DBJ loan guarantee (Credit Enhancement Facility)",
+      "kind": "A guarantee that stands behind your loan",
+      "terms": [
+        [
+          "General cover",
+          "80%, up to J$30M"
+        ],
+        [
+          "Small loans",
+          "90%, up to J$10M"
+        ],
+        [
+          "Start-ups",
+          "80%, up to J$5M"
+        ],
+        [
+          "Fee",
+          "2% a year plus GCT"
+        ]
+      ],
+      "lenders": [],
+      "url": "https://dbankjm.com/cef/",
+      "what": "DBJ stands behind part of your loan, so having no land title does not stop a healthy business from borrowing.",
+      "when": {
+        "sales": {
+          "max": 425,
+          "unknownOk": true
+        },
+        "collateral": [
+          "no",
+          "some"
+        ]
+      },
+      "score": 74,
+      "adjust": [
+        {
+          "when": {
+            "collateral": "no"
+          },
+          "add": 10
+        }
+      ],
+      "why": [
+        {
+          "text": "You said you do not have enough to pledge. This guarantee exists for exactly that."
+        },
+        {
+          "text": "As a new business you would come under the start-up level: 80% cover, up to J$5M.",
+          "when": {
+            "years": "0"
+          }
+        },
+        {
+          "text": "For a loan this size the small-loan level may apply: 90% cover, up to J$10M.",
+          "when": {
+            "years": {
+              "not": "0",
+              "unknownOk": true
+            },
+            "amount": {
+              "max": 10
+            }
+          }
+        },
+        {
+          "text": "The general level covers 80% of the loan, up to J$30M.",
+          "when": {
+            "years": {
+              "not": "0",
+              "unknownOk": true
+            },
+            "amount": {
+              "min": 10.01,
+              "unknownOk": true
+            }
+          }
+        }
+      ],
+      "caution": [
+        {
+          "text": "It is not a loan. Ask for it together with a loan. The fee is 2% a year plus GCT."
+        }
+      ]
+    },
+    {
+      "id": "agribiz",
+      "type": "loan",
+      "name": "Agribiz Loan",
+      "kind": "Loan through a partner lender",
+      "terms": [
+        [
+          "Up to",
+          "J$40M"
+        ],
+        [
+          "Interest",
+          "Not published"
+        ],
+        [
+          "Repay over",
+          "10 years"
+        ],
+        [
+          "Payment break",
+          "1 year"
+        ]
+      ],
+      "cap": 40,
+      "lenders": [],
+      "url": "https://dbankjm.com/loan-products/",
+      "what": "Financing for agriculture businesses.",
+      "when": {
+        "sales": {
+          "max": 425,
+          "unknownOk": true
+        },
+        "sector": [
+          "farm",
+          "fish",
+          "food"
+        ]
+      },
+      "score": 55,
+      "adjust": [
+        {
+          "when": {
+            "sector": "farm"
+          },
+          "add": 23
+        },
+        {
+          "when": {
+            "sector": "fish"
+          },
+          "add": 15
+        }
+      ],
+      "why": [
+        {
+          "text": "It is DBJ's loan for agriculture businesses.",
+          "when": {
+            "sector": "farm"
+          }
+        },
+        {
+          "text": "It is aimed at agriculture. Ask whether your business counts.",
+          "when": {
+            "sector": [
+              "fish",
+              "food"
+            ]
+          }
+        }
+      ],
+      "caution": [
+        {
+          "text": "DBJ does not publish the interest rate."
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "type": "loan",
+      "name": "M5 Energy Loan",
+      "kind": "Loan through a partner lender",
+      "terms": [
+        [
+          "Amount",
+          "Not published"
+        ],
+        [
+          "Interest",
+          "Not published"
+        ]
+      ],
+      "lenders": [],
+      "url": "https://dbankjm.com/loan-products/",
+      "what": "For businesses putting in solar or cutting energy use.",
+      "when": {
+        "need": "energy"
+      },
+      "score": 76,
+      "why": [
+        {
+          "text": "It is DBJ's loan for solar and saving energy."
+        }
+      ],
+      "caution": [
+        {
+          "text": "DBJ's listing does not publish the amount or rate."
+        }
+      ]
+    },
+    {
+      "id": "sme",
+      "type": "loan",
+      "name": "DBJ/MOF SME Loan",
+      "kind": "Loan through a partner lender",
+      "terms": [
+        [
+          "Up to",
+          "J$30M"
+        ],
+        [
+          "Interest",
+          "Not published"
+        ],
+        [
+          "Repay over",
+          "Up to 10 years"
+        ],
+        [
+          "Payment break",
+          "Up to 2 years"
+        ]
+      ],
+      "cap": 30,
+      "lenders": [],
+      "url": "https://dbankjm.com/loan-products/",
+      "what": "A general loan for small businesses in any trade, for equipment and investment.",
+      "when": {
+        "sales": {
+          "max": 425,
+          "unknownOk": true
+        },
+        "need": [
+          "equipment",
+          "expand",
+          "rebuild"
+        ]
+      },
+      "score": 52,
+      "why": [
+        {
+          "text": "A general option for equipment and investment in any trade."
+        }
+      ],
+      "caution": [
+        {
+          "text": "DBJ does not publish the interest rate."
+        }
+      ]
+    },
+    {
+      "id": "tool",
+      "type": "loan",
+      "name": "Tool Loan",
+      "kind": "Small loan",
+      "terms": [
+        [
+          "Up to",
+          "$500,000"
+        ],
+        [
+          "Other terms",
+          "Not published"
+        ]
+      ],
+      "cap": 0.5,
+      "lenders": [],
+      "url": "https://dbankjm.com/",
+      "what": "A small loan listed on DBJ's home page. DBJ publishes little detail, so ask the lender.",
+      "when": {
+        "amount": {
+          "max": 0.5
+        }
+      },
+      "score": 50,
+      "why": [
+        {
+          "text": "You need a small amount, which is what this loan is for."
+        }
+      ],
+      "caution": []
+    }
+  ],
+  "grants": [
+    {
+      "id": "bluemahoe",
+      "status": "check",
+      "name": "Together We Rise grants",
+      "from": "Blue Mahoe Charitable Foundation with BREDS Treasure Beach Foundation",
+      "what": "Grants with no conditions for small businesses in St. Elizabeth and nearby: up to J$150,000 for up to 5 workers, up to J$500,000 for 6 to 20 workers. More rounds are planned.",
+      "how": "Contact BREDS Treasure Beach Foundation, which takes the applications.",
+      "url": "https://jamaica-gleaner.com/article/news/20260924/grants-help-10-treasure-beach-businesses-reopen-after-melissa",
+      "source": "The Gleaner",
+      "when": {
+        "disaster": "yes",
+        "region": "St. Elizabeth"
+      }
+    },
+    {
+      "id": "jmea",
+      "status": "check",
+      "name": "Hurricane Melissa MSME Recovery Grant Fund",
+      "from": "Jamaica Manufacturers and Exporters Association (JMEA)",
+      "what": "A J$10 million fund for JMEA members in manufacturing and agro-processing in St. Elizabeth, Westmoreland, Manchester, Trelawny and St. James. Open until the money runs out.",
+      "how": "You must be a JMEA member. Call the JMEA and ask whether money is left.",
+      "url": "https://jamaica-gleaner.com/article/news/20251223/jmea-launches-10-million-hurricane-melissa-recovery-grant",
+      "source": "The Gleaner",
+      "when": {
+        "disaster": "yes",
+        "sector": [
+          "food",
+          "manu"
+        ],
+        "region": {
+          "in": [
+            "St. Elizabeth",
+            "Westmoreland",
+            "Manchester",
+            "Trelawny",
+            "St. James"
+          ],
+          "unknownOk": true
+        }
+      }
+    },
+    {
+      "id": "creative",
+      "status": "check",
+      "name": "Kingston Creative Resilience Fund",
+      "from": "Kingston Creative",
+      "what": "J$30,000 payments to creative workers from the west of the island, chosen each month.",
+      "how": "Contact Kingston Creative and ask whether applications are still open.",
+      "url": "https://jamaica-gleaner.com/article/news/20260130/resilience-fund-pays-out-creatives-affected-hurricane-melissa",
+      "source": "The Gleaner",
+      "when": {
+        "disaster": "yes",
+        "sector": "creative"
+      }
+    },
+    {
+      "id": "jnf",
+      "status": "check",
+      "name": "ISupport Jamaica Fund",
+      "from": "JN Foundation",
+      "what": "Grants to entrepreneurs rebuilding after the hurricane. You cannot apply yourself: a JN Circle member must put your name forward.",
+      "how": "Ask at a JN branch how to reach your local JN Circle.",
+      "url": "https://jamaica-gleaner.com/article/news/20260825/growth-jobs-jn-foundation-supports-entrepreneurs-rebuilding-after-melissa",
+      "source": "The Gleaner",
+      "when": {
+        "disaster": "yes"
+      }
+    },
+    {
+      "id": "livelihoods",
+      "status": "allocated",
+      "name": "Livelihoods Recovery cash grant",
+      "from": "Jamaica Red Cross with the Ministry of Agriculture",
+      "what": "About J$120,000 each for 1,600 farmers, fishers and micro-business operators. The people were chosen already, so there is no form to fill in.",
+      "how": "Ask your RADA extension officer or fisheries officer whether your name is on the list.",
+      "url": "https://jis.gov.jm/1600-farmers-fishers-small-business-operators-to-receive-192-million-cash-grant/",
+      "source": "JIS",
+      "when": {
+        "disaster": "yes",
+        "sector": [
+          "farm",
+          "fish"
+        ]
+      }
+    },
+    {
+      "id": "miic",
+      "status": "closed",
+      "closed": "16 November 2026",
+      "name": "MSME Restoration Grant",
+      "from": "Ministry of Industry, Investment and Commerce",
+      "what": "Paid J$150,000 to J$350,000 to small businesses, and J$100,000 to self-employed tradespeople, in the seven hardest-hit parishes. Applications ran from 6 October to 16 November 2026.",
+      "how": "Call the Ministry on (658) 207-6791 or (658) 207-6176 and ask whether a new round is planned.",
+      "url": "https://melissabizrelief.miic.gov.jm/?page_id=199",
+      "source": "the Ministry",
+      "when": {
+        "disaster": "yes",
+        "sales": {
+          "max": 50,
+          "unknownOk": true
+        },
+        "region": {
+          "in": [
+            "St. Elizabeth",
+            "Westmoreland",
+            "St. James",
+            "Hanover",
+            "Manchester",
+            "St. Ann",
+            "Trelawny"
+          ],
+          "unknownOk": true
+        }
+      }
+    },
+    {
+      "id": "private",
+      "status": "closed",
+      "closed": "24 July 2026",
+      "name": "Private Sector MSME Resilience Grant",
+      "from": "JMEA, PSOJ and Jamaica Chamber of Commerce",
+      "what": "Paid up to J$500,000 to members of a business association, putting the hardest-hit parishes first. Applications ran from 25 June to 24 July 2026.",
+      "how": "Join your parish chamber of commerce or a business association, and ask when the next call opens.",
+      "url": "https://www.psoj.org/?p=11321",
+      "source": "PSOJ",
+      "when": {
+        "disaster": "yes",
+        "region": {
+          "in": [
+            "St. Elizabeth",
+            "Westmoreland",
+            "St. James",
+            "Hanover",
+            "Manchester",
+            "St. Ann",
+            "Trelawny"
+          ],
+          "unknownOk": true
+        }
+      }
+    }
+  ],
+  "relief": "Before you borrow more, ask your current lender for a payment break or new terms.",
+  "reliefWhen": {
+    "disaster": "yes"
+  },
+  "papers": [
+    {
+      "id": "id",
+      "label": "Government ID",
+      "spoken": "government ID",
+      "replace": "Government ID: the Electoral Office of Jamaica for a voter ID, or the passport office."
+    },
+    {
+      "id": "trn",
+      "label": "TRN card",
+      "spoken": "TRN card",
+      "replace": "TRN card: any Tax Administration Jamaica office."
+    },
+    {
+      "id": "reg",
+      "label": "Business registration",
+      "spoken": "business registration",
+      "replace": "Business registration: the Companies Office of Jamaica.",
+      "never": "Not registered yet: the Jamaica Business Development Corporation (JBDC) can help you register."
+    },
+    {
+      "id": "title",
+      "label": "Land title or lease",
+      "spoken": "land title",
+      "replace": "Land title: the National Land Agency. Lease: ask your landlord for a new copy."
+    },
+    {
+      "id": "bank",
+      "label": "Bank statements",
+      "spoken": "bank statements",
+      "replace": "Bank statements: your bank or credit union can print them again."
+    }
+  ],
+  "vouchNote": "There is a precedent: the Ministry's hurricane grant accepted a Justice of the Peace, minister of religion, MP or industry association head confirming who you are. For loans the lender decides, so ask them to let your application go ahead while your papers are replaced.",
+  "documents": [
+    {
+      "text": "Government ID",
+      "unlessMissing": "id"
+    },
+    {
+      "text": "TRN card",
+      "unlessMissing": "trn"
+    },
+    {
+      "text": "Business registration, or proof that you trade",
+      "unlessMissing": "reg"
+    },
+    {
+      "text": "Bank or credit union statements for the last 6 to 12 months",
+      "unlessMissing": "bank"
+    },
+    {
+      "text": "Sales records, even a notebook or receipts"
+    },
+    {
+      "text": "Quotes or estimates for what you want to pay for"
+    },
+    {
+      "text": "A signed note from each person vouching for you, with their phone number",
+      "ifAnyMissing": true
+    },
+    {
+      "text": "Photos of the damage and repair estimates",
+      "when": {
+        "disaster": "yes"
+      }
+    },
+    {
+      "text": "A short recovery plan: what you will fix and how sales will come back",
+      "when": {
+        "disaster": "yes"
+      }
+    }
+  ],
+  "documentsNote": "For its M5 recovery loan, DBJ lists financial statements, business registration, tax compliance, bank statements, and quotes or photos. Each lender can ask for more, so check before you travel.",
+  "examples": [
+    {
+      "label": "Baker",
+      "story": "Hurricane Melissa took the roof off my bakery in St. Elizabeth and destroyed my biggest oven. I have been baking for 9 years and sell about J$12 million a year. I bank with JN but I don't have a land title to put up. I think I need around J$6 million to fix the roof and replace the oven."
+    },
+    {
+      "label": "Fisherman",
+      "story": "I am a fisherman in Westmoreland. Hurricane Melissa destroyed my boat engine and my nets. I have been fishing for 15 years and make about J$4 million a year. I use the credit union and I have no collateral. I need about J$1.5 million for a new engine and nets."
+    },
+    {
+      "label": "Furniture maker",
+      "story": "I make furniture in Manchester and employ four people. We were not hit by the hurricane. I want to buy a new cutting machine to take bigger orders and export. Sales are about J$40 million a year. I bank with NCB and need around J$15 million."
+    },
+    {
+      "label": "Clothing store",
+      "story": "I own a clothing store in Montego Bay, St. James. The hurricane flooded the shop and I lost most of my stock. I have been open 6 years, with sales about J$9 million a year. I bank with Scotiabank and have no property to pledge. I need about J$2 million to restock and repair the shop."
+    },
+    {
+      "label": "Teacher",
+      "story": "I am a teacher and I run an after-school lessons centre in Portland with two other teachers. We were not affected by the hurricane. I want to buy computers and tablets for the students. We earn about J$3 million a year. I am with the credit union. I need about J$800,000 and I don't have collateral."
+    }
+  ],
+  "reader": {
+    "comment": "Keyword patterns (JavaScript regular expressions, tested against the lower-cased story) used when no AI reader is available. First match wins within each list.",
+    "sector": [
+      [
+        "education",
+        "teach|school|tutor|lesson|daycare|training cent"
+      ],
+      [
+        "fish",
+        "fisher|fishing|\\bboat\\b|\\bnets?\\b"
+      ],
+      [
+        "food",
+        "bak|bread|pastr|juice|sauce|\\bjam\\b|agro|process(ing|or)|catering|cook ?shop|restaurant"
+      ],
+      [
+        "farm",
+        "farm|crop|livestock|poultry|goat|cattle|yam|banana|coffee"
+      ],
+      [
+        "tourism",
+        "hotel|guest ?house|\\btour|villa|airbnb|attraction"
+      ],
+      [
+        "manu",
+        "factory|manufactur|furniture|block|garment|sew|tailor"
+      ],
+      [
+        "distribution",
+        "shop|store|wholesale|supermarket|retail|distribut|boutique|cloth|vendor|higgler|\\bsell"
+      ],
+      [
+        "health",
+        "clinic|pharmac|\\bspa\\b|gym|wellness|dental|medical"
+      ],
+      [
+        "creative",
+        "music|film|design|fashion|\\bart\\b|studio|craft"
+      ],
+      [
+        "transport",
+        "taxi|truck|transport|deliver|logistic"
+      ]
+    ],
+    "disasterNo": "no (hurricane|storm) damage|(not|never|wasn'?t|weren'?t) (hit|affected|damaged|touched)[^.]{0,20}(hurricane|melissa|storm)|(hurricane|melissa|storm)[^.]{0,20}(did not|didn'?t|never) (hit|touch|affect|damage|reach)",
+    "disasterYes": "hurricane|melissa|storm|flood",
+    "need": [
+      [
+        "energy",
+        "solar|energy|light bill|electric bill"
+      ],
+      [
+        "refinance",
+        "refinanc|existing loan|behind on|\\bowe\\b|payment (break|holiday)|break on|arrears|restructur"
+      ],
+      [
+        "rebuild",
+        "roof|rebuild|repair|damage|destroy|fix|flood|lost|mash up",
+        "disaster"
+      ],
+      [
+        "equipment",
+        "oven|machine|equipment|tractor|freezer|vehicle|engine|computer|tablet|laptop|tools?\\b"
+      ],
+      [
+        "working",
+        "stock|inventory|payroll|wages|working capital|cash flow"
+      ],
+      [
+        "expand",
+        "expand|export|new market|second location|grow"
+      ]
+    ],
+    "bank": [
+      [
+        "jn",
+        "\\bjn\\b|jamaica national"
+      ],
+      [
+        "ncb",
+        "\\bncb\\b|national commercial"
+      ],
+      [
+        "jmmb",
+        "jmmb"
+      ],
+      [
+        "fgb",
+        "first global"
+      ],
+      [
+        "sagicor",
+        "sagicor"
+      ],
+      [
+        "scotia",
+        "scotia"
+      ],
+      [
+        "exim",
+        "exim"
+      ],
+      [
+        "cu",
+        "credit union"
+      ]
+    ],
+    "collateralNo": "no (collateral|property|land|title)|don'?t have (a |any )?(land )?(title|collateral|property)|nothing to (put up|pledge)",
+    "salesContext": "a year|per year|annual|sell|sales|revenue|turnover|earn|make about"
+  },
+  "sources": [
+    [
+      "DBJ M5 Recovery",
+      "https://dbankjm.com/m5-recovery/"
+    ],
+    [
+      "DBJ ORBIT",
+      "https://dbankjm.com/orbit/"
+    ],
+    [
+      "DBJ guarantee",
+      "https://dbankjm.com/cef/"
+    ],
+    [
+      "DBJ loans",
+      "https://dbankjm.com/loan-products/"
+    ]
+  ]
+}
