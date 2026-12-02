@@ -241,8 +241,13 @@
   "tab.home": "Akèy",
   "tile.speak": "Pale istwa ou",
   "tile.speakNote": "Sèvi ak vwa ou, san ekri",
-  "tile.call": "Liy telefòn",
-  "tile.callNote": "Byento: rakonte istwa ou nan telefòn. Poko gen nimewo.",
+  "tile.call": "Pale ak yon moun",
+  "tile.callNote": "Liy telefòn ak demann pou yo rele ou",
   "need.other": "Yon lòt bagay",
-  "other.placeholder": "Ekri l la a"
+  "other.placeholder": "Ekri l la a",
+  "person.title": "Pale ak yon moun",
+  "person.note": "Rele yon liy kote moun reponn, oswa mande pou yo rele ou.",
+  "person.what": "Ki èd ou bezwen?",
+  "person.button": "Mande pou yon moun rele m",
+  "person.done": "Demann lan voye bay ekip la. Yon moun ap rele ou."
 }

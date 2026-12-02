@@ -241,8 +241,13 @@
   "tab.home": "Home",
   "tile.speak": "Speak your story",
   "tile.speakNote": "Use your voice, no typing",
-  "tile.call": "Call-in line",
-  "tile.callNote": "Coming next: tell your story by phone. No number to dial yet.",
+  "tile.call": "Talk to a person",
+  "tile.callNote": "Phone lines and a call-back request",
   "need.other": "Something else",
-  "other.placeholder": "Write it here"
+  "other.placeholder": "Write it here",
+  "person.title": "Talk to a real person",
+  "person.note": "Call a line answered by people, or ask for a call back.",
+  "person.what": "What do you need help with?",
+  "person.button": "Ask a person to call me",
+  "person.done": "Request sent to the team. A person will call you back."
 }

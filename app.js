@@ -171,6 +171,13 @@
     });
     var nl = $('newsLinks'); nl.textContent = '';
     (country.newsLinks || []).forEach(function (x, i) { var a = el('a', null, x[0]); a.href = x[1]; a.target = '_blank'; a.rel = 'noopener'; if (i) nl.append(' · '); nl.append(a); });
+    var cl = $('callList'); cl.textContent = '';
+    (country.callLines || []).forEach(function (L) {
+      var row = el('div', 'callrow'); row.append(el('p', null, L.name));
+      var nums = el('p'); L.numbers.forEach(function (n) { var a = el('a', null, n[0]); a.href = 'tel:' + n[1]; nums.append(a); }); row.append(nums); cl.append(row);
+    });
+    if (country.callNote) cl.append(el('p', 'note', country.callNote));
+    $('personForm').hidden = !API;
     var rb = $('resources'), hb = $('homeResources'); rb.textContent = ''; hb.textContent = '';
     (country.resources || []).forEach(function (r) {
       var c = el('article', 'card res'); c.append(el('p', 'for', r['for']), el('p', null, r.name), el('p', 'note', r.how));
@@ -444,6 +451,16 @@
     $('look').addEventListener('change', function () { setLook($('look').value, true); });
     $('tileStart').addEventListener('click', function () { setTab('find'); go(step, true); });
     $('tileNews').addEventListener('click', function () { setTab('news'); });
+    $('tileCall').addEventListener('click', function () { setTab('help'); $('personCard').scrollIntoView({ block: 'start' }); });
+    $('hBtn').addEventListener('click', function () {
+      var name = $('hName').value.trim(), phone = $('hPhone').value.trim(), st = $('hStatus');
+      if (!name || phone.replace(/\D/g, '').length < 7) { st.textContent = t('save.needContact'); return; }
+      $('hBtn').disabled = true;
+      fetch(API + '/help', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, phone: phone, message: $('hMsg').value.trim(), language: lang, applicationId: appId }) })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); st.textContent = t('person.done'); $('hMsg').value = ''; }, function () { st.textContent = t('save.failed'); })
+        .catch(function () { st.textContent = t('save.failed'); })
+        .then(function () { $('hBtn').disabled = false; });
+    });
     $('tileSpeak').addEventListener('click', function () { skipJoin = true; setTab('find'); go(steps().indexOf('st1')); if (!listening) toggleSpeak(); });
     $('tileHelp').addEventListener('click', function () { setTab('help'); });
     $('tileOpen').addEventListener('click', function () { skipJoin = true; setTab('find'); go(steps().indexOf('st1')); var d = document.querySelector('#st1 details.more'); d.open = true; $('openId').focus(); $('openId').scrollIntoView({ block: 'center' }); });

@@ -49,7 +49,7 @@ td input { width: 170px } .note { color: var(--muted); font-size: .9rem }
         <label>Bank <select id="fBank"><option value="">All</option></select></label>
         <button id="refresh" type="button">Refresh</button>
       </div>
-      <span class="row"><a id="exportSignups" href="#">Sign-ups (CSV)</a><a id="export" href="#">Applications (CSV)</a></span>
+      <span class="row"><a id="exportHelp" href="#">Call-back requests (CSV)</a><a id="exportSignups" href="#">Sign-ups (CSV)</a><a id="export" href="#">Applications (CSV)</a></span>
     </div>
     <div class="scroll"><table><thead><tr><th>Application ID</th><th>Received</th><th>Applicant</th><th>Business</th><th>Need</th><th>Best match</th><th>Bank</th><th>Flags</th><th>Status</th><th>Staff note</th></tr></thead><tbody id="rows"></tbody></table></div>
     <p class="note" id="empty" hidden>No applications yet. Scan the code below on a phone and save one.</p>
@@ -75,7 +75,7 @@ td input { width: 170px } .note { color: var(--muted); font-size: .9rem }
 
   function drawStats(s) {
     var t = $('tiles'); t.textContent = '';
-    t.append(tile(s.signups, 'sign-ups'), tile(s.total, 'applications'), tile(s.noMatch, 'matched nothing'), tile(s.papersMissing, 'with papers missing'));
+    t.append(tile(s.helpOpen, 'asked for a person to call'), tile(s.signups, 'sign-ups'), tile(s.total, 'applications'), tile(s.noMatch, 'matched nothing'), tile(s.papersMissing, 'with papers missing'));
     var g = $('groups'); g.textContent = '';
     g.append(group('By status', s.byStatus), group('By parish', s.byRegion), group('By type of business', s.bySector), group('By programme', s.byProgramme), group('By channel', s.byChannel));
   }
@@ -116,7 +116,7 @@ td input { width: 170px } .note { color: var(--muted); font-size: .9rem }
     key = $('key').value.trim(); if (!key) return;
     load().then(function () {
       try { sessionStorage.setItem('onedoor-staff', key); } catch (e) {}
-      $('gate').hidden = true; $('main').hidden = false; $('export').href = '/api/staff/export.csv?key=' + encodeURIComponent(key); $('exportSignups').href = '/api/staff/signups.csv?key=' + encodeURIComponent(key);
+      $('gate').hidden = true; $('main').hidden = false; $('export').href = '/api/staff/export.csv?key=' + encodeURIComponent(key); $('exportSignups').href = '/api/staff/signups.csv?key=' + encodeURIComponent(key); $('exportHelp').href = '/api/staff/help.csv?key=' + encodeURIComponent(key);
       var draw = function () { var url = $('qrInput').value.trim(); if (!window.qrcode || !url) return; try { var q = qrcode(0, 'M'); q.addData(url); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) {} };
       $('qrInput').value = location.origin + '/'; $('qrInput').addEventListener('input', draw); draw();
       setInterval(function () { load().catch(function () {}); }, 8000);

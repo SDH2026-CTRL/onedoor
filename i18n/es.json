@@ -241,8 +241,13 @@
   "tab.home": "Inicio",
   "tile.speak": "Cuente su historia hablando",
   "tile.speakNote": "Use su voz, sin escribir",
-  "tile.call": "Línea telefónica",
-  "tile.callNote": "Próximamente: cuente su historia por teléfono. Aún no hay número.",
+  "tile.call": "Hablar con una persona",
+  "tile.callNote": "Líneas telefónicas y pedir una llamada",
   "need.other": "Otra cosa",
-  "other.placeholder": "Escríbalo aquí"
+  "other.placeholder": "Escríbalo aquí",
+  "person.title": "Hable con una persona",
+  "person.note": "Llame a una línea atendida por personas, o pida que le llamen.",
+  "person.what": "¿Con qué necesita ayuda?",
+  "person.button": "Pedir que me llamen",
+  "person.done": "Solicitud enviada al equipo. Una persona le llamará."
 }

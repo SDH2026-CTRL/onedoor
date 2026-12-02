@@ -1113,5 +1113,21 @@
       "a": "Tap \"Speak instead of typing\" to tell your story aloud, and \"Listen\" to hear your plan read to you. You can also switch to Spanish, French or Kreyòl at the top."
     }
   ],
-  "faqFallback": "I am not sure about that one. Try the Find money tab and tell your story, or call the Ministry on (658) 207-6791 for grants. A person at your bank or JBDC can also help."
+  "faqFallback": "I am not sure about that one. Try the Find money tab and tell your story, or call the Ministry on (658) 207-6791 for grants. A person at your bank or JBDC can also help.",
+  "callLines": [
+    {
+      "name": "Ministry of Industry, Investment and Commerce: hurricane grant helpline",
+      "numbers": [
+        [
+          "(658) 207-6791",
+          "+16582076791"
+        ],
+        [
+          "(658) 207-6176",
+          "+16582076176"
+        ]
+      ]
+    }
+  ],
+  "callNote": "OneDoor's own call-in line is coming next. Until then, this line is answered by people at the Ministry. Your own bank's branch can also help."
 }
