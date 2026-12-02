@@ -172,6 +172,13 @@
     var nl = $('newsLinks'); nl.textContent = '';
     (country.newsLinks || []).forEach(function (x, i) { var a = el('a', null, x[0]); a.href = x[1]; a.target = '_blank'; a.rel = 'noopener'; if (i) nl.append(' · '); nl.append(a); });
     var cl = $('callList'); cl.textContent = '';
+    if (country.callIn) {
+      var ci = el('div', 'callin'); ci.append(el('p', 'sub', t('callin.title')), el('p', 'num', country.callIn.number));
+      if (country.callIn.demo) ci.append(el('p', 'caution', t('callin.demo')));
+      var ol = el('ol'); country.callIn.steps.forEach(function (x) { ol.append(el('li', null, x)); }); ci.append(ol); cl.append(ci);
+    }
+    var hh = $('hHow'), keepHow = hh.value; hh.textContent = '';
+    ['call', 'whatsapp', 'text'].forEach(function (k) { var o = el('option', null, t('contact.' + k)); o.value = k; hh.append(o); }); if (keepHow) hh.value = keepHow;
     (country.callLines || []).forEach(function (L) {
       var row = el('div', 'callrow'); row.append(el('p', null, L.name));
       var nums = el('p'); L.numbers.forEach(function (n) { var a = el('a', null, n[0]); a.href = 'tel:' + n[1]; nums.append(a); }); row.append(nums); cl.append(row);
@@ -471,12 +478,13 @@
     $('hBtn').addEventListener('click', function () {
       var name = $('hName').value.trim(), phone = $('hPhone').value.trim(), st = $('hStatus');
       if (!name || phone.replace(/\D/g, '').length < 7) { st.textContent = t('save.needContact'); return; }
+      var how = t('contact.how') + ' ' + t('contact.' + ($('hHow').value || 'call')) + '.';
       if (!API) {   // the public site has no server, so the request goes out through the person's own WhatsApp
-        var w = el('a'); w.href = 'https://wa.me/?text=' + encodeURIComponent(t('appName') + ': ' + ($('hMsg').value.trim() || t('person.title')) + ' - ' + name + ', ' + phone); w.target = '_blank'; w.rel = 'noopener';
+        var w = el('a'); w.href = 'https://wa.me/?text=' + encodeURIComponent(t('appName') + ': ' + ($('hMsg').value.trim() || t('person.title')) + ' ' + how + ' - ' + name + ', ' + phone); w.target = '_blank'; w.rel = 'noopener';
         document.body.append(w); w.click(); w.remove(); st.textContent = t('person.waDone'); return;
       }
       $('hBtn').disabled = true;
-      fetch(API + '/help', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, phone: phone, message: $('hMsg').value.trim(), language: lang, applicationId: appId }) })
+      fetch(API + '/help', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, phone: phone, message: ($('hMsg').value.trim() + ' ' + how).trim(), language: lang, applicationId: appId }) })
         .then(function (r) { if (!r.ok) throw new Error(String(r.status)); st.textContent = t('person.done'); $('hMsg').value = ''; }, function () { st.textContent = t('save.failed'); })
         .catch(function () { st.textContent = t('save.failed'); })
         .then(function () { $('hBtn').disabled = false; });

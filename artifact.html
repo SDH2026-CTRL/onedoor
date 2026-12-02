@@ -121,6 +121,8 @@ details.boxed[open] { padding-bottom: 16px }
 .tile { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px; min-height: 88px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; text-align: left }
 .tile b { font-family: var(--display); font-size: 1.05rem }
 .tile span { font-weight: 400; font-size: .9rem; color: var(--muted) }
+.callin { background: var(--tint); border-radius: 14px; padding: 14px }
+.callin .num { font-family: var(--display); font-weight: 700; font-size: 1.6rem }
 .callrow a { font-family: var(--display); font-weight: 700; font-size: 1.2rem; display: inline-block; padding: 6px 0; margin-right: 16px }
 .tile.soon { border-style: dashed; background: transparent }
 .tile:first-child { background: var(--gold); border-color: var(--gold); color: #2a1205 }
@@ -361,6 +363,7 @@ details.boxed[open] { padding-bottom: 16px }
           <label for="hName"><span data-t="save.name"></span><input type="text" id="hName" autocomplete="name"></label>
           <label for="hPhone"><span data-t="save.phone"></span><input type="text" id="hPhone" inputmode="tel" autocomplete="tel"></label>
           <label for="hMsg"><span data-t="person.what"></span><input type="text" id="hMsg" maxlength="300" autocomplete="off"></label>
+          <label for="hHow"><span data-t="contact.how"></span><select id="hHow"></select></label>
           <button class="primary wide" id="hBtn" type="button"></button>
           <p class="idline" id="hStatus" role="status"></p>
         </div>

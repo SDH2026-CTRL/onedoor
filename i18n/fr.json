@@ -260,5 +260,11 @@
   "people.ask": "Demander cette aide",
   "people.msg": "Merci de me mettre en contact avec : {who}.",
   "person.whatsapp": "Envoyer ma demande par WhatsApp",
-  "person.waDone": "WhatsApp est ouvert. Choisissez à qui l'envoyer."
+  "person.waDone": "WhatsApp est ouvert. Choisissez à qui l'envoyer.",
+  "callin.title": "Appelez la ligne OneDoor",
+  "callin.demo": "Numéro de démonstration. Cette ligne n'est pas encore en service.",
+  "contact.how": "Comment devons-nous vous contacter ?",
+  "contact.call": "Appel téléphonique",
+  "contact.whatsapp": "WhatsApp",
+  "contact.text": "SMS"
 }

@@ -1156,5 +1156,15 @@
       "who": "A RADA or fisheries officer",
       "what": "For farmers and fishers: knows which support lists you are on."
     }
-  ]
+  ],
+  "callIn": {
+    "number": "(876) 555-0142",
+    "demo": true,
+    "steps": [
+      "Call the OneDoor line from any phone.",
+      "Tell your story in your own words: what you do, what happened, and what you need.",
+      "Say how you want us to contact you: a phone call, WhatsApp or a text message.",
+      "We prepare your application and contact you the way you asked."
+    ]
+  }
 }

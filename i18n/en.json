@@ -260,5 +260,11 @@
   "people.ask": "Ask for this help",
   "people.msg": "Please connect me with: {who}.",
   "person.whatsapp": "Send my request on WhatsApp",
-  "person.waDone": "WhatsApp opened. Choose who to send it to."
+  "person.waDone": "WhatsApp opened. Choose who to send it to.",
+  "callin.title": "Call the OneDoor line",
+  "callin.demo": "Demo number. This line is not in service yet.",
+  "contact.how": "How should we contact you?",
+  "contact.call": "Phone call",
+  "contact.whatsapp": "WhatsApp",
+  "contact.text": "Text message"
 }

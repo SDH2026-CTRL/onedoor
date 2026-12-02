@@ -260,5 +260,11 @@
   "people.ask": "Mande èd sa a",
   "people.msg": "Tanpri mete m an kontak ak: {who}.",
   "person.whatsapp": "Voye demann mwen sou WhatsApp",
-  "person.waDone": "WhatsApp louvri. Chwazi ki moun pou voye l."
+  "person.waDone": "WhatsApp louvri. Chwazi ki moun pou voye l.",
+  "callin.title": "Rele liy OneDoor la",
+  "callin.demo": "Nimewo demonstrasyon. Liy sa a poko an sèvis.",
+  "contact.how": "Kijan pou nou kontakte ou?",
+  "contact.call": "Apèl telefòn",
+  "contact.whatsapp": "WhatsApp",
+  "contact.text": "Mesaj tèks"
 }
