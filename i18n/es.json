@@ -223,5 +223,13 @@
   "tile.startNote": "Cuente su historia abajo",
   "tile.newsNote": "Subvenciones y préstamos, con fechas",
   "tile.helpNote": "A quién acudir para cada cosa",
-  "tile.openNote": "Escriba su número de solicitud"
+  "tile.openNote": "Escriba su número de solicitud",
+  "join.title": "Bienvenido. La esperanza empieza con una puerta.",
+  "join.lede": "Su negocio alimenta a su familia. Regístrese una vez y le ayudamos a encontrar el dinero para reconstruirlo.",
+  "join.family": "Personas en su hogar",
+  "join.consent": "Acepto que el equipo que opera este servicio me contacte, también para encuestas de seguimiento.",
+  "join.button": "Registrarme y empezar",
+  "join.skip": "Mirar primero",
+  "join.song": "Tocar una canción de esperanza",
+  "join.songStop": "Parar la canción"
 }

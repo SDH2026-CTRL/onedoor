@@ -223,5 +223,13 @@
   "tile.startNote": "Rakonte istwa ou anba a",
   "tile.newsNote": "Sibvansyon ak prè, ak dat yo",
   "tile.helpNote": "Ki kote pou ale pou chak bagay",
-  "tile.openNote": "Mete nimewo demann ou"
+  "tile.openNote": "Mete nimewo demann ou",
+  "join.title": "Byenveni. Espwa kòmanse ak yon sèl pòt.",
+  "join.lede": "Biznis ou bay fanmi ou manje. Enskri yon sèl fwa epi n ap ede ou jwenn lajan pou rebati l.",
+  "join.family": "Moun ki nan kay ou",
+  "join.consent": "Mwen dakò pou ekip k ap jere sèvis sa a kontakte m, pou ankèt swivi tou.",
+  "join.button": "Enskri epi kòmanse",
+  "join.skip": "Gade anvan",
+  "join.song": "Jwe yon chante espwa",
+  "join.songStop": "Sispann chante a"
 }

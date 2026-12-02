@@ -50,6 +50,9 @@ db.exec(`
   );
   CREATE INDEX IF NOT EXISTS applications_status ON applications(status);
   CREATE INDEX IF NOT EXISTS applications_bank ON applications(bank);
+  CREATE TABLE IF NOT EXISTS signups (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL, name TEXT NOT NULL, phone TEXT NOT NULL, household TEXT, language TEXT, channel TEXT
+  );
   CREATE TABLE IF NOT EXISTS history (
     id INTEGER PRIMARY KEY AUTOINCREMENT, application_id TEXT NOT NULL, at TEXT NOT NULL, event TEXT NOT NULL, detail TEXT
   );
@@ -150,6 +153,13 @@ const server = http.createServer(async (req, res) => {
       log(id, 'created', c.channel);
       return send(res, 201, { id, status: 'received' });
     }
+    if (p === '/api/signups' && req.method === 'POST') {
+      const b = await readBody(req);
+      if (b.consent !== true) return send(res, 400, { error: 'Consent is required.' });
+      if (!String(b.name || '').trim() || String(b.phone || '').replace(/\D/g, '').length < 7) return send(res, 400, { error: 'A name and phone number are required.' });
+      db.prepare('INSERT INTO signups (created_at, name, phone, household, language, channel) VALUES (?,?,?,?,?,?)').run(now(), str(b.name, 120), str(b.phone, 40), str(b.family, 8), str(b.language, 8), ['web', 'helper', 'phone'].includes(b.channel) ? b.channel : 'web');
+      return send(res, 201, { ok: true });
+    }
     let m = p.match(/^\/api\/applications\/([A-Za-z0-9-]{1,14})$/);
     if (m && req.method === 'GET') {
       const r = db.prepare('SELECT * FROM applications WHERE id = ?').get(cleanId(m[1]));
@@ -175,10 +185,16 @@ const server = http.createServer(async (req, res) => {
         const group = col => db.prepare(`SELECT COALESCE(${col}, 'not given') AS k, COUNT(*) AS n FROM applications GROUP BY 1 ORDER BY n DESC`).all();
         return send(res, 200, {
           total: db.prepare('SELECT COUNT(*) AS n FROM applications').get().n,
+          signups: db.prepare('SELECT COUNT(*) AS n FROM signups').get().n,
           noMatch: db.prepare('SELECT COUNT(*) AS n FROM applications WHERE matches = 0').get().n,
           papersMissing: db.prepare('SELECT COUNT(*) AS n FROM applications WHERE papers_missing > 0').get().n,
           byStatus: group('status'), byRegion: group('region'), bySector: group('sector'), byChannel: group('channel'), byProgramme: group('top_match_name')
         });
+      }
+      if (p === '/api/staff/signups.csv' && req.method === 'GET') {
+        const cols = ['id', 'created_at', 'name', 'phone', 'household', 'language', 'channel'];
+        const rows = db.prepare('SELECT ' + cols.join(', ') + ' FROM signups ORDER BY id').all();
+        return send(res, 200, cols.join(',') + '\n' + rows.map(r => cols.map(k => csv(r[k])).join(',')).join('\n') + '\n', 'text/csv; charset=utf-8');
       }
       if (p === '/api/staff/export.csv' && req.method === 'GET') {
         const cols = ['id', 'created_at', 'updated_at', 'status', 'channel', 'sector', 'region', 'need', 'disaster', 'amount_band', 'sales_band', 'collateral', 'bank', 'top_match_name', 'matches', 'papers_missing', 'contact_name', 'contact_phone', 'staff_note'];

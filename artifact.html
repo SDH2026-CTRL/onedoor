@@ -123,6 +123,17 @@ details.boxed[open] { padding-bottom: 16px }
 .tile span { font-weight: 400; font-size: .9rem; color: var(--muted) }
 .tile:first-child { background: var(--gold); border-color: var(--gold); color: #2a1205 }
 .tile:first-child span { color: #2a1205 }
+.hope { border-radius: 20px; overflow: hidden; border: 1.5px solid var(--line); line-height: 0 }
+.hope svg { display: block; height: 170px }
+@media (prefers-reduced-motion: no-preference) {
+  .hope .sun { animation: od-rise 2.6s ease-out both }
+  .hope .family { animation: od-arrive 1.4s .5s ease-out both }
+  .hope .leaf { animation: od-open 1.6s 1.4s ease-in-out both; transform-origin: 252px 94px }
+}
+.hope .leaf { transform: scaleX(.18); transform-origin: 252px 94px }
+@keyframes od-rise { from { transform: translateY(46px) } to { transform: translateY(0) } }
+@keyframes od-arrive { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes od-open { from { transform: scaleX(1) } to { transform: scaleX(.18) } }
 .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px }
 .tabs button { background: transparent; color: var(--hero-ink); border-color: var(--hero-ink); border-radius: 999px; min-height: 44px; padding: 8px 6px; font-size: .95rem }
 .tabs button[aria-pressed="true"] { background: var(--bg); color: var(--ink); border-color: var(--bg) }
@@ -156,7 +167,41 @@ details.boxed[open] { padding-bottom: 16px }
   </div>
 
   <div id="viewFind">
-    <section id="st1">
+    <section id="st0">
+      <div class="hope" aria-hidden="true">
+        <svg viewBox="0 0 320 150" width="100%" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="150" fill="var(--tint)"/>
+          <g class="sun"><circle cx="150" cy="92" r="30" fill="var(--gold)"/><g stroke="var(--gold)" stroke-width="4" stroke-linecap="round"><line x1="150" y1="46" x2="150" y2="34"/><line x1="108" y1="66" x2="98" y2="58"/><line x1="192" y1="66" x2="202" y2="58"/><line x1="96" y1="96" x2="84" y2="96"/><line x1="204" y1="96" x2="216" y2="96"/></g></g>
+          <path d="M0 118 Q80 84 170 112 T320 100 V150 H0Z" fill="var(--brand)"/>
+          <path d="M0 132 Q110 108 210 128 T320 122 V150 H0Z" fill="var(--hero-bg)" opacity=".55"/>
+          <g class="doorway"><rect x="250" y="62" width="40" height="64" rx="3" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><rect class="leaf" x="252" y="64" width="36" height="60" rx="2" fill="var(--hero-bg)"/><circle class="leaf" cx="281" cy="96" r="2.5" fill="var(--gold)"/></g>
+          <g class="family" fill="var(--ink)" stroke="var(--ink)" stroke-width="3" stroke-linecap="round">
+            <circle cx="60" cy="84" r="8"/><rect x="52" y="94" width="16" height="32" rx="8"/>
+            <circle cx="88" cy="100" r="6"/><rect x="82" y="108" width="12" height="20" rx="6"/>
+            <circle cx="112" cy="104" r="5.5"/><rect x="106.500" y="111" width="11" height="17" rx="5.5"/>
+            <circle cx="140" cy="86" r="8"/><rect x="132" y="96" width="16" height="32" rx="8"/>
+            <line x1="68" y1="106" x2="82" y2="114"/><line x1="94" y1="114" x2="106" y2="116"/><line x1="118" y1="116" x2="132" y2="108"/>
+          </g>
+        </svg>
+      </div>
+      <p class="eyebrow" data-t="themeLine"></p>
+      <h1 data-t="join.title"></h1>
+      <p class="lede" data-t="join.lede"></p>
+      <div class="card">
+        <div class="grid">
+          <label for="jName"><span data-t="save.name"></span><input type="text" id="jName" autocomplete="name"></label>
+          <label for="jPhone"><span data-t="save.phone"></span><input type="text" id="jPhone" inputmode="tel" autocomplete="tel"></label>
+          <label for="jFamily"><span data-t="join.family"></span><select id="jFamily"><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option value="6+">6+</option></select></label>
+        </div>
+        <label class="check" for="jConsent"><input type="checkbox" id="jConsent"><span data-t="join.consent"></span></label>
+        <button class="primary wide" id="joinBtn" type="button" data-t="join.button"></button>
+        <button class="ghost wide" id="skipBtn" type="button" data-t="join.skip"></button>
+        <p class="note" id="joinStatus" role="status"></p>
+      </div>
+      <button class="ghost wide" id="songBtn" type="button"></button>
+    </section>
+
+    <section id="st1" hidden>
       <div class="stack" id="hero">
         <p class="eyebrow" data-t="themeLine"></p>
         <h1 data-t="tagline">Tell your story once. Find the door.</h1>

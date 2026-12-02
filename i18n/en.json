@@ -223,5 +223,13 @@
   "tile.startNote": "Tell your story below",
   "tile.newsNote": "Grants and loans, with dates",
   "tile.helpNote": "Who to go to for what",
-  "tile.openNote": "Enter your application ID"
+  "tile.openNote": "Enter your application ID",
+  "join.title": "Welcome. Hope starts with one door.",
+  "join.lede": "Your business feeds your family. Sign up once and we will help you find the money to rebuild it.",
+  "join.family": "People in your household",
+  "join.consent": "I agree to be contacted by the team running this service, including for follow-up surveys.",
+  "join.button": "Sign up and start",
+  "join.skip": "Look around first",
+  "join.song": "Play a song of hope",
+  "join.songStop": "Stop the song"
 }

@@ -223,5 +223,13 @@
   "tile.startNote": "Racontez votre histoire ci-dessous",
   "tile.newsNote": "Subventions et prêts, avec les dates",
   "tile.helpNote": "À qui s'adresser pour quoi",
-  "tile.openNote": "Entrez votre numéro de demande"
+  "tile.openNote": "Entrez votre numéro de demande",
+  "join.title": "Bienvenue. L'espoir commence par une porte.",
+  "join.lede": "Votre entreprise nourrit votre famille. Inscrivez-vous une fois et nous vous aidons à trouver l'argent pour la reconstruire.",
+  "join.family": "Personnes dans votre foyer",
+  "join.consent": "J'accepte d'être contacté par l'équipe qui gère ce service, y compris pour des enquêtes de suivi.",
+  "join.button": "M'inscrire et commencer",
+  "join.skip": "Regarder d'abord",
+  "join.song": "Jouer une chanson d'espoir",
+  "join.songStop": "Arrêter la chanson"
 }

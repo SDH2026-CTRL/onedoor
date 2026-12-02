@@ -40,7 +40,7 @@
     $('lang').setAttribute('aria-label', t('lang'));
     var src = $('sources'); src.textContent = t('foot.sources') + ': ';
     country.sources.forEach(function (s, i) { var a = el('a', null, s[0]); a.href = s[1]; a.target = '_blank'; a.rel = 'noopener'; if (i) src.append(' · '); src.append(a); });
-    setSpeakLabel(); setListenLabel(); setSendLabel();
+    setSpeakLabel(); setListenLabel(); setSendLabel(); setSongLabel();
   }
 
   function buildFields() {
@@ -102,6 +102,7 @@
   }
   function resetPerson(keepSaved) {
     story.value = ''; answers = {}; papers = {}; isExample = false; lastRead = null; appId = null;
+    if (helper) { skipJoin = false; ['jName', 'jPhone', 'jFamily'].forEach(function (id) { $(id).value = ''; }); $('jConsent').checked = false; $('joinStatus').textContent = ''; }
     $('consent').checked = false; $('saveStatus').textContent = '';
     ['cName', 'cPhone', 'v1name', 'v1role', 'v2name', 'v2role'].forEach(function (id) { $(id).value = ''; });
     if (!keepSaved) store(KEY, null);
@@ -114,9 +115,11 @@
 
   // ---- Screens ----------------------------------------------------------------------------------
   // One thing per screen. Screens with nothing to show are skipped.
-  var ALL = ['st1', 'st2', 'st2b', 'st3', 'st4', 'st5', 'st6', 'st7', 'st8'], tab = 'find';
+  var ALL = ['st0', 'st1', 'st2', 'st2b', 'st3', 'st4', 'st5', 'st6', 'st7', 'st8'], tab = 'find';
+  var JOINKEY = 'onedoor-joined', joined = false, skipJoin = false;
   function steps() {
-    var c = current(), S = ['st1', 'st2', 'st2b', 'st3'];
+    var c = current(), S = (helper ? !skipJoin : (!joined && !skipJoin)) ? ['st0'] : [];
+    S.push('st1', 'st2', 'st2b', 'st3');
     if (c.gs.length || E.test(country.reliefWhen, answers) || answers.need === 'refinance') S.push('st4');
     if (c.ms.length > 1) S.push('st5');
     S.push('st6', 'st7'); if (API) S.push('st8');
@@ -132,13 +135,14 @@
     $('backBtn').hidden = step === 0;
     var f = $('fwdBtn'), last = step === S.length - 1;
     f.hidden = last && !helper;
-    f.textContent = last ? t('nav.nextPerson') : step === 0 ? t('nav.next1') : S[step + 1] === 'st3' ? t('nav.next2') : t('nav.next');
+    f.textContent = last ? t('nav.nextPerson') : S[step] === 'st1' ? t('nav.next1') : S[step + 1] === 'st3' ? t('nav.next2') : t('nav.next');
+    $('nav').hidden = tab !== 'find' || S[step] === 'st0';
     if (!quiet) { window.scrollTo(0, 0); var h = $(S[step]).querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} } }
   }
   function setTab(name) {
     tab = name;
     $('viewFind').hidden = name !== 'find'; $('viewNews').hidden = name !== 'news'; $('viewHelp').hidden = name !== 'help';
-    $('nav').hidden = $('progress').hidden = name !== 'find';
+    $('progress').hidden = name !== 'find'; $('nav').hidden = name !== 'find' || steps()[step] === 'st0';
     Array.prototype.forEach.call($('tabs').children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tab') === name)); });
     window.scrollTo(0, 0);
   }
@@ -288,6 +292,7 @@
   function payload() {
     var c = current(), x = extra();
     var app = E.exportApplication(country, lang, story.value, answers, papers, x.vouchers, c.ms, c.gs);
+    app.household = $('jFamily').value || null;
     app.voucherDetail = [['v1name', 'v1role'], ['v2name', 'v2role']].map(function (ids) { return { name: $(ids[0]).value.trim(), role: $(ids[1]).value }; });
     return { application: app, contact: { name: $('cName').value.trim(), phone: $('cPhone').value.trim() }, consent: $('consent').checked, channel: helper ? 'helper' : 'web' };
   }
@@ -296,7 +301,8 @@
     if (!$('cName').value.trim() || $('cPhone').value.replace(/\D/g, '').length < 7) { st.textContent = t('save.needContact'); ($('cName').value.trim() ? $('cPhone') : $('cName')).focus(); return; }
     if (!$('consent').checked) { st.textContent = t('save.needConsent'); return; }
     $('sendBtn').disabled = true;
-    fetch(API + '/applications' + (appId ? '/' + encodeURIComponent(appId) : ''), { method: appId ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload()) })
+    var post = function (id) { return fetch(API + '/applications' + (id ? '/' + encodeURIComponent(id) : ''), { method: id ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload()) }); };
+    post(appId).then(function (r) { if (r.status === 404 && appId) { appId = null; return post(null); } return r; })   // the saved ID no longer exists: save as new
       .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then(function (d) { appId = d.id; isExample = false; st.textContent = t('save.done', { id: d.id }); setSendLabel(); saveProfile(); },
             function () { st.textContent = t('save.failed'); })
@@ -314,8 +320,40 @@
       $('cName').value = (d.contact && d.contact.name) || ''; $('cPhone').value = (d.contact && d.contact.phone) || ''; $('consent').checked = true;
       appId = d.id; isExample = false; $('saveStatus').textContent = t('save.id', { id: d.id });
       st.textContent = t('open.loaded', { id: d.id, status: t('status.' + d.status) });
-      render(); go(1);
+      skipJoin = true; render(); go(steps().indexOf('st2'));
     }, function () { st.textContent = t('open.notFound'); });
+  }
+
+  // ---- Sign-up: name and phone once, used again when the application is saved ----------------------
+  function join() {
+    var name = $('jName').value.trim(), phone = $('jPhone').value.trim(), st = $('joinStatus');
+    if (!name || phone.replace(/\D/g, '').length < 7) { st.textContent = t('save.needContact'); (name ? $('jPhone') : $('jName')).focus(); return; }
+    if (!$('jConsent').checked) { st.textContent = t('save.needConsent'); return; }
+    $('cName').value = name; $('cPhone').value = phone; $('consent').checked = true; st.textContent = '';
+    if (!helper) { joined = true; store(JOINKEY, JSON.stringify({ name: name, phone: phone, family: $('jFamily').value })); }
+    else skipJoin = true;
+    if (API) fetch(API + '/signups', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, phone: phone, family: $('jFamily').value, consent: true, language: lang, channel: helper ? 'helper' : 'web' }) }).catch(function () {});
+    go(0);
+  }
+  // A short original tune, made on the phone itself so there is no sound file to download.
+  var song = null;
+  function setSongLabel() { $('songBtn').textContent = song ? t('join.songStop') : t('join.song'); }
+  function toggleSong() {
+    if (song) { try { song.close(); } catch (e) {} song = null; setSongLabel(); return; }
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    var ctx = new AC(), t0 = ctx.currentTime + 0.05, beat = 0.42;
+    var F = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0, A4: 440.0, C5: 523.25, D5: 587.33, E5: 659.25, C3: 130.81, F3: 174.61, G3: 196.0, A3: 220.0 };
+    var tune = ['C4', 'E4', 'G4', 'C5', 'A4', 'G4', 'E4', 'G4', 'F4', 'A4', 'C5', 'A4', 'G4', 'E4', 'D4', 'E4', 'C4', 'E4', 'G4', 'C5', 'D5', 'C5', 'A4', 'G4', 'F4', 'G4', 'A4', 'G4', 'E4', 'D4', 'C4', 'C4'];
+    var bass = ['C3', 'A3', 'F3', 'G3', 'C3', 'A3', 'F3', 'C3'];
+    var note = function (f, at, len, vol, type) {
+      var o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol, at + 0.03); g.gain.exponentialRampToValueAtTime(0.001, at + len);
+      o.connect(g); g.connect(ctx.destination); o.start(at); o.stop(at + len + 0.05);
+    };
+    tune.forEach(function (n, i) { note(F[n], t0 + i * beat, beat * 1.6, 0.16, 'triangle'); });
+    bass.forEach(function (n, i) { note(F[n], t0 + i * beat * 4, beat * 3.8, 0.1, 'sine'); });
+    song = ctx; setSongLabel();
+    setTimeout(function () { if (song === ctx) { try { ctx.close(); } catch (e) {} song = null; setSongLabel(); } }, (tune.length * beat + 1.2) * 1000);
   }
 
   // ---- Start ------------------------------------------------------------------------------------
@@ -334,8 +372,8 @@
     story.addEventListener('input', function () { isExample = false; });
     $('fwdBtn').addEventListener('click', function () {
       var S = steps();
-      if (step === S.length - 1) { if (helper) { helped += 1; resetPerson(true); render(); go(0); story.focus(); } return; }
-      if (step === 0) { readNow(); if (!$('readStatus').textContent || $('readStatus').textContent === t('s2.readClaude')) $('readStatus').textContent = t('s2.hint'); }
+      if (step === S.length - 1) { if (helper) { helped += 1; resetPerson(true); render(); go(0); } return; }
+      if (S[step] === 'st1') { readNow(); if (!$('readStatus').textContent || $('readStatus').textContent === t('s2.readClaude')) $('readStatus').textContent = t('s2.hint'); }
       go(step + 1);
     });
     $('backBtn').addEventListener('click', function () { go(step - 1); });
@@ -346,11 +384,14 @@
     $('tileHelp').addEventListener('click', function () { setTab('help'); });
     $('tileOpen').addEventListener('click', function () { var d = document.querySelector('#st1 details.more'); d.open = true; $('openId').focus(); $('openId').scrollIntoView({ block: 'center' }); });
     $('clearBtn').addEventListener('click', function () { resetPerson(); render(); story.focus(); });
-    $('forgetBtn').addEventListener('click', function () { resetPerson(); useExample(); render(); });
+    $('forgetBtn').addEventListener('click', function () { resetPerson(); store(JOINKEY, null); joined = false; useExample(); render(); });
     $('helper').addEventListener('change', function () { helper = $('helper').checked; resetPerson(true); if (!helper) restoreOwn(); render(); if (helper) story.focus(); });
     ['v1name', 'v1role', 'v2name', 'v2role'].forEach(function (id) { $(id).addEventListener('input', renderOutputs); $(id).addEventListener('change', renderOutputs); });
     $('sendBtn').addEventListener('click', sendApplication);
     $('openBtn').addEventListener('click', openApplication);
+    $('joinBtn').addEventListener('click', join);
+    $('skipBtn').addEventListener('click', function () { skipJoin = true; go(0); });
+    $('songBtn').addEventListener('click', toggleSong);
     $('speakBtn').addEventListener('click', toggleSpeak);
     $('listenBtn').addEventListener('click', toggleListen);
     $('copyBtn').addEventListener('click', function () {
@@ -397,6 +438,7 @@
       var saved = read(LANGKEY), nav = (navigator.language || 'en').slice(0, 2);
       lang = LANGS[saved] ? saved : (LANGS[nav] ? nav : 'en');
       buildFields(); buildPapers(); restoreOwn(); capabilities();
+      try { var j = JSON.parse(read(JOINKEY) || 'null'); if (j && j.name) { joined = true; $('cName').value = $('jName').value = String(j.name); $('cPhone').value = $('jPhone').value = String(j.phone || ''); $('jFamily').value = String(j.family || ''); } } catch (e) {}
       return setLang(lang, true);
     }).then(function () { go(0, true); document.body.classList.add('ready'); })
       .catch(function (e) { $('lede').textContent = 'Could not load. Check your connection and reload. (' + e.message + ')'; });
