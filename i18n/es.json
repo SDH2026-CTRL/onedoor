@@ -235,5 +235,7 @@
   "chat.title": "Pregunte a OneDoor",
   "chat.label": "Su pregunta",
   "chat.placeholder": "Por ejemplo: perdí mi tarjeta TRN",
-  "chat.ask": "Preguntar"
+  "chat.ask": "Preguntar",
+  "sound.mute": "Silenciar",
+  "sound.play": "Tocar canción"
 }

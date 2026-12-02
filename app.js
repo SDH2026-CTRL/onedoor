@@ -337,16 +337,30 @@
   }
   // A short original tune, made on the phone itself so there is no sound file to download.
   var song = null, player = null;
-  function setSongLabel() { $('songBtn').textContent = (song || player) ? t('join.songStop') : t('join.song'); }
+  var MUTEKEY = 'onedoor-muted';
+  function setSongLabel() { var on = !!(song || player); $('songBtn').textContent = on ? t('join.songStop') : t('join.song'); $('muteBtn').textContent = on ? t('sound.mute') : t('sound.play'); }
   // The team's own recording is fetched only when someone taps the button; the built-in tune is the fallback.
   function toggleSong() {
-    if (player) { player.pause(); player = null; setSongLabel(); return; }
-    if (song) { synthSong(); return; }
+    if (player) { player.pause(); player = null; store(MUTEKEY, '1'); setSongLabel(); return; }
+    if (song) { synthSong(); store(MUTEKEY, '1'); return; }
+    store(MUTEKEY, null);
     var a = new Audio('assets/song.m4a'); player = a; setSongLabel();
     var fail = function () { if (player === a) { player = null; synthSong(); } };
     a.addEventListener('ended', function () { if (player === a) { player = null; setSongLabel(); } });
     a.addEventListener('error', fail);
     var p = a.play(); if (p && p.catch) p.catch(fail);
+  }
+  // Plays by itself where the browser allows it; otherwise it starts at the first tap. Mute is remembered.
+  function autoSong() {
+    if (read(MUTEKEY) === '1' || player || song) return;
+    var a = new Audio('assets/song.m4a'); player = a; setSongLabel();
+    a.addEventListener('ended', function () { if (player === a) { player = null; setSongLabel(); } });
+    var p = a.play();
+    if (p && p.catch) p.catch(function () {
+      if (player === a) { player = null; setSongLabel(); }
+      var once = function (ev) { document.removeEventListener('pointerdown', once, true); if (ev.target && (ev.target.id === 'muteBtn' || ev.target.id === 'songBtn')) return; if (read(MUTEKEY) !== '1' && !player && !song) { var b = new Audio('assets/song.m4a'); player = b; setSongLabel(); b.addEventListener('ended', function () { if (player === b) { player = null; setSongLabel(); } }); var q = b.play(); if (q && q.catch) q.catch(function () { if (player === b) { player = null; setSongLabel(); } }); } };
+      document.addEventListener('pointerdown', once, true);
+    });
   }
   function synthSong() {
     if (song) { try { song.close(); } catch (e) {} song = null; setSongLabel(); return; }
@@ -419,6 +433,7 @@
     $('joinBtn').addEventListener('click', join);
     $('skipBtn').addEventListener('click', function () { skipJoin = true; go(0); });
     $('songBtn').addEventListener('click', toggleSong);
+    $('muteBtn').addEventListener('click', toggleSong);
     $('chatBtn').addEventListener('click', function () { askChat(); });
     $('chatQ').addEventListener('keydown', function (e) { if (e.key === 'Enter') askChat(); });
     $('speakBtn').addEventListener('click', toggleSpeak);
@@ -469,7 +484,7 @@
       buildFields(); buildPapers(); restoreOwn(); capabilities();
       try { var j = JSON.parse(read(JOINKEY) || 'null'); if (j && j.name) { joined = true; $('cName').value = $('jName').value = String(j.name); $('cPhone').value = $('jPhone').value = String(j.phone || ''); $('jFamily').value = String(j.family || ''); } } catch (e) {}
       return setLang(lang, true);
-    }).then(function () { go(0, true); document.body.classList.add('ready'); })
+    }).then(function () { go(0, true); document.body.classList.add('ready'); if (!inClaude) autoSong(); })
       .catch(function (e) { $('lede').textContent = 'Could not load. Check your connection and reload. (' + e.message + ')'; });
     if (!inClaude && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(function () {});
   });

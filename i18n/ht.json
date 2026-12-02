@@ -235,5 +235,7 @@
   "chat.title": "Mande OneDoor",
   "chat.label": "Kesyon ou",
   "chat.placeholder": "Pa egzanp: mwen pèdi kat TRN mwen",
-  "chat.ask": "Mande"
+  "chat.ask": "Mande",
+  "sound.mute": "Koupe son",
+  "sound.play": "Jwe chante a"
 }

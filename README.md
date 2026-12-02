@@ -144,5 +144,5 @@ MIT. See `LICENSE`.
 
 ## Credits
 
-- Sign-up photo: "Smiling black family embracing near fence in countryside" by Any Lane, from Pexels (https://www.pexels.com/photo/smiling-black-family-embracing-near-fence-in-countryside-5727778/), used under the Pexels licence. It is not covered by this repo's MIT licence.
+- Sign-up photo: "Content young black female model smiling in studio" by EVG Kowalievska, from Pexels (https://www.pexels.com/photo/content-young-black-female-model-smiling-in-studio-4171762/), cropped, used under the Pexels licence. It is not covered by this repo's MIT licence.
 - Song (`assets/song.m4a`): a recording supplied by the OneDoor team. It is not covered by this repo's MIT licence.

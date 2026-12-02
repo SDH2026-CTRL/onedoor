@@ -116,9 +116,9 @@ details.boxed[open] { padding-bottom: 16px }
 :root[data-look="island"] { --bg: #fffdf4; --surface: #ffffff; --ink: #121212; --muted: #4a4a40; --line: #e4dfc8; --brand: #00843d; --brand-ink: #ffffff; --gold: #fed100; --tint: #f3f0d8; --hero-bg: #121212; --hero-ink: #fed100; }
 @media (prefers-color-scheme: dark) { :root[data-look="island"]:not([data-theme="light"]) { --bg: #0f0f0c; --surface: #1b1b16; --ink: #f5f2e3; --muted: #b5b09a; --line: #33312a; --brand: #2fbf71; --brand-ink: #06200f; --gold: #fed100; --tint: #24231c; --hero-bg: #fed100; --hero-ink: #121212; color-scheme: dark } }
 :root[data-look="island"][data-theme="dark"] { --bg: #0f0f0c; --surface: #1b1b16; --ink: #f5f2e3; --muted: #b5b09a; --line: #33312a; --brand: #2fbf71; --brand-ink: #06200f; --gold: #fed100; --tint: #24231c; --hero-bg: #fed100; --hero-ink: #121212; color-scheme: dark }
-:root[data-look="reef"] { --bg: #f2f9f9; --surface: #ffffff; --ink: #0d2b33; --muted: #47626a; --line: #cfe2e4; --brand: #0b7285; --brand-ink: #ffffff; --gold: #ff8a5b; --tint: #e0f1f3; --hero-bg: #0b7285; --hero-ink: #ffffff; }
-@media (prefers-color-scheme: dark) { :root[data-look="reef"]:not([data-theme="light"]) { --bg: #0a1a1f; --surface: #11272e; --ink: #e6f4f6; --muted: #9fbcc2; --line: #20404a; --brand: #4cc9d8; --brand-ink: #052228; --gold: #ff8a5b; --tint: #16323a; --hero-bg: #4cc9d8; --hero-ink: #052228; color-scheme: dark } }
-:root[data-look="reef"][data-theme="dark"] { --bg: #0a1a1f; --surface: #11272e; --ink: #e6f4f6; --muted: #9fbcc2; --line: #20404a; --brand: #4cc9d8; --brand-ink: #052228; --gold: #ff8a5b; --tint: #16323a; --hero-bg: #4cc9d8; --hero-ink: #052228; color-scheme: dark }
+:root[data-look="reef"] { --bg: #f2f9f9; --surface: #ffffff; --ink: #0d2b33; --muted: #47626a; --line: #cfe2e4; --brand: #0b7285; --brand-ink: #ffffff; --gold: #ffd23f; --tint: #e0f1f3; --hero-bg: #0b7285; --hero-ink: #ffffff; }
+@media (prefers-color-scheme: dark) { :root[data-look="reef"]:not([data-theme="light"]) { --bg: #0a1a1f; --surface: #11272e; --ink: #e6f4f6; --muted: #9fbcc2; --line: #20404a; --brand: #4cc9d8; --brand-ink: #052228; --gold: #ffd23f; --tint: #16323a; --hero-bg: #4cc9d8; --hero-ink: #052228; color-scheme: dark } }
+:root[data-look="reef"][data-theme="dark"] { --bg: #0a1a1f; --surface: #11272e; --ink: #e6f4f6; --muted: #9fbcc2; --line: #20404a; --brand: #4cc9d8; --brand-ink: #052228; --gold: #ffd23f; --tint: #16323a; --hero-bg: #4cc9d8; --hero-ink: #052228; color-scheme: dark }
 :root[data-look="sunrise"] { --bg: #fff7ef; --surface: #ffffff; --ink: #2a1a12; --muted: #6b5446; --line: #f0dccb; --brand: #c2410c; --brand-ink: #ffffff; --gold: #f5b301; --tint: #fde8d6; --hero-bg: #c2410c; --hero-ink: #ffffff; }
 @media (prefers-color-scheme: dark) { :root[data-look="sunrise"]:not([data-theme="light"]) { --bg: #1a120d; --surface: #261a13; --ink: #fbeee4; --muted: #c9ad9b; --line: #40291c; --brand: #ff8a4c; --brand-ink: #2a1205; --gold: #f5b301; --tint: #33221a; --hero-bg: #ff8a4c; --hero-ink: #2a1205; color-scheme: dark } }
 :root[data-look="sunrise"][data-theme="dark"] { --bg: #1a120d; --surface: #261a13; --ink: #fbeee4; --muted: #c9ad9b; --line: #40291c; --brand: #ff8a4c; --brand-ink: #2a1205; --gold: #f5b301; --tint: #33221a; --hero-bg: #ff8a4c; --hero-ink: #2a1205; color-scheme: dark }
@@ -147,6 +147,9 @@ details.boxed[open] { padding-bottom: 16px }
 .bubble { border-radius: 14px; padding: 10px 14px; max-width: 92%; overflow-wrap: anywhere }
 .bubble.me { align-self: flex-end; background: var(--hero-bg); color: var(--hero-ink) }
 .bubble.bot { align-self: flex-start; background: var(--tint); color: var(--ink) }
+.mutebtn { align-self: flex-end; background: var(--gold); color: #2a1205; min-height: 40px; padding: 6px 14px; border-radius: 999px; font-size: .9rem }
+#st0 .eyebrow, #st1 .eyebrow { align-self: flex-start; background: var(--gold); color: #2a1205; padding: 5px 12px; border-radius: 999px }
+#joinBtn { background: var(--gold); color: #2a1205 }
 .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px }
 .tabs button { background: transparent; color: var(--hero-ink); border-color: var(--hero-ink); border-radius: 999px; min-height: 44px; padding: 8px 6px; font-size: .95rem }
 .tabs button[aria-pressed="true"] { background: var(--bg); color: var(--ink); border-color: var(--bg) }
@@ -176,13 +179,14 @@ details.boxed[open] { padding-bottom: 16px }
       <button type="button" data-tab="news" aria-pressed="false" data-t="tab.news"></button>
       <button type="button" data-tab="help" aria-pressed="false" data-t="tab.help"></button>
     </div>
+    <button type="button" id="muteBtn" class="mutebtn"></button>
     <div id="progress"><small id="progText"></small><div class="dots" id="dots" aria-hidden="true"></div></div>
     <div class="banner" id="helperBar" hidden><span id="helperText"></span></div>
   </div>
 
   <div id="viewFind">
     <section id="st0">
-      <img class="famphoto" src="assets/family.jpg" width="720" height="480" alt="A smiling family of four standing close together outdoors">
+      <img class="famphoto" src="assets/family.jpg" width="600" height="400" alt="A smiling young woman against a bright yellow background">
       <div class="hope" aria-hidden="true">
         <svg viewBox="0 0 320 150" width="100%" preserveAspectRatio="xMidYMid slice">
           <rect width="320" height="150" fill="var(--tint)"/>
