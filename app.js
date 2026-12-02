@@ -110,7 +110,8 @@
   function useExample() { var ex = country.examples[0]; story.value = ex.story; answers = E.readStory(country, ex.story); lastRead = ex.story; papers = {}; isExample = true; }
   function restoreOwn() {
     var s = loadProfile();
-    if (s && s.story.trim()) { story.value = s.story; answers = s.answers; papers = s.papers; appId = s.appId; lastRead = s.story; isExample = false; } else useExample();
+    if (s && s.story.trim()) { story.value = s.story; answers = s.answers; papers = s.papers; appId = s.appId; lastRead = s.story; isExample = false; }
+    else { story.value = ''; answers = {}; papers = {}; lastRead = null; isExample = false; }   // a new visitor starts with an empty form
   }
 
   // ---- Screens ----------------------------------------------------------------------------------
@@ -425,7 +426,7 @@
     $('tileHelp').addEventListener('click', function () { setTab('help'); });
     $('tileOpen').addEventListener('click', function () { var d = document.querySelector('#st1 details.more'); d.open = true; $('openId').focus(); $('openId').scrollIntoView({ block: 'center' }); });
     $('clearBtn').addEventListener('click', function () { resetPerson(); render(); story.focus(); });
-    $('forgetBtn').addEventListener('click', function () { resetPerson(); store(JOINKEY, null); joined = false; useExample(); render(); });
+    $('forgetBtn').addEventListener('click', function () { resetPerson(); store(JOINKEY, null); joined = false; ['jName', 'jPhone', 'jFamily', 'cName', 'cPhone'].forEach(function (id) { $(id).value = ''; }); $('jConsent').checked = $('consent').checked = false; render(); go(0); });
     $('helper').addEventListener('change', function () { helper = $('helper').checked; resetPerson(true); if (!helper) restoreOwn(); render(); if (helper) story.focus(); });
     ['v1name', 'v1role', 'v2name', 'v2role'].forEach(function (id) { $(id).addEventListener('input', renderOutputs); $(id).addEventListener('change', renderOutputs); });
     $('sendBtn').addEventListener('click', sendApplication);
