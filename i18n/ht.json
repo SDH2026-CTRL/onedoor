@@ -24,8 +24,8 @@
   "banner.forget": "Efase enfòmasyon mwen yo",
   "helper.bar": "Mòd èd: anyen pa sere sou telefòn sa a. Moun nou ede: {n}.",
   "nav.back": "Tounen",
-  "nav.next1": "Verifye enfòmasyon m",
-  "nav.next2": "Montre pòt mwen",
+  "nav.next1": "Pwochen etap",
+  "nav.next2": "Louvri pòt mwen",
   "nav.nextPerson": "Pwochen moun",
   "s2.title": "Èske nou byen konprann?",
   "s2.hint": "Chanje sa ki pa bon, epi ranpli sa ki make.",
@@ -207,7 +207,7 @@
   "tab.find": "Jwenn lajan",
   "tab.news": "Nouvèl",
   "tab.help": "Èd",
-  "nav.next": "Kontinye",
+  "nav.next": "Pwochen etap",
   "s2b.title": "Kèk chif",
   "s5.title": "Lòt prè ak garanti",
   "news.title": "Nouvèl sou rekiperasyon",
@@ -242,5 +242,7 @@
   "tile.speak": "Pale istwa ou",
   "tile.speakNote": "Sèvi ak vwa ou, san ekri",
   "tile.call": "Liy telefòn",
-  "tile.callNote": "Byento: rakonte istwa ou nan telefòn. Poko gen nimewo."
+  "tile.callNote": "Byento: rakonte istwa ou nan telefòn. Poko gen nimewo.",
+  "need.other": "Yon lòt bagay",
+  "other.placeholder": "Ekri l la a"
 }

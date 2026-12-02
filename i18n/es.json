@@ -24,8 +24,8 @@
   "banner.forget": "Borrar mis datos",
   "helper.bar": "Modo ayudante: no se guarda nada en este teléfono. Personas ayudadas: {n}.",
   "nav.back": "Atrás",
-  "nav.next1": "Revisar mis datos",
-  "nav.next2": "Ver mi puerta",
+  "nav.next1": "Siguiente paso",
+  "nav.next2": "Abrir mi puerta",
   "nav.nextPerson": "Siguiente persona",
   "s2.title": "¿Entendimos bien?",
   "s2.hint": "Cambie lo que esté mal y complete lo que esté marcado.",
@@ -207,7 +207,7 @@
   "tab.find": "Buscar dinero",
   "tab.news": "Noticias",
   "tab.help": "Ayuda",
-  "nav.next": "Siguiente",
+  "nav.next": "Siguiente paso",
   "s2b.title": "Algunos números",
   "s5.title": "Más préstamos y garantías",
   "news.title": "Noticias de recuperación",
@@ -242,5 +242,7 @@
   "tile.speak": "Cuente su historia hablando",
   "tile.speakNote": "Use su voz, sin escribir",
   "tile.call": "Línea telefónica",
-  "tile.callNote": "Próximamente: cuente su historia por teléfono. Aún no hay número."
+  "tile.callNote": "Próximamente: cuente su historia por teléfono. Aún no hay número.",
+  "need.other": "Otra cosa",
+  "other.placeholder": "Escríbalo aquí"
 }

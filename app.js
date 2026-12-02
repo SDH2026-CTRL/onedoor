@@ -10,6 +10,7 @@
   var inClaude = !!(window.claude && window.claude.use);
 
   var en = {}, strings = {}, country = null, lang = 'en', FIELDS = [];
+  var notes = {};   // what the person wrote when they chose "Something else"
   var answers = {}, papers = {}, isExample = true, helper = false, helped = 0, step = 0, lastRead = null;
   var appId = null, API = CFG.apiBase || '';
   var sample = null, tts = null, dict = null, dl = null, listening = false, speaking = false, rec = null;
@@ -52,7 +53,12 @@
       var blank = el('option', null, t('notSure')); blank.value = ''; sel.append(blank);
       f.options.forEach(function (o) { var op = el('option', null, o[1]); op.value = o[0]; sel.append(op); });
       sel.addEventListener('change', function () { if (sel.value) answers[f.key] = sel.value; else delete answers[f.key]; isExample = false; render(); });
-      lab.append(sel, el('small', 'need', t('s2.need'))); $(['sector', 'disaster', 'need', 'region'].indexOf(f.key) >= 0 ? 'fieldsA' : 'fieldsB').append(lab);
+      lab.append(sel, el('small', 'need', t('s2.need')));
+      if (['sector', 'need', 'bank'].indexOf(f.key) >= 0) {
+        var ot = el('input'); ot.type = 'text'; ot.id = 'o-' + f.key; ot.placeholder = t('other.placeholder'); ot.setAttribute('aria-label', f.label + ': ' + t('other.placeholder')); ot.maxLength = 200; ot.hidden = true;
+        ot.addEventListener('input', function () { notes[f.key] = ot.value; saveProfile(); });
+        lab.append(ot);
+      } $(['sector', 'disaster', 'need', 'region'].indexOf(f.key) >= 0 ? 'fieldsA' : 'fieldsB').append(lab);
     });
   }
   function buildPapers() {
@@ -90,17 +96,19 @@
   function current() { return { ms: E.matchProducts(country, answers), gs: E.matchGrants(country, answers) }; }
   function saveProfile() {
     if (helper) return;
-    if (isExample) store(KEY, null); else store(KEY, JSON.stringify({ story: story.value, answers: answers, papers: papers, appId: appId }));
+    if (isExample) store(KEY, null); else store(KEY, JSON.stringify({ story: story.value, answers: answers, papers: papers, appId: appId, notes: notes }));
   }
   function loadProfile() {
     try {
       var p = JSON.parse(read(KEY) || 'null');
       if (!p || typeof p.story !== 'string') return null;
       var pp = {}; country.papers.forEach(function (x) { var v = p.papers && p.papers[x.id]; if (v === 'have' || v === 'lost' || v === 'never') pp[x.id] = v; });
-      return { story: p.story, answers: E.validAnswers(FIELDS, p.answers), papers: pp, appId: typeof p.appId === 'string' ? p.appId : null };
+      return { story: p.story, answers: E.validAnswers(FIELDS, p.answers), papers: pp, appId: typeof p.appId === 'string' ? p.appId : null, notes: cleanNotes(p.notes) };
     } catch (e) { return null; }
   }
+  function cleanNotes(n) { var o = {}; ['sector', 'need', 'bank'].forEach(function (k) { if (n && typeof n[k] === 'string' && n[k].trim()) o[k] = n[k].slice(0, 200); }); return o; }
   function resetPerson(keepSaved) {
+    notes = {};
     story.value = ''; answers = {}; papers = {}; isExample = false; lastRead = null; appId = null;
     if (helper) { skipJoin = false; ['jName', 'jPhone', 'jFamily'].forEach(function (id) { $(id).value = ''; }); $('jConsent').checked = false; $('joinStatus').textContent = ''; }
     $('consent').checked = false; $('saveStatus').textContent = '';
@@ -110,7 +118,7 @@
   function useExample() { var ex = country.examples[0]; story.value = ex.story; answers = E.readStory(country, ex.story); lastRead = ex.story; papers = {}; isExample = true; }
   function restoreOwn() {
     var s = loadProfile();
-    if (s && s.story.trim()) { story.value = s.story; answers = s.answers; papers = s.papers; appId = s.appId; lastRead = s.story; isExample = false; }
+    if (s && s.story.trim()) { story.value = s.story; answers = s.answers; papers = s.papers; appId = s.appId; notes = s.notes || {}; lastRead = s.story; isExample = false; }
     else { story.value = ''; answers = {}; papers = {}; lastRead = null; isExample = false; }   // a new visitor starts with an empty form
   }
 
@@ -209,6 +217,7 @@
   function render() {
     FIELDS.forEach(function (f) { $('f-' + f.key).value = answers[f.key] || ''; $('l-' + f.key).classList.toggle('unset', !answers[f.key]); });
     country.papers.forEach(function (p) { $('p-' + p.id).value = papers[p.id] || ''; });
+    ['sector', 'need', 'bank'].forEach(function (k) { var o = $('o-' + k), on = answers[k] === 'other' || answers[k] === 'otherbank'; o.hidden = !on; if (document.activeElement !== o) o.value = on ? (notes[k] || '') : ''; });
     $('bannerText').textContent = isExample ? t('banner.example') : t('banner.saved');
     $('banner').hidden = helper || (!isExample && !story.value.trim());
     $('forgetBtn').hidden = isExample;
@@ -294,6 +303,7 @@
     var c = current(), x = extra();
     var app = E.exportApplication(country, lang, story.value, answers, papers, x.vouchers, c.ms, c.gs);
     app.household = $('jFamily').value || null;
+    app.other = cleanNotes(notes);
     app.voucherDetail = [['v1name', 'v1role'], ['v2name', 'v2role']].map(function (ids) { return { name: $(ids[0]).value.trim(), role: $(ids[1]).value }; });
     return { application: app, contact: { name: $('cName').value.trim(), phone: $('cPhone').value.trim() }, consent: $('consent').checked, channel: helper ? 'helper' : 'web' };
   }
@@ -317,6 +327,7 @@
       story.value = app.story || ''; lastRead = story.value.trim();
       answers = E.validAnswers(FIELDS, { sector: a.sector, disaster: a.disaster, need: a.need, amount: a.amountBand, sales: a.salesBand, years: a.yearsBand, collateral: a.collateral, bank: a.bank, region: a.region });
       country.papers.forEach(function (p) { var v = app.papers && app.papers[p.id]; if (v === 'have' || v === 'lost' || v === 'never') papers[p.id] = v; });
+      notes = cleanNotes(app.other);
       (app.voucherDetail || []).slice(0, 2).forEach(function (v, i) { $('v' + (i + 1) + 'name').value = String(v.name || ''); $('v' + (i + 1) + 'role').value = String(v.role || ''); });
       $('cName').value = (d.contact && d.contact.name) || ''; $('cPhone').value = (d.contact && d.contact.phone) || ''; $('consent').checked = true;
       appId = d.id; isExample = false; $('saveStatus').textContent = t('save.id', { id: d.id });
@@ -458,7 +469,7 @@
     $('saveBtn').addEventListener('click', function () { var c = current(); saveFile('my-financing-plan.txt', E.planText(country, answers, c.ms, c.gs, extra(), t), 'text/plain'); });
     $('pdfBtn').addEventListener('click', function () {
       var c = current(), x = extra();
-      var doc = E.applicationDocument(country, answers, c.ms, c.gs, x, t, { id: appId, name: $('cName').value.trim(), phone: $('cPhone').value.trim(), story: story.value.trim() });
+      var doc = E.applicationDocument(country, answers, c.ms, c.gs, x, t, { id: appId, name: $('cName').value.trim(), phone: $('cPhone').value.trim(), story: story.value.trim(), other: cleanNotes(notes) });
       saveFile((appId || 'onedoor') + '-application.pdf', new Blob([window.OneDoorPDF.make(doc)], { type: 'application/pdf' }), 'application/pdf');
     });
     $('fileBtn').addEventListener('click', function () {

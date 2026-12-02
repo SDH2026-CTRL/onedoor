@@ -24,8 +24,8 @@
   "banner.forget": "Forget my details",
   "helper.bar": "Helper mode: nothing is saved on this phone. People helped: {n}.",
   "nav.back": "Back",
-  "nav.next1": "Check my details",
-  "nav.next2": "Show my door",
+  "nav.next1": "Next step",
+  "nav.next2": "Open my door",
   "nav.nextPerson": "Next person",
   "s2.title": "Did we get this right?",
   "s2.hint": "Change anything that is wrong, and fill in anything marked.",
@@ -207,7 +207,7 @@
   "tab.find": "Find money",
   "tab.news": "News",
   "tab.help": "Help",
-  "nav.next": "Next",
+  "nav.next": "Next step",
   "s2b.title": "A few numbers",
   "s5.title": "More loans and guarantees",
   "news.title": "Recovery news",
@@ -242,5 +242,7 @@
   "tile.speak": "Speak your story",
   "tile.speakNote": "Use your voice, no typing",
   "tile.call": "Call-in line",
-  "tile.callNote": "Coming next: tell your story by phone. No number to dial yet."
+  "tile.callNote": "Coming next: tell your story by phone. No number to dial yet.",
+  "need.other": "Something else",
+  "other.placeholder": "Write it here"
 }

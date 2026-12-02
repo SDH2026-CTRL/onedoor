@@ -5,7 +5,7 @@
   'use strict';
 
   var SECTORS = ['farm', 'fish', 'food', 'manu', 'distribution', 'tourism', 'education', 'health', 'creative', 'transport', 'other'];
-  var NEEDS = ['rebuild', 'equipment', 'working', 'refinance', 'expand', 'energy'];
+  var NEEDS = ['rebuild', 'equipment', 'working', 'refinance', 'expand', 'energy', 'other'];
 
   // ---- Rules -------------------------------------------------------------------------------
   // A rule value is: "x" (equals), ["x","y"] (one of), or an object with any of
@@ -169,7 +169,7 @@
     add('h2', t('pdf.business'));
     F.forEach(function (f) {
       var o = f.options.filter(function (q) { return q[0] === a[f.key]; })[0];
-      add('p', f.label.replace(/\?$/, '') + ': ' + (o ? o[1] : t('pdf.notGiven')));
+      add('p', f.label.replace(/\?$/, '') + ': ' + (o ? o[1] : t('pdf.notGiven')) + (meta.other && meta.other[f.key] ? ' - ' + String(meta.other[f.key]).slice(0, 200) : ''));
     });
     if (meta.story) { add('h2', t('pdf.story')); add('p', meta.story); }
     if (x && x.missing && x.missing.length) {

@@ -108,7 +108,7 @@ function applicationPdf(row) {
   Object.keys(papers).forEach(k => { if (papers[k] === 'lost') { lost.push(k); missing.push(k); } else if (papers[k] === 'never') missing.push(k); });
   const x = { lost, missing, vouchers: (app.vouchers || []).map(v => String(v).slice(0, 160)) };
   const doc = Engine.applicationDocument(country, a, Engine.matchProducts(country, a), Engine.matchGrants(country, a), x, tr,
-    { id: row.id, name: row.contact_name, phone: row.contact_phone, story: app.story, date: String(row.created_at).slice(0, 10) });
+    { id: row.id, name: row.contact_name, phone: row.contact_phone, story: app.story, other: app.other, date: String(row.created_at).slice(0, 10) });
   doc.splice(3, 0, { style: 'p', text: 'Status: ' + row.status + (row.staff_note ? '   |   Staff note: ' + row.staff_note : '') });
   return Pdf.make(doc);
 }
