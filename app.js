@@ -359,8 +359,16 @@
     var p = a.play();
     if (p && p.catch) p.catch(function () {
       if (player === a) { player = null; setSongLabel(); }
-      var once = function (ev) { document.removeEventListener('pointerdown', once, true); if (ev.target && (ev.target.id === 'muteBtn' || ev.target.id === 'songBtn')) return; if (read(MUTEKEY) !== '1' && !player && !song) { var b = new Audio('assets/song.m4a'); player = b; setSongLabel(); b.addEventListener('ended', function () { if (player === b) { player = null; setSongLabel(); } }); var q = b.play(); if (q && q.catch) q.catch(function () { if (player === b) { player = null; setSongLabel(); } }); } };
-      document.addEventListener('pointerdown', once, true);
+      // iPhones only allow sound from a real tap (a click), so keep trying on each tap until it starts.
+      var tryStart = function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest('#muteBtn, #songBtn')) return;
+        if (read(MUTEKEY) === '1' || player || song) { document.removeEventListener('click', tryStart, true); return; }
+        var b = new Audio('assets/song.m4a'); player = b; setSongLabel();
+        b.addEventListener('ended', function () { if (player === b) { player = null; setSongLabel(); } });
+        var q = b.play();
+        if (q && q.then) q.then(function () { document.removeEventListener('click', tryStart, true); }, function () { if (player === b) { player = null; setSongLabel(); } });
+      };
+      document.addEventListener('click', tryStart, true);
     });
   }
   function synthSong() {

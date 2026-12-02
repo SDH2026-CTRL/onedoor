@@ -141,7 +141,18 @@ const server = http.createServer(async (req, res) => {
     if (p === '/staff') return send(res, 200, fs.readFileSync(path.join(__dirname, 'staff.html')), TYPES['.html']);
     if (req.method === 'GET' && STATIC.test(p)) {
       const f = path.join(ROOT, p); if (!fs.existsSync(f)) return send(res, 404, { error: 'Not found' });
-      return send(res, 200, fs.readFileSync(f), TYPES[path.extname(f)] || 'application/octet-stream');
+      const buf = fs.readFileSync(f), type = TYPES[path.extname(f)] || 'application/octet-stream';
+      const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+      if (range && (range[1] || range[2])) {   // iPhones ask for audio in byte ranges and will not play without this
+        let start = range[1] ? Number(range[1]) : buf.length - Number(range[2]);
+        let end = range[1] && range[2] ? Number(range[2]) : buf.length - 1;
+        start = Math.max(0, start); end = Math.min(buf.length - 1, end);
+        if (start > end) { res.writeHead(416, { 'Content-Range': 'bytes */' + buf.length }); return res.end(); }
+        res.writeHead(206, { 'Content-Type': type, 'Content-Range': 'bytes ' + start + '-' + end + '/' + buf.length, 'Accept-Ranges': 'bytes', 'Content-Length': end - start + 1, 'Cache-Control': 'no-store' });
+        return res.end(buf.subarray(start, end + 1));
+      }
+      res.writeHead(200, { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Content-Length': buf.length, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+      return res.end(buf);
     }
 
     if (p === '/api/applications' && req.method === 'POST') {
