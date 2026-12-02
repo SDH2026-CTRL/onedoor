@@ -249,5 +249,7 @@
   "person.note": "Appelez une ligne où des personnes répondent, ou demandez qu'on vous rappelle.",
   "person.what": "De quoi avez-vous besoin ?",
   "person.button": "Demander qu'on me rappelle",
-  "person.done": "Demande envoyée à l'équipe. Une personne vous rappellera."
+  "person.done": "Demande envoyée à l'équipe. Une personne vous rappellera.",
+  "banks.title": "Banques qui peuvent aider",
+  "banks.named": "Prêteur désigné pour :"
 }

@@ -1129,5 +1129,6 @@
       ]
     }
   ],
-  "callNote": "OneDoor's own call-in line is coming next. Until then, this line is answered by people at the Ministry. Your own bank's branch can also help."
+  "callNote": "OneDoor's own call-in line is coming next. Until then, this line is answered by people at the Ministry. Your own bank's branch can also help.",
+  "bankAsk": "At any of these banks, ask for the business banker who handles DBJ loans. Each bank can name its own OneDoor representative here."
 }

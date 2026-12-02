@@ -249,5 +249,7 @@
   "person.note": "Llame a una línea atendida por personas, o pida que le llamen.",
   "person.what": "¿Con qué necesita ayuda?",
   "person.button": "Pedir que me llamen",
-  "person.done": "Solicitud enviada al equipo. Una persona le llamará."
+  "person.done": "Solicitud enviada al equipo. Una persona le llamará.",
+  "banks.title": "Bancos que pueden ayudar",
+  "banks.named": "Prestamista nombrado para:"
 }

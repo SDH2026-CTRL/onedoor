@@ -178,6 +178,14 @@
     });
     if (country.callNote) cl.append(el('p', 'note', country.callNote));
     $('personForm').hidden = !API;
+    // Banks and what each is a named lender for, worked out from the products in the country file.
+    var bl = $('bankList'); bl.textContent = ''; $('bankNote').textContent = country.bankAsk || '';
+    Object.keys(country.lenders).forEach(function (k) {
+      var names = country.products.filter(function (p) { return (p.lenders || []).indexOf(k) >= 0; }).map(function (p) { return p.name; });
+      if (!names.length) return;
+      var row = el('div', 'res'); row.append(el('p', 'for', country.lenders[k]), el('p', 'note', t('banks.named') + ' ' + names.join(', ')));
+      bl.append(row);
+    });
     var rb = $('resources'), hb = $('homeResources'); rb.textContent = ''; hb.textContent = '';
     (country.resources || []).forEach(function (r) {
       var c = el('article', 'card res'); c.append(el('p', 'for', r['for']), el('p', null, r.name), el('p', 'note', r.how));

@@ -249,5 +249,7 @@
   "person.note": "Call a line answered by people, or ask for a call back.",
   "person.what": "What do you need help with?",
   "person.button": "Ask a person to call me",
-  "person.done": "Request sent to the team. A person will call you back."
+  "person.done": "Request sent to the team. A person will call you back.",
+  "banks.title": "Banks that can help",
+  "banks.named": "Named lender for:"
 }
