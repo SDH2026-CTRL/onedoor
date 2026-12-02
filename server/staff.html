@@ -57,7 +57,9 @@ td input { width: 170px } .note { color: var(--muted); font-size: .9rem }
 
     <div class="tile row">
       <div id="qr"></div>
-      <div><h2>Scan to open the app</h2><p class="note" id="qrUrl"></p><p class="note">The code points at the address this page was opened from. Phones must be able to reach it.</p></div>
+      <div><h2>Scan to open the app</h2>
+        <label>Address in the code <input id="qrInput" type="text" style="width:min(100%,340px)" autocomplete="off"></label>
+        <p class="note">It starts as the address this page was opened from. Phones must be able to reach it: on the same Wi-Fi, open this page at the computer's network address, not "localhost". You can also paste any other address, such as the public site.</p></div>
     </div>
   </div>
 </div>
@@ -115,8 +117,8 @@ td input { width: 170px } .note { color: var(--muted); font-size: .9rem }
     load().then(function () {
       try { sessionStorage.setItem('onedoor-staff', key); } catch (e) {}
       $('gate').hidden = true; $('main').hidden = false; $('export').href = '/api/staff/export.csv?key=' + encodeURIComponent(key);
-      var url = location.origin + '/'; $('qrUrl').textContent = url;
-      if (window.qrcode) { var q = qrcode(0, 'M'); q.addData(url); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
+      var draw = function () { var url = $('qrInput').value.trim(); if (!window.qrcode || !url) return; try { var q = qrcode(0, 'M'); q.addData(url); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) {} };
+      $('qrInput').value = location.origin + '/'; $('qrInput').addEventListener('input', draw); draw();
       setInterval(function () { load().catch(function () {}); }, 8000);
     }, function () { $('gateMsg').textContent = 'That key was not accepted.'; });
   }
