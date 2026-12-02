@@ -251,5 +251,9 @@
   "person.button": "Pedir que me llamen",
   "person.done": "Solicitud enviada al equipo. Una persona le llamará.",
   "banks.title": "Bancos que pueden ayudar",
-  "banks.named": "Prestamista nombrado para:"
+  "banks.named": "Prestamista nombrado para:",
+  "banks.generic": "Un prestamista al que preguntar por los programas de DBJ.",
+  "banks.rep": "Representante de OneDoor: ejemplo de demostración. El banco nombrará a uno.",
+  "banks.ask": "Pedir que este banco me llame",
+  "banks.msg": "Por favor, que un representante de {bank} me llame."
 }

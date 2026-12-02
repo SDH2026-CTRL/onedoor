@@ -251,5 +251,9 @@
   "person.button": "Demander qu'on me rappelle",
   "person.done": "Demande envoyée à l'équipe. Une personne vous rappellera.",
   "banks.title": "Banques qui peuvent aider",
-  "banks.named": "Prêteur désigné pour :"
+  "banks.named": "Prêteur désigné pour :",
+  "banks.generic": "Un prêteur à qui demander les programmes de DBJ.",
+  "banks.rep": "Représentant OneDoor : exemple de démonstration. La banque en nommera un.",
+  "banks.ask": "Demander à cette banque de m'appeler",
+  "banks.msg": "Merci de demander à un représentant de {bank} de m'appeler."
 }

@@ -181,9 +181,10 @@
     // Banks and what each is a named lender for, worked out from the products in the country file.
     var bl = $('bankList'); bl.textContent = ''; $('bankNote').textContent = country.bankAsk || '';
     Object.keys(country.lenders).forEach(function (k) {
+      if (k === 'none' || k === 'otherbank') return;
       var names = country.products.filter(function (p) { return (p.lenders || []).indexOf(k) >= 0; }).map(function (p) { return p.name; });
-      if (!names.length) return;
-      var row = el('div', 'res'); row.append(el('p', 'for', country.lenders[k]), el('p', 'note', t('banks.named') + ' ' + names.join(', ')));
+      var row = el('div', 'res'); row.append(el('p', 'for', country.lenders[k]), el('p', 'note', names.length ? t('banks.named') + ' ' + names.join(', ') : t('banks.generic')), el('p', 'note', t('banks.rep')));
+      if (API) { var bt = el('button', 'ghost', t('banks.ask')); bt.type = 'button'; bt.addEventListener('click', function () { $('hMsg').value = t('banks.msg', { bank: country.lenders[k] }); $('personCard').scrollIntoView({ block: 'start' }); $('hName').focus(); }); row.append(bt); }
       bl.append(row);
     });
     var rb = $('resources'), hb = $('homeResources'); rb.textContent = ''; hb.textContent = '';

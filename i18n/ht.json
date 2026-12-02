@@ -251,5 +251,9 @@
   "person.button": "Mande pou yon moun rele m",
   "person.done": "Demann lan voye bay ekip la. Yon moun ap rele ou.",
   "banks.title": "Bank ki ka ede",
-  "banks.named": "Bank ki nome pou:"
+  "banks.named": "Bank ki nome pou:",
+  "banks.generic": "Yon bank pou mande sou pwogram DBJ yo.",
+  "banks.rep": "Reprezantan OneDoor: egzanp pou demonstrasyon. Bank lan ap nome youn.",
+  "banks.ask": "Mande bank sa a rele m",
+  "banks.msg": "Tanpri fè yon reprezantan {bank} rele m."
 }

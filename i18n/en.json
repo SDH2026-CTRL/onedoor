@@ -251,5 +251,9 @@
   "person.button": "Ask a person to call me",
   "person.done": "Request sent to the team. A person will call you back.",
   "banks.title": "Banks that can help",
-  "banks.named": "Named lender for:"
+  "banks.named": "Named lender for:",
+  "banks.generic": "A lender to ask about DBJ programmes.",
+  "banks.rep": "OneDoor representative: demo placeholder. The bank will name one.",
+  "banks.ask": "Ask this bank to call me",
+  "banks.msg": "Please have a representative from {bank} call me."
 }
