@@ -85,7 +85,7 @@ td input { width: 170px } .note { color: var(--muted); font-size: .9rem }
     $('empty').hidden = data.applications.length > 0;
     list.forEach(function (a) {
       var tr = el('tr');
-      var id = el('td', 'id'); var link = el('a', null, a.id); link.href = '#'; link.addEventListener('click', function (e) { e.preventDefault(); showDetail(a.id); }); id.append(link);
+      var id = el('td', 'id'); var link = el('a', null, a.id); link.href = '#'; link.addEventListener('click', function (e) { e.preventDefault(); showDetail(a.id); }); id.append(link); var pdf = el('a', 'muted', 'PDF'); pdf.href = '/api/staff/applications/' + a.id + '.pdf?key=' + encodeURIComponent(key); pdf.target = '_blank'; pdf.rel = 'noopener'; id.append(el('br'), pdf);
       var who = el('td'); who.append(el('div', null, a.contact_name || 'No name given'), el('div', 'muted', a.contact_phone || ''));
       var biz = el('td'); biz.append(el('div', null, a.sector || 'not given'), el('div', 'muted', a.region || ''));
       var need = el('td'); need.append(el('div', null, a.need || 'not given'), el('div', 'muted', a.amount_band ? 'band ' + a.amount_band + 'M' : ''));

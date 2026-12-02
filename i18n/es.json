@@ -191,5 +191,16 @@
   "status.approved": "Aprobada",
   "status.declined": "No aprobada",
   "status.paid": "Dinero entregado",
-  "save.needContact": "Primero escriba su nombre y un número de teléfono."
+  "save.needContact": "Primero escriba su nombre y un número de teléfono.",
+  "pdf.title": "Solicitud de financiamiento",
+  "pdf.id": "Número de solicitud",
+  "pdf.notSaved": "aún no guardada",
+  "pdf.date": "Fecha",
+  "pdf.applicant": "Solicitante",
+  "pdf.name": "Nombre",
+  "pdf.phone": "Teléfono",
+  "pdf.business": "Sobre el negocio",
+  "pdf.story": "En palabras del solicitante",
+  "pdf.notGiven": "no indicado",
+  "take.pdf": "PDF"
 }

@@ -155,6 +155,48 @@
     return s.slice(0, 1900);
   }
 
+  // meta = { id, name, phone, story, date }
+  function applicationDocument(country, a, ms, gs, x, t, meta) {
+    meta = meta || {};
+    var F = fields(country, t), D = [];
+    var add = function (style, text) { D.push({ style: style, text: text }); };
+    add('h1', t('appName') + ': ' + t('pdf.title')); add('rule');
+    add('b', t('pdf.id') + ': ' + (meta.id || t('pdf.notSaved')));
+    add('p', t('pdf.date') + ': ' + (meta.date || new Date().toISOString().slice(0, 10)));
+    add('h2', t('pdf.applicant'));
+    add('p', t('pdf.name') + ': ' + (meta.name || t('pdf.notGiven')));
+    add('p', t('pdf.phone') + ': ' + (meta.phone || t('pdf.notGiven')));
+    add('h2', t('pdf.business'));
+    F.forEach(function (f) {
+      var o = f.options.filter(function (q) { return q[0] === a[f.key]; })[0];
+      add('p', f.label.replace(/\?$/, '') + ': ' + (o ? o[1] : t('pdf.notGiven')));
+    });
+    if (meta.story) { add('h2', t('pdf.story')); add('p', meta.story); }
+    if (x && x.missing && x.missing.length) {
+      add('h2', t('plan.lost'));
+      add('p', x.missing.map(function (id) { var p = paper(country, id); return p ? p.label : id; }).join(', '));
+      if (x.vouchers && x.vouchers.length) add('p', t('plan.vouch') + ': ' + x.vouchers.join('; '));
+    }
+    add('h2', t('s3.nextStep')); add('b', nextStep(country, a, ms, gs, t));
+    if (ms.length) {
+      add('h2', t('s3.loans'));
+      ms.forEach(function (m, i) {
+        add('b', (i + 1) + '. ' + m.p.name + ' (' + t('fit.' + m.fit) + ')');
+        add('p', m.p.terms.map(function (y) { return y[0] + ': ' + y[1]; }).join('   |   '));
+        add('p', t('card.where') + ': ' + lenderAdvice(country, m, a, t));
+      });
+    }
+    if (gs.length) {
+      add('h2', t('s3.grants'));
+      gs.forEach(function (g) { add('p', '\u2022 ' + g.name + ', ' + g.from + ' (' + grantStatus(g, t) + '). ' + g.how); });
+    }
+    add('h2', t('take.say')); add('p', bankScript(country, a, ms, x, t));
+    add('h2', t('take.bring')); documents(country, a, x).forEach(function (d) { add('p', '\u2022 ' + d); });
+    add('gap'); add('small', t('foot.pilot', { bank: country.developmentBank, date: country.checked }));
+    add('small', t('foot.fee'));
+    return D;
+  }
+
   // ---- Open data: one application file any partner bank can receive ----------------------------
   function exportApplication(country, lang, story, a, papers, vouchers, ms, gs) {
     return {
@@ -249,7 +291,7 @@
   var api = {
     SECTORS: SECTORS, NEEDS: NEEDS, test: test, matchProducts: matchProducts, matchGrants: matchGrants, lenderAdvice: lenderAdvice,
     nextStep: nextStep, bankScript: bankScript, documents: documents, replaceTips: replaceTips, grantStatus: grantStatus,
-    planText: planText, spokenPlan: spokenPlan, exportApplication: exportApplication, fields: fields, validAnswers: validAnswers,
+    planText: planText, spokenPlan: spokenPlan, applicationDocument: applicationDocument, exportApplication: exportApplication, fields: fields, validAnswers: validAnswers,
     readStory: readStory, claudePrompt: claudePrompt, money: money, wholeMoney: wholeMoney
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.OneDoor = api;

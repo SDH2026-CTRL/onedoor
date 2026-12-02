@@ -76,6 +76,10 @@ onedoor/
   LICENSE                 MIT
 ```
 
+## The application as a PDF
+
+On the last screen, "PDF" saves the whole application as a PDF file: the applicant, the nine details, their story, lost papers and who is vouching, the next step, matched programmes, what to say at the bank and papers to bring. It is made on the phone by `pdf.js`, a small PDF writer with no dependencies, so it works offline. Bank staff get the same PDF for any saved application from the staff screen.
+
 ## Saving applications to a database
 
 The public site keeps everything on the person's phone. To receive applications, run the registry:

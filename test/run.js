@@ -56,4 +56,13 @@ ok('every language has every key and placeholder', function () {
     });
   });
 });
+ok('application PDF is a well-formed file', function () {
+  var P = require('../pdf.js'), r = run(country.examples[0].story);
+  var doc = E.applicationDocument(country, r.a, r.ms, r.gs, { lost: ['trn'], missing: ['trn'], vouchers: ['Pastor Reid'] }, t, { id: 'OD-TEST-0001', name: 'Marcia Brown', phone: '876-555-0100', story: country.examples[0].story });
+  var pdf = Buffer.from(P.make(doc)), s = pdf.toString('latin1');
+  assert.strictEqual(s.slice(0, 8), '%PDF-1.4'); assert.ok(/%%EOF\n$/.test(s));
+  var xref = Number(s.match(/startxref\n(\d+)/)[1]); assert.strictEqual(s.slice(xref, xref + 4), 'xref');
+  s.split('\n').filter(function (l) { return /^\d{10} 00000 n $/.test(l); }).forEach(function (l, i) { assert.ok(new RegExp('^' + (i + 1) + ' 0 obj').test(s.slice(Number(l.slice(0, 10)))), 'object ' + (i + 1) + ' offset'); });
+  assert.ok(s.indexOf('OD-TEST-0001') > 0 && s.indexOf('Go to JN Bank') > 0);
+});
 console.log('\n' + n + ' tests passed');

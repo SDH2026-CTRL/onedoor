@@ -234,7 +234,7 @@
   }
 
   // ---- Saving -----------------------------------------------------------------------------------
-  function saveFile(name, text, mime) {
+  function saveFile(name, text, mime) {   // text may be a string or bytes
     var st = $('copyStatus');
     if (dl) { dl.save({ filename: name, data: text }).then(function () { st.textContent = t('take.saved'); }, function () { st.textContent = t('take.notSaved'); }); return; }
     try {
@@ -312,6 +312,11 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { st.textContent = t('take.copied'); }, fallback); else fallback();
     });
     $('saveBtn').addEventListener('click', function () { var c = current(); saveFile('my-financing-plan.txt', E.planText(country, answers, c.ms, c.gs, extra(), t), 'text/plain'); });
+    $('pdfBtn').addEventListener('click', function () {
+      var c = current(), x = extra();
+      var doc = E.applicationDocument(country, answers, c.ms, c.gs, x, t, { id: appId, name: $('cName').value.trim(), phone: $('cPhone').value.trim(), story: story.value.trim() });
+      saveFile((appId || 'onedoor') + '-application.pdf', new Blob([window.OneDoorPDF.make(doc)], { type: 'application/pdf' }), 'application/pdf');
+    });
     $('fileBtn').addEventListener('click', function () {
       var c = current(), x = extra();
       saveFile('onedoor-application.json', JSON.stringify(E.exportApplication(country, lang, story.value, answers, papers, x.vouchers, c.ms, c.gs), null, 2), 'application/json');
@@ -322,12 +327,12 @@
     $('listenBtn').hidden = !synth;
     $('saveCard').hidden = $('openBox').hidden = !API;
     $('speakBtn').hidden = !SR;
-    $('saveBtn').hidden = $('fileBtn').hidden = inClaude;   // a page inside Claude can only save through the downloads capability
+    $('saveBtn').hidden = $('fileBtn').hidden = $('pdfBtn').hidden = inClaude;   // a page inside Claude can only save through the downloads capability
     if (!inClaude) return;
     var use = function (n) { return window.claude.use(n).catch(function () { return null; }); };
     use('sample').then(function (s) { sample = s || null; });
     use('tts').then(function (x) { if (x) { tts = x; $('listenBtn').hidden = false; } });
-    use('downloads').then(function (d) { if (d) { dl = d; $('saveBtn').hidden = $('fileBtn').hidden = false; } });
+    use('downloads').then(function (d) { if (d) { dl = d; $('saveBtn').hidden = $('fileBtn').hidden = $('pdfBtn').hidden = false; } });
     use('dictation').then(function (d) {
       if (!d) return; dict = d; $('speakBtn').hidden = false;
       d.onFinal(function (e) { addWords(e.text); });

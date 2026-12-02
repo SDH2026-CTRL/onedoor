@@ -38,6 +38,7 @@ Open `/staff` and enter the staff key.
 - Counts: applications, how many matched nothing, how many have papers missing, and totals by status, parish, type of business, programme and channel.
 - A table of applications with filters by status and bank, flags (needs a guarantee, papers missing, entered by a helper), a status to update, and a note.
 - "Download all as a spreadsheet" for a CSV file.
+- A "PDF" link beside each application ID, for a printable copy of that application with its status and staff note.
 - A QR code for the address the page was opened from, so people can scan and try the app.
 
 Statuses: received, being reviewed, sent to lender, approved, not approved, money paid out.
@@ -62,6 +63,7 @@ sqlite3 server/data/onedoor.sqlite "select id, status, region, top_match_name fr
 | Staff | `GET /api/staff/applications` | List applications |
 | Staff | `GET /api/staff/applications/:id` | One application with its history |
 | Staff | `PATCH /api/staff/applications/:id` | Change `status` or `note` |
+| Staff | `GET /api/staff/applications/:id.pdf` | One application as a PDF |
 | Staff | `GET /api/staff/stats` | Counts |
 | Staff | `GET /api/staff/export.csv` | Everything as CSV |
 

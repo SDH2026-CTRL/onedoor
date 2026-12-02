@@ -191,5 +191,16 @@
   "status.approved": "Approved",
   "status.declined": "Not approved",
   "status.paid": "Money paid out",
-  "save.needContact": "Please enter your name and a phone number first."
+  "save.needContact": "Please enter your name and a phone number first.",
+  "pdf.title": "Financing application",
+  "pdf.id": "Application ID",
+  "pdf.notSaved": "not saved yet",
+  "pdf.date": "Date",
+  "pdf.applicant": "Applicant",
+  "pdf.name": "Name",
+  "pdf.phone": "Phone",
+  "pdf.business": "About the business",
+  "pdf.story": "In the applicant's own words",
+  "pdf.notGiven": "not given",
+  "take.pdf": "PDF"
 }

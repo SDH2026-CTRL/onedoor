@@ -92,9 +92,27 @@ function valid(body) {
 const log = (id, event, detail) => db.prepare('INSERT INTO history (application_id, at, event, detail) VALUES (?,?,?,?)').run(id, now(), event, detail || null);
 const publicView = r => ({ id: r.id, status: r.status, createdAt: r.created_at, updatedAt: r.updated_at, application: JSON.parse(r.data), contact: { name: r.contact_name || '', phone: r.contact_phone || '' } });
 
+// ---- PDF of a saved application, rebuilt from the stored file with the same engine the phone uses ----
+const Engine = require('../engine.js'), Pdf = require('../pdf.js');
+const EN = JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n', 'en.json'), 'utf8'));
+const tr = (k, v) => { const s = EN[k]; return s == null ? k : s.replace(/\{(\w+)\}/g, (m, n) => (v && v[n] != null ? v[n] : m)); };
+function applicationPdf(row) {
+  const app = JSON.parse(row.data), a0 = app.answers || {};
+  const file = path.join(ROOT, 'countries', String(app.country || 'jamaica').replace(/[^a-z0-9-]/g, '') + '.json');
+  const country = JSON.parse(fs.readFileSync(fs.existsSync(file) ? file : path.join(ROOT, 'countries', 'jamaica.json'), 'utf8'));
+  const a = Engine.validAnswers(Engine.fields(country, tr), { sector: a0.sector, disaster: a0.disaster, need: a0.need, amount: a0.amountBand, sales: a0.salesBand, years: a0.yearsBand, collateral: a0.collateral, bank: a0.bank, region: a0.region });
+  const papers = app.papers || {}, lost = [], missing = [];
+  Object.keys(papers).forEach(k => { if (papers[k] === 'lost') { lost.push(k); missing.push(k); } else if (papers[k] === 'never') missing.push(k); });
+  const x = { lost, missing, vouchers: (app.vouchers || []).map(v => String(v).slice(0, 160)) };
+  const doc = Engine.applicationDocument(country, a, Engine.matchProducts(country, a), Engine.matchGrants(country, a), x, tr,
+    { id: row.id, name: row.contact_name, phone: row.contact_phone, story: app.story, date: String(row.created_at).slice(0, 10) });
+  doc.splice(3, 0, { style: 'p', text: 'Status: ' + row.status + (row.staff_note ? '   |   Staff note: ' + row.staff_note : '') });
+  return Pdf.make(doc);
+}
+
 // ---- HTTP ---------------------------------------------------------------------------------------
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json' };
-const STATIC = /^\/(index\.html|app\.js|engine\.js|sw\.js|manifest\.webmanifest|i18n\/[a-z]{2}\.json|countries\/[a-z0-9-]+\.json)$/;
+const STATIC = /^\/(index\.html|app\.js|engine\.js|pdf\.js|sw\.js|manifest\.webmanifest|i18n\/[a-z]{2}\.json|countries\/[a-z0-9-]+\.json)$/;
 function send(res, code, body, type) {
   const h = { 'Content-Type': type || 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
   if (ALLOW_ORIGIN) { h['Access-Control-Allow-Origin'] = ALLOW_ORIGIN; h['Access-Control-Allow-Headers'] = 'content-type, x-staff-key'; h['Access-Control-Allow-Methods'] = 'GET, POST, PUT, PATCH, OPTIONS'; }
@@ -166,6 +184,11 @@ const server = http.createServer(async (req, res) => {
         const cols = ['id', 'created_at', 'updated_at', 'status', 'channel', 'sector', 'region', 'need', 'disaster', 'amount_band', 'sales_band', 'collateral', 'bank', 'top_match_name', 'matches', 'papers_missing', 'contact_name', 'contact_phone', 'staff_note'];
         const rows = db.prepare('SELECT ' + cols.join(', ') + ' FROM applications ORDER BY created_at').all();
         return send(res, 200, cols.join(',') + '\n' + rows.map(r => cols.map(k => csv(r[k])).join(',')).join('\n') + '\n', 'text/csv; charset=utf-8');
+      }
+      m = p.match(/^\/api\/staff\/applications\/([A-Za-z0-9-]{1,14})\.pdf$/);
+      if (m && req.method === 'GET') {
+        const r = db.prepare('SELECT * FROM applications WHERE id = ?').get(cleanId(m[1])); if (!r) return send(res, 404, { error: 'Not found' });
+        return send(res, 200, Buffer.from(applicationPdf(r)), 'application/pdf');
       }
       m = p.match(/^\/api\/staff\/applications\/([A-Za-z0-9-]{1,14})$/);
       if (m && req.method === 'GET') {

@@ -191,5 +191,16 @@
   "status.approved": "Apwouve",
   "status.declined": "Pa apwouve",
   "status.paid": "Lajan an bay",
-  "save.needContact": "Tanpri ekri non ou ak yon nimewo telefòn anvan."
+  "save.needContact": "Tanpri ekri non ou ak yon nimewo telefòn anvan.",
+  "pdf.title": "Demann finansman",
+  "pdf.id": "Nimewo demann",
+  "pdf.notSaved": "poko anrejistre",
+  "pdf.date": "Dat",
+  "pdf.applicant": "Moun k ap fè demann lan",
+  "pdf.name": "Non",
+  "pdf.phone": "Telefòn",
+  "pdf.business": "Sou biznis la",
+  "pdf.story": "Nan pawòl moun nan menm",
+  "pdf.notGiven": "pa bay",
+  "take.pdf": "PDF"
 }
