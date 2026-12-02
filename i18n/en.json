@@ -220,7 +220,7 @@
   "look.sunrise": "Sunrise",
   "look.label": "Colour",
   "tile.start": "Find money",
-  "tile.startNote": "Tell your story below",
+  "tile.startNote": "Tell your story once",
   "tile.newsNote": "Grants and loans, with dates",
   "tile.helpNote": "Who to go to for what",
   "tile.openNote": "Enter your application ID",
@@ -237,5 +237,6 @@
   "chat.placeholder": "For example: I lost my TRN card",
   "chat.ask": "Ask",
   "sound.mute": "Mute song",
-  "sound.play": "Play song"
+  "sound.play": "Play song",
+  "tab.home": "Home"
 }

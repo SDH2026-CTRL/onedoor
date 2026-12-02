@@ -116,7 +116,7 @@
 
   // ---- Screens ----------------------------------------------------------------------------------
   // One thing per screen. Screens with nothing to show are skipped.
-  var ALL = ['st0', 'st1', 'st2', 'st2b', 'st3', 'st4', 'st5', 'st6', 'st7', 'st8'], tab = 'find';
+  var ALL = ['st0', 'st1', 'st2', 'st2b', 'st3', 'st4', 'st5', 'st6', 'st7', 'st8'], tab = 'home';
   var JOINKEY = 'onedoor-joined', joined = false, skipJoin = false;
   function steps() {
     var c = current(), S = (helper ? !skipJoin : (!joined && !skipJoin)) ? ['st0'] : [];
@@ -133,7 +133,7 @@
     $('progText').textContent = t('step', { n: step + 1, total: S.length });
     var dots = $('dots'); dots.textContent = '';
     S.forEach(function (x, i) { var d = el('i', i < step ? 'done' : i === step ? 'now' : ''); dots.append(d); });
-    $('backBtn').hidden = step === 0;
+    $('backBtn').hidden = false; $('backBtn').textContent = step === 0 ? t('tab.home') : t('nav.back');
     var f = $('fwdBtn'), last = step === S.length - 1;
     f.hidden = last && !helper;
     f.textContent = last ? t('nav.nextPerson') : S[step] === 'st1' ? t('nav.next1') : S[step + 1] === 'st3' ? t('nav.next2') : t('nav.next');
@@ -142,7 +142,7 @@
   }
   function setTab(name) {
     tab = name;
-    $('viewFind').hidden = name !== 'find'; $('viewNews').hidden = name !== 'news'; $('viewHelp').hidden = name !== 'help';
+    $('viewHome').hidden = name !== 'home'; $('viewFind').hidden = name !== 'find'; $('viewNews').hidden = name !== 'news'; $('viewHelp').hidden = name !== 'help';
     $('progress').hidden = name !== 'find'; $('nav').hidden = name !== 'find' || steps()[step] === 'st0';
     Array.prototype.forEach.call($('tabs').children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tab') === name)); });
     window.scrollTo(0, 0);
@@ -418,13 +418,15 @@
       if (S[step] === 'st1') { readNow(); if (!$('readStatus').textContent || $('readStatus').textContent === t('s2.readClaude')) $('readStatus').textContent = t('s2.hint'); }
       go(step + 1);
     });
-    $('backBtn').addEventListener('click', function () { go(step - 1); });
+    $('backBtn').addEventListener('click', function () { if (step === 0) setTab('home'); else go(step - 1); });
+    $('homeLogo').addEventListener('click', function () { setTab('home'); });
+    $('homeLogo').addEventListener('keydown', function (e) { if (e.key === 'Enter') setTab('home'); });
     Array.prototype.forEach.call($('tabs').children, function (b) { b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); }); });
     $('look').addEventListener('change', function () { setLook($('look').value, true); });
-    $('tileStart').addEventListener('click', function () { story.focus(); story.scrollIntoView({ block: 'center' }); });
+    $('tileStart').addEventListener('click', function () { setTab('find'); go(step, true); });
     $('tileNews').addEventListener('click', function () { setTab('news'); });
     $('tileHelp').addEventListener('click', function () { setTab('help'); });
-    $('tileOpen').addEventListener('click', function () { var d = document.querySelector('#st1 details.more'); d.open = true; $('openId').focus(); $('openId').scrollIntoView({ block: 'center' }); });
+    $('tileOpen').addEventListener('click', function () { skipJoin = true; setTab('find'); go(steps().indexOf('st1')); var d = document.querySelector('#st1 details.more'); d.open = true; $('openId').focus(); $('openId').scrollIntoView({ block: 'center' }); });
     $('clearBtn').addEventListener('click', function () { resetPerson(); render(); story.focus(); });
     $('forgetBtn').addEventListener('click', function () { resetPerson(); store(JOINKEY, null); joined = false; ['jName', 'jPhone', 'jFamily', 'cName', 'cPhone'].forEach(function (id) { $(id).value = ''; }); $('jConsent').checked = $('consent').checked = false; render(); go(0); });
     $('helper').addEventListener('change', function () { helper = $('helper').checked; resetPerson(true); if (!helper) restoreOwn(); render(); if (helper) story.focus(); });
@@ -485,7 +487,7 @@
       buildFields(); buildPapers(); restoreOwn(); capabilities();
       try { var j = JSON.parse(read(JOINKEY) || 'null'); if (j && j.name) { joined = true; $('cName').value = $('jName').value = String(j.name); $('cPhone').value = $('jPhone').value = String(j.phone || ''); $('jFamily').value = String(j.family || ''); } } catch (e) {}
       return setLang(lang, true);
-    }).then(function () { go(0, true); document.body.classList.add('ready'); if (!inClaude) autoSong(); })
+    }).then(function () { go(0, true); setTab('home'); document.body.classList.add('ready'); if (!inClaude) autoSong(); })
       .catch(function (e) { $('lede').textContent = 'Could not load. Check your connection and reload. (' + e.message + ')'; });
     if (!inClaude && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(function () {});
   });

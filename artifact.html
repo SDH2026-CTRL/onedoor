@@ -29,7 +29,7 @@ h3 { font-size: 1.12rem; font-weight: 700 }
 p { margin: 0 }
 .wrap > .top { display: flex; flex-direction: column; gap: 8px }
 .brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--display); font-weight: 700 }
-.logo { display: inline-flex; align-items: center; gap: 8px; font-size: 1.25rem }
+.logo { cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 1.25rem }
 .eyebrow { font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--brand) }
 .x-track { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden }
 .track i { display: block; height: 100%; width: 33%; background: linear-gradient(90deg, var(--brand) 0 85%, var(--gold) 85% 100%); border-radius: 4px }
@@ -140,10 +140,10 @@ details.boxed[open] { padding-bottom: 16px }
 .bubble.me { align-self: flex-end; background: var(--hero-bg); color: var(--hero-ink) }
 .bubble.bot { align-self: flex-start; background: var(--tint); color: var(--ink) }
 .mutebtn { align-self: flex-end; background: var(--gold); color: #2a1205; min-height: 40px; padding: 6px 14px; border-radius: 999px; font-size: .9rem }
-#st0 .eyebrow, #st1 .eyebrow { align-self: flex-start; background: var(--gold); color: #2a1205; padding: 5px 12px; border-radius: 999px }
+#viewHome .eyebrow { align-self: flex-start; background: var(--gold); color: #2a1205; padding: 5px 12px; border-radius: 999px }
 #joinBtn { background: var(--gold); color: #2a1205 }
-.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px }
-.tabs button { background: transparent; color: var(--hero-ink); border-color: var(--hero-ink); border-radius: 999px; min-height: 44px; padding: 8px 6px; font-size: .95rem }
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px }
+.tabs button { background: transparent; color: var(--hero-ink); border-color: var(--hero-ink); border-radius: 999px; min-height: 44px; padding: 6px 2px; font-size: .86rem; line-height: 1.15 }
 .tabs button[aria-pressed="true"] { background: var(--bg); color: var(--ink); border-color: var(--bg) }
 #progress { display: flex; flex-direction: column; gap: 6px }
 #progress small { font: 600 .85rem var(--body); color: var(--hero-ink) }
@@ -162,11 +162,12 @@ details.boxed[open] { padding-bottom: 16px }
 <div class="wrap">
   <div class="top">
     <div class="brand">
-      <span class="logo"><svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="29" rx="4" fill="var(--hero-ink)"/><rect x="6" y="6" width="14" height="24.5" rx="2" fill="var(--hero-bg)"/><circle cx="16.5" cy="18.5" r="1.8" fill="var(--gold)"/></svg><span id="appName">OneDoor</span></span>
+      <span class="logo" id="homeLogo" role="link" tabindex="0"><svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="29" rx="4" fill="var(--hero-ink)"/><rect x="6" y="6" width="14" height="24.5" rx="2" fill="var(--hero-bg)"/><circle cx="16.5" cy="18.5" r="1.8" fill="var(--gold)"/></svg><span id="appName">OneDoor</span></span>
       <span class="row"><select id="look" class="langsel" aria-label="Colour"></select><select id="lang" class="langsel"></select></span>
     </div>
     <div class="tabs" id="tabs">
-      <button type="button" data-tab="find" aria-pressed="true" data-t="tab.find"></button>
+      <button type="button" data-tab="home" aria-pressed="true" data-t="tab.home"></button>
+      <button type="button" data-tab="find" aria-pressed="false" data-t="tab.find"></button>
       <button type="button" data-tab="news" aria-pressed="false" data-t="tab.news"></button>
       <button type="button" data-tab="help" aria-pressed="false" data-t="tab.help"></button>
     </div>
@@ -175,8 +176,8 @@ details.boxed[open] { padding-bottom: 16px }
     <div class="banner" id="helperBar" hidden><span id="helperText"></span></div>
   </div>
 
-  <div id="viewFind">
-    <section id="st0">
+  <div id="viewHome">
+    <section>
       <img class="famphoto" src="assets/family.jpg" width="600" height="400" alt="A smiling young woman against a bright yellow background">
       <div class="hope" aria-hidden="true">
         <svg viewBox="0 0 320 150" width="100%" preserveAspectRatio="xMidYMid slice">
@@ -187,7 +188,21 @@ details.boxed[open] { padding-bottom: 16px }
           <g class="doorway"><rect x="250" y="62" width="40" height="64" rx="3" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><rect class="leaf" x="252" y="64" width="36" height="60" rx="2" fill="var(--hero-bg)"/><circle class="leaf" cx="281" cy="96" r="2.5" fill="var(--gold)"/></g>
         </svg>
       </div>
-      <p class="eyebrow" data-t="themeLine"></p>
+        <p class="eyebrow" data-t="themeLine"></p>
+        <h1 data-t="tagline">Tell your story once. Find the door.</h1>
+        <p class="lede" id="lede"></p>
+        <div class="tiles">
+          <button type="button" class="tile" id="tileStart"><b data-t="tile.start"></b><span data-t="tile.startNote"></span></button>
+          <button type="button" class="tile" id="tileNews"><b data-t="tab.news"></b><span data-t="tile.newsNote"></span></button>
+          <button type="button" class="tile" id="tileHelp"><b data-t="tab.help"></b><span data-t="tile.helpNote"></span></button>
+          <button type="button" class="tile" id="tileOpen" hidden><b data-t="open.title"></b><span data-t="tile.openNote"></span></button>
+        </div>
+      <button class="ghost wide" id="songBtn" type="button"></button>
+    </section>
+  </div>
+
+  <div id="viewFind" hidden>
+    <section id="st0">
       <h1 data-t="join.title"></h1>
       <p class="lede" data-t="join.lede"></p>
       <div class="card">
@@ -201,21 +216,9 @@ details.boxed[open] { padding-bottom: 16px }
         <button class="ghost wide" id="skipBtn" type="button" data-t="join.skip"></button>
         <p class="note" id="joinStatus" role="status"></p>
       </div>
-      <button class="ghost wide" id="songBtn" type="button"></button>
     </section>
 
     <section id="st1" hidden>
-      <div class="stack" id="hero">
-        <p class="eyebrow" data-t="themeLine"></p>
-        <h1 data-t="tagline">Tell your story once. Find the door.</h1>
-        <p class="lede" id="lede"></p>
-        <div class="tiles">
-          <button type="button" class="tile" id="tileStart"><b data-t="tile.start"></b><span data-t="tile.startNote"></span></button>
-          <button type="button" class="tile" id="tileNews"><b data-t="tab.news"></b><span data-t="tile.newsNote"></span></button>
-          <button type="button" class="tile" id="tileHelp"><b data-t="tab.help"></b><span data-t="tile.helpNote"></span></button>
-          <button type="button" class="tile" id="tileOpen" hidden><b data-t="open.title"></b><span data-t="tile.openNote"></span></button>
-        </div>
-      </div>
       <h2 data-t="s1.title"></h2>
       <div class="banner" id="banner"><span id="bannerText"></span><button class="ghost" id="forgetBtn" type="button" data-t="banner.forget" hidden></button></div>
       <label for="story"><span data-t="s1.label"></span>

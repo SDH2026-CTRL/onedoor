@@ -220,7 +220,7 @@
   "look.sunrise": "Aurore",
   "look.label": "Couleur",
   "tile.start": "Trouver l'argent",
-  "tile.startNote": "Racontez votre histoire ci-dessous",
+  "tile.startNote": "Racontez votre histoire une fois",
   "tile.newsNote": "Subventions et prêts, avec les dates",
   "tile.helpNote": "À qui s'adresser pour quoi",
   "tile.openNote": "Entrez votre numéro de demande",
@@ -237,5 +237,6 @@
   "chat.placeholder": "Par exemple : j'ai perdu ma carte TRN",
   "chat.ask": "Demander",
   "sound.mute": "Couper le son",
-  "sound.play": "Jouer la chanson"
+  "sound.play": "Jouer la chanson",
+  "tab.home": "Accueil"
 }

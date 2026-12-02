@@ -220,7 +220,7 @@
   "look.sunrise": "Solèy leve",
   "look.label": "Koulè",
   "tile.start": "Jwenn lajan",
-  "tile.startNote": "Rakonte istwa ou anba a",
+  "tile.startNote": "Rakonte istwa ou yon sèl fwa",
   "tile.newsNote": "Sibvansyon ak prè, ak dat yo",
   "tile.helpNote": "Ki kote pou ale pou chak bagay",
   "tile.openNote": "Mete nimewo demann ou",
@@ -237,5 +237,6 @@
   "chat.placeholder": "Pa egzanp: mwen pèdi kat TRN mwen",
   "chat.ask": "Mande",
   "sound.mute": "Koupe son",
-  "sound.play": "Jwe chante a"
+  "sound.play": "Jwe chante a",
+  "tab.home": "Akèy"
 }
