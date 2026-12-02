@@ -253,6 +253,7 @@
   }
   function sendApplication() {
     var st = $('saveStatus');
+    if (!$('cName').value.trim() || $('cPhone').value.replace(/\D/g, '').length < 7) { st.textContent = t('save.needContact'); ($('cName').value.trim() ? $('cPhone') : $('cName')).focus(); return; }
     if (!$('consent').checked) { st.textContent = t('save.needConsent'); return; }
     $('sendBtn').disabled = true;
     fetch(API + '/applications' + (appId ? '/' + encodeURIComponent(appId) : ''), { method: appId ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload()) })

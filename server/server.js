@@ -84,6 +84,9 @@ function valid(body) {
   if (!body || typeof body !== 'object') return 'Send a JSON object.';
   if (!body.application || body.application.schema !== 'onedoor.application/v1') return 'application must follow onedoor.application/v1.';
   if (body.consent !== true) return 'Consent is required to save an application.';
+  const c = body.contact || {};
+  if (!String(c.name || '').trim()) return 'A contact name is required.';
+  if (String(c.phone || '').replace(/\D/g, '').length < 7) return 'A contact phone number is required.';
   return null;
 }
 const log = (id, event, detail) => db.prepare('INSERT INTO history (application_id, at, event, detail) VALUES (?,?,?,?)').run(id, now(), event, detail || null);

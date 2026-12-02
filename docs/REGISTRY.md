@@ -25,11 +25,11 @@ It prints the address for this computer, the address for phones on the same Wi-F
 ## What the applicant sees
 
 1. They finish the three screens as usual.
-2. On the last screen they can add a name and phone number, tick the consent box, and tap "Save my application".
+2. On the last screen they enter their name and phone number, tick the consent box, and tap "Save my application". Name and phone are required, so the team can follow up and run surveys; the consent text says so.
 3. They get an application ID such as `OD-7K3M-9QTX`. The letters leave out 0, O, 1 and I so it can be read over the phone.
 4. Later, under "More options" on the first screen, they enter the ID to open the application, change it, and save again under the same ID.
 
-Nothing is saved without the consent box.
+Nothing is saved without a name, a phone number and the consent box.
 
 ## What staff see
 

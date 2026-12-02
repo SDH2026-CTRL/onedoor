@@ -171,10 +171,10 @@
   "foot.sources": "Sources",
   "foot.content": "Programme details are shown in the language of the country that published them.",
   "save.title": "Save my application",
-  "save.note": "Save it with the team running this service. You get an application ID, so you can come back and change it, and they can follow up.",
-  "save.name": "Your name (optional)",
-  "save.phone": "Phone number (optional)",
-  "save.consent": "I agree to send these details to the team running this service.",
+  "save.note": "Save it with the team running this service. You get an application ID, so you can come back and change it. We need your name and phone number so the team can follow up.",
+  "save.name": "Your full name",
+  "save.phone": "Phone number",
+  "save.consent": "I agree to send these details to the team running this service, and to be contacted about my application and for follow-up surveys.",
   "save.button": "Save my application",
   "save.update": "Save my changes",
   "save.done": "Saved. Your application ID is {id}. Keep it. You need it to open or change your application.",
@@ -190,5 +190,6 @@
   "status.lender": "Sent to lender",
   "status.approved": "Approved",
   "status.declined": "Not approved",
-  "status.paid": "Money paid out"
+  "status.paid": "Money paid out",
+  "save.needContact": "Please enter your name and a phone number first."
 }

@@ -171,10 +171,10 @@
   "foot.sources": "Sous",
   "foot.content": "Detay pwogram yo parèt nan lang peyi ki pibliye yo.",
   "save.title": "Anrejistre demann mwen",
-  "save.note": "Anrejistre l ak ekip k ap jere sèvis sa a. W ap resevwa yon nimewo demann pou ou ka tounen chanje l, epi pou yo ka swiv ou.",
-  "save.name": "Non ou (si ou vle)",
-  "save.phone": "Telefòn (si ou vle)",
-  "save.consent": "Mwen dakò voye enfòmasyon sa yo bay ekip k ap jere sèvis sa a.",
+  "save.note": "Anrejistre l ak ekip k ap jere sèvis sa a. W ap resevwa yon nimewo demann pou ou ka tounen chanje l. Nou bezwen non ou ak telefòn ou pou ekip la ka swiv ou.",
+  "save.name": "Non konplè ou",
+  "save.phone": "Nimewo telefòn",
+  "save.consent": "Mwen dakò voye enfòmasyon sa yo bay ekip k ap jere sèvis sa a, epi pou yo kontakte m sou demann mwen ak pou ankèt swivi.",
   "save.button": "Anrejistre demann mwen",
   "save.update": "Anrejistre chanjman yo",
   "save.done": "Anrejistre. Nimewo demann ou se {id}. Kenbe l. Ou bezwen l pou louvri oswa chanje demann ou.",
@@ -190,5 +190,6 @@
   "status.lender": "Voye bay moun k ap prete a",
   "status.approved": "Apwouve",
   "status.declined": "Pa apwouve",
-  "status.paid": "Lajan an bay"
+  "status.paid": "Lajan an bay",
+  "save.needContact": "Tanpri ekri non ou ak yon nimewo telefòn anvan."
 }
