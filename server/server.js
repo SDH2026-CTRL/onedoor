@@ -61,6 +61,11 @@ db.exec(`
   );
 `);
 
+for (const [col, def] of [['recipient', "TEXT NOT NULL DEFAULT 'OneDoor team'"], ['contact_pref', 'TEXT'], ['staff_note', 'TEXT']]) {
+  if (!db.prepare('PRAGMA table_info(help_requests)').all().some(c => c.name === col)) db.exec(`ALTER TABLE help_requests ADD COLUMN ${col} ${def}`);
+}
+const HELP_STATUSES = ['open', 'contacted', 'done'];
+
 const ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';        // no 0/O or 1/I, so an ID survives being read over the phone
 function newId() {
   for (;;) {
@@ -170,7 +175,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/help' && req.method === 'POST') {
       const b = await readBody(req);
       if (!String(b.name || '').trim() || String(b.phone || '').replace(/\D/g, '').length < 7) return send(res, 400, { error: 'A name and phone number are required.' });
-      db.prepare('INSERT INTO help_requests (created_at, name, phone, message, language, application_id) VALUES (?,?,?,?,?,?)').run(now(), str(b.name, 120), str(b.phone, 40), str(b.message, 300), str(b.language, 8), b.applicationId ? cleanId(b.applicationId) : null);
+      db.prepare('INSERT INTO help_requests (created_at, name, phone, message, language, application_id, recipient, contact_pref) VALUES (?,?,?,?,?,?,?,?)').run(now(), str(b.name, 120), str(b.phone, 40), str(b.message, 300), str(b.language, 8), b.applicationId ? cleanId(b.applicationId) : null, str(b.to, 80) || 'OneDoor team', ['call', 'whatsapp', 'text'].includes(b.how) ? b.how : 'call');
       return send(res, 201, { ok: true });
     }
     if (p === '/api/signups' && req.method === 'POST') {
@@ -212,9 +217,17 @@ const server = http.createServer(async (req, res) => {
           byStatus: group('status'), byRegion: group('region'), bySector: group('sector'), byChannel: group('channel'), byProgramme: group('top_match_name')
         });
       }
-      if (p === '/api/staff/help' && req.method === 'GET') return send(res, 200, { requests: db.prepare('SELECT * FROM help_requests ORDER BY id DESC LIMIT 200').all() });
+      if (p === '/api/staff/help' && req.method === 'GET') return send(res, 200, { statuses: HELP_STATUSES, requests: db.prepare('SELECT * FROM help_requests ORDER BY id DESC LIMIT 500').all() });
+      const hm = p.match(/^\/api\/staff\/help\/(\d+)$/);
+      if (hm && req.method === 'PATCH') {
+        const b = await readBody(req);
+        if (!db.prepare('SELECT id FROM help_requests WHERE id = ?').get(Number(hm[1]))) return send(res, 404, { error: 'No such request.' });
+        if (HELP_STATUSES.includes(b.status)) db.prepare('UPDATE help_requests SET status = ? WHERE id = ?').run(b.status, Number(hm[1]));
+        if (typeof b.note === 'string') db.prepare('UPDATE help_requests SET staff_note = ? WHERE id = ?').run(str(b.note, 300), Number(hm[1]));
+        return send(res, 200, { ok: true });
+      }
       if (p === '/api/staff/help.csv' && req.method === 'GET') {
-        const cols = ['id', 'created_at', 'name', 'phone', 'message', 'language', 'application_id', 'status'];
+        const cols = ['id', 'created_at', 'recipient', 'name', 'phone', 'contact_pref', 'message', 'language', 'application_id', 'status', 'staff_note'];
         const rows = db.prepare('SELECT ' + cols.join(', ') + ' FROM help_requests ORDER BY id').all();
         return send(res, 200, cols.join(',') + '\n' + rows.map(r => cols.map(k => csv(r[k])).join(',')).join('\n') + '\n', 'text/csv; charset=utf-8');
       }

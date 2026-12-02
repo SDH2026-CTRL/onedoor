@@ -10,6 +10,7 @@
 * { box-sizing: border-box }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 20px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)) }
 .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px }
+.wrap > * { min-width: 0 } select { max-width: 100% } #main { width: 100%; margin: 0 }
 h1 { font-size: 1.5rem; margin: 0 } h2 { font-size: 1.05rem; margin: 0 }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
 .spread { justify-content: space-between }
@@ -31,7 +32,7 @@ td input { width: 170px } .note { color: var(--muted); font-size: .9rem }
 </head>
 <body>
 <div class="wrap">
-  <div class="row spread"><h1>OneDoor: applications received</h1><span class="note" id="when"></span></div>
+  <div class="row spread"><h1>OneDoor: team view</h1><span class="note" id="when"></span></div>
 
   <div class="tile" id="gate">
     <h2>Staff key</h2>
@@ -43,6 +44,18 @@ td input { width: 170px } .note { color: var(--muted); font-size: .9rem }
     <div class="tiles" id="tiles"></div>
     <div class="cols" id="groups"></div>
 
+    <div class="row spread"><h2>Requests for a person</h2>
+      <div class="row">
+        <label>Viewing as <select id="fWho"><option value="">OneDoor team (sees everything)</option></select></label>
+        <label>Status <select id="fHelp"><option value="">All</option></select></label>
+      </div>
+    </div>
+    <p class="note" id="whoNote"></p>
+    <div class="cols" id="inboxes"></div>
+    <div class="scroll"><table><thead><tr><th>Received</th><th>Sent to</th><th>Person</th><th>Contact by</th><th>Message</th><th>Application</th><th>Status</th><th>Note</th></tr></thead><tbody id="helpRows"></tbody></table></div>
+    <p class="note" id="helpEmpty" hidden>No requests here yet.</p>
+
+    <h2>Applications</h2>
     <div class="row spread">
       <div class="row">
         <label>Status <select id="fStatus"><option value="">All</option></select></label>
@@ -104,9 +117,33 @@ td input { width: 170px } .note { color: var(--muted); font-size: .9rem }
   }
   function showDetail(id) { api('/api/staff/applications/' + id).then(function (d) { $('detail').hidden = false; $('detail').textContent = JSON.stringify(d, null, 2); $('detail').scrollIntoView({ behavior: 'smooth' }); }); }
   function fill(sel, values, labels) { var keep = sel.value; while (sel.options.length > 1) sel.remove(1); values.forEach(function (v) { var o = el('option', null, (labels && labels[v]) || v); o.value = v; sel.append(o); }); sel.value = keep; }
+  var help = { requests: [], statuses: [] }, HOW = { call: 'Phone call', whatsapp: 'WhatsApp', text: 'Text message' }, HSTAT = { open: 'New', contacted: 'Contacted', done: 'Done' };
+  function drawHelp() {
+    var who = $('fWho').value, fs = $('fHelp').value, counts = {};
+    help.requests.forEach(function (r) { var c = counts[r.recipient] = counts[r.recipient] || { open: 0, all: 0 }; c.all++; if (r.status === 'open') c.open++; });
+    var names = Object.keys(counts).sort();
+    fill($('fWho'), names); fill($('fHelp'), help.statuses, HSTAT);
+    var ib = $('inboxes'); ib.textContent = '';
+    names.forEach(function (n) { var b = el('button', 'tile'); b.type = 'button'; b.style.textAlign = 'left'; b.append(el('b', null, String(counts[n].open)), el('span', null, n + ': new of ' + counts[n].all)); if (n === who) b.style.borderColor = 'var(--brand)'; b.addEventListener('click', function () { $('fWho').value = n === who ? '' : n; drawHelp(); }); ib.append(b); });
+    $('whoNote').textContent = who ? 'This is what ' + who + ' sees: only the requests sent to them.' : 'Pick a bank or helper to see only the requests sent to them.';
+    var list = help.requests.filter(function (r) { return (!who || r.recipient === who) && (!fs || r.status === fs); });
+    var tb = $('helpRows'); tb.textContent = ''; $('helpEmpty').hidden = list.length > 0;
+    list.forEach(function (r) {
+      var tr = el('tr');
+      tr.append(el('td', 'muted', new Date(r.created_at).toLocaleString()), el('td', null, r.recipient));
+      var pe = el('td'); pe.append(el('div', null, r.name), el('div', 'muted', r.phone)); tr.append(pe);
+      tr.append(el('td', null, HOW[r.contact_pref] || 'Phone call'), el('td', null, r.message || 'Asked for a call back'), el('td', 'id', r.application_id || ''));
+      var st = el('td'), sel = el('select'); help.statuses.forEach(function (s) { var o = el('option', null, HSTAT[s] || s); o.value = s; sel.append(o); }); sel.value = r.status; sel.setAttribute('aria-label', 'Status for request from ' + r.name);
+      sel.addEventListener('change', function () { api('/api/staff/help/' + r.id, { method: 'PATCH', body: JSON.stringify({ status: sel.value }) }).then(load); }); st.append(sel); tr.append(st);
+      var nt = el('td'), inp = el('input'); inp.value = r.staff_note || ''; inp.setAttribute('aria-label', 'Note for request from ' + r.name);
+      inp.addEventListener('change', function () { api('/api/staff/help/' + r.id, { method: 'PATCH', body: JSON.stringify({ note: inp.value }) }); }); nt.append(inp); tr.append(nt);
+      tb.append(tr);
+    });
+  }
   function load() {
-    return Promise.all([api('/api/staff/applications'), api('/api/staff/stats')]).then(function (r) {
-      data = r[0]; drawStats(r[1]);
+    return Promise.all([api('/api/staff/applications'), api('/api/staff/stats'), api('/api/staff/help')]).then(function (r) {
+      var busy = document.activeElement && document.activeElement.closest && document.activeElement.closest('#helpRows');
+      data = r[0]; drawStats(r[1]); help = r[2]; if (!busy) drawHelp();
       fill($('fStatus'), data.statuses, LABEL);
       fill($('fBank'), data.applications.map(function (a) { return a.bank; }).filter(function (v, i, arr) { return v && arr.indexOf(v) === i; }));
       drawRows(); $('when').textContent = 'Updated ' + new Date().toLocaleTimeString();
@@ -122,6 +159,7 @@ td input { width: 170px } .note { color: var(--muted); font-size: .9rem }
       setInterval(function () { load().catch(function () {}); }, 8000);
     }, function () { $('gateMsg').textContent = 'That key was not accepted.'; });
   }
+  $('fWho').addEventListener('change', drawHelp); $('fHelp').addEventListener('change', drawHelp);
   $('enter').addEventListener('click', open); $('key').addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
   $('refresh').addEventListener('click', load); $('fStatus').addEventListener('change', drawRows); $('fBank').addEventListener('change', drawRows);
   try { var k = sessionStorage.getItem('onedoor-staff'); if (k) { $('key').value = k; open(); } } catch (e) {}

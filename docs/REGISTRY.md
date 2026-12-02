@@ -75,3 +75,7 @@ Staff calls need the key in an `x-staff-key` header or a `?key=` parameter.
 - The application ID is the only thing protecting an application. Anyone who has the ID can open and change it. A real service needs a second check, such as a code sent to the person's phone.
 - There is one shared staff key, not staff accounts.
 - It has no rate limiting and no encryption of the database file. Put it behind HTTPS and review it against the data protection law that applies before using it with real applicants.
+
+## Requests for a person
+
+When someone taps "Ask this bank to call me" or asks for a helper, the request is saved with who it is for (`recipient`), how the person wants to be contacted (`contact_pref`: call, whatsapp or text) and a status (open, contacted, done). On the team view (`/staff`), "Viewing as" shows one bank's or helper's inbox: only the requests sent to them. Everyone uses the same staff key for now; separate sign-ins per bank are not built yet.

@@ -189,7 +189,7 @@
     (country.helpers || []).forEach(function (h) {
       var row = el('div', 'res'); row.append(el('p', 'for', h.who), el('p', 'note', h.what));
       var bt = el('button', 'ghost', t('people.ask')); bt.type = 'button';
-      bt.addEventListener('click', function () { $('hMsg').value = t('people.msg', { who: h.who }); $('personCard').scrollIntoView({ block: 'start' }); $('hName').focus(); });
+      bt.addEventListener('click', function () { helpTo = h.who; $('hMsg').value = t('people.msg', { who: h.who }); $('personCard').scrollIntoView({ block: 'start' }); $('hName').focus(); });
       row.append(bt); pl.append(row);
     });
     // Banks and what each is a named lender for, worked out from the products in the country file.
@@ -198,7 +198,7 @@
       if (k === 'none' || k === 'otherbank') return;
       var names = country.products.filter(function (p) { return (p.lenders || []).indexOf(k) >= 0; }).map(function (p) { return p.name; });
       var row = el('div', 'res'); row.append(el('p', 'for', country.lenders[k]), el('p', 'note', names.length ? t('banks.named') + ' ' + names.join(', ') : t('banks.generic')), el('p', 'note', t('banks.rep')));
-      if (true) { var bt = el('button', 'ghost', t('banks.ask')); bt.type = 'button'; bt.addEventListener('click', function () { $('hMsg').value = t('banks.msg', { bank: country.lenders[k] }); $('personCard').scrollIntoView({ block: 'start' }); $('hName').focus(); }); row.append(bt); }
+      if (true) { var bt = el('button', 'ghost', t('banks.ask')); bt.type = 'button'; bt.addEventListener('click', function () { helpTo = country.lenders[k]; $('hMsg').value = t('banks.msg', { bank: country.lenders[k] }); $('personCard').scrollIntoView({ block: 'start' }); $('hName').focus(); }); row.append(bt); }
       bl.append(row);
     });
     var rb = $('resources'), hb = $('homeResources'); rb.textContent = ''; hb.textContent = '';
@@ -209,6 +209,7 @@
     });
   }
 
+  var helpTo = '';   // the bank or helper the next call-back request is addressed to
   function card(m, open) {
     var d = el('details', 'match' + (open ? ' top' : '')); d.open = !!open;
     var s = el('summary'); s.setAttribute('data-show', t('card.show')); s.setAttribute('data-hide', t('card.hide'));
@@ -484,8 +485,8 @@
         document.body.append(w); w.click(); w.remove(); st.textContent = t('person.waDone'); return;
       }
       $('hBtn').disabled = true;
-      fetch(API + '/help', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, phone: phone, message: ($('hMsg').value.trim() + ' ' + how).trim(), language: lang, applicationId: appId }) })
-        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); st.textContent = t('person.done'); $('hMsg').value = ''; }, function () { st.textContent = t('save.failed'); })
+      fetch(API + '/help', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, phone: phone, message: $('hMsg').value.trim(), to: $('hMsg').value.trim() ? helpTo : '', how: $('hHow').value || 'call', language: lang, applicationId: appId }) })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); st.textContent = t('person.done'); $('hMsg').value = ''; helpTo = ''; }, function () { st.textContent = t('save.failed'); })
         .catch(function () { st.textContent = t('save.failed'); })
         .then(function () { $('hBtn').disabled = false; });
     });
