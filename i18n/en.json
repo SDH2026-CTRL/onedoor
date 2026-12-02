@@ -231,5 +231,9 @@
   "join.button": "Sign up and start",
   "join.skip": "Look around first",
   "join.song": "Play a song of hope",
-  "join.songStop": "Stop the song"
+  "join.songStop": "Stop the song",
+  "chat.title": "Ask OneDoor",
+  "chat.label": "Your question",
+  "chat.placeholder": "For example: I lost my TRN card",
+  "chat.ask": "Ask"
 }

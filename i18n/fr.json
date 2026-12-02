@@ -231,5 +231,9 @@
   "join.button": "M'inscrire et commencer",
   "join.skip": "Regarder d'abord",
   "join.song": "Jouer une chanson d'espoir",
-  "join.songStop": "Arrêter la chanson"
+  "join.songStop": "Arrêter la chanson",
+  "chat.title": "Demandez à OneDoor",
+  "chat.label": "Votre question",
+  "chat.placeholder": "Par exemple : j'ai perdu ma carte TRN",
+  "chat.ask": "Demander"
 }

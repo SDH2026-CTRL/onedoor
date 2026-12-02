@@ -1060,5 +1060,58 @@
       "how": "Ask at your parish office about relief for individuals.",
       "url": "https://www.mlss.gov.jm/"
     }
-  ]
+  ],
+  "faq": [
+    {
+      "q": "Does this cost anything?",
+      "match": "cost|fee|free|charge|\\bpin\\b|password|scam",
+      "a": "OneDoor is free. We never charge a fee and never ask for your PIN or password. Anyone who asks you for either is not us."
+    },
+    {
+      "q": "I lost my papers",
+      "match": "lost|papers?|\\btrn\\b|\\bid\\b|registration|certificate|vouch",
+      "a": "Lost papers do not stop you. Two people who know you, such as a Justice of the Peace or your pastor, can vouch for you: add them on the \"Lost your papers\" screen. Replace a TRN card at any Tax Administration Jamaica office, and business registration at the Companies Office of Jamaica."
+    },
+    {
+      "q": "I have no collateral",
+      "match": "collateral|guarantee|land title|title|pledge|security",
+      "a": "You can still borrow. DBJ's loan guarantee stands behind 80% of your loan, or 90% for small loans, when you do not have enough to pledge. Ask your lender for it together with the loan. The fee is 2% a year plus GCT."
+    },
+    {
+      "q": "Are there grants?",
+      "match": "grant|free money|don'?t (have to )?repay|not repay",
+      "a": "The Ministry's hurricane grant closed on 16 November 2026, so ask whether a new round is planned. In St. Elizabeth, ask BREDS Treasure Beach Foundation about Together We Rise grants. The News tab lists the others with their dates."
+    },
+    {
+      "q": "I want to start a business",
+      "match": "start(ing)? (a |my )?business|new business|register (a |my )?business|clean.?up",
+      "a": "The Jamaica Business Development Corporation (JBDC) helps you register and plan a new business. For money, DBJ's guarantee has a start-up level: 80% cover on loans, up to J$5 million."
+    },
+    {
+      "q": "I do not have a business",
+      "match": "no business|not a business|myself|my family|individual|house|home|food",
+      "a": "Help for individuals is the next stage of OneDoor. For relief for you and your family now, ask at your parish office of the Ministry of Labour and Social Security."
+    },
+    {
+      "q": "How do I save my application?",
+      "match": "save|application id|track|status|come back|edit|change",
+      "a": "On the last screen, tap \"Save my application\". You get an application ID such as OD-7K3M-9QTX. Keep it: enter it under \"Open a saved application\" to come back and change your answers."
+    },
+    {
+      "q": "What loan can I get?",
+      "match": "loan|borrow|interest|\\bm5\\b|orbit|how much|money",
+      "a": "For businesses hit by Hurricane Melissa, DBJ's M5 Business Recovery Programme lends up to J$50 million at about 8% fixed, for up to 10 years. Tell your story on the Find money tab and we will show which loans fit you."
+    },
+    {
+      "q": "Where do I go?",
+      "match": "where|which bank|lender|branch|go to|apply",
+      "a": "DBJ does not lend to you directly. You apply at a bank or credit union. For the M5 recovery loan the named lenders are JN Bank, First Global Bank, Sagicor Bank, EXIM Bank and JMMB Bank. If you bank with one of them, start there."
+    },
+    {
+      "q": "I cannot read well",
+      "match": "read|listen|speak|voice|language|hear|blind",
+      "a": "Tap \"Speak instead of typing\" to tell your story aloud, and \"Listen\" to hear your plan read to you. You can also switch to Spanish, French or Kreyòl at the top."
+    }
+  ],
+  "faqFallback": "I am not sure about that one. Try the Find money tab and tell your story, or call the Ministry on (658) 207-6791 for grants. A person at your bank or JBDC can also help."
 }

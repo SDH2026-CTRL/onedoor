@@ -231,5 +231,9 @@
   "join.button": "Enskri epi kòmanse",
   "join.skip": "Gade anvan",
   "join.song": "Jwe yon chante espwa",
-  "join.songStop": "Sispann chante a"
+  "join.songStop": "Sispann chante a",
+  "chat.title": "Mande OneDoor",
+  "chat.label": "Kesyon ou",
+  "chat.placeholder": "Pa egzanp: mwen pèdi kat TRN mwen",
+  "chat.ask": "Mande"
 }

@@ -356,13 +356,30 @@
     setTimeout(function () { if (song === ctx) { try { ctx.close(); } catch (e) {} song = null; setSongLabel(); } }, (tune.length * beat + 1.2) * 1000);
   }
 
+  // ---- Chat helper: answers from the country file; Claude words the answer when it is available -------
+  function bubble(cls, text) { var b = el('div', 'bubble ' + cls, text); $('chatLog').append(b); return b; }
+  function askChat(q) {
+    q = String(q || $('chatQ').value).trim(); if (!q) { $('chatQ').focus(); return; }
+    $('chatQ').value = ''; bubble('me', q);
+    var local = E.answerQuestion(country, q), b = bubble('bot', local);
+    if (!sample) return;
+    var facts = (country.faq || []).map(function (f) { return '- ' + f.a; }).join('\n');
+    sample('You are the OneDoor helper for small business owners in ' + country.country + ' after ' + country.event + '. Answer the question in at most three short, plain sentences' + (lang === 'en' ? '' : ', in the language with code ' + lang) + '. Use only these facts and do not invent programmes, amounts, dates or phone numbers. If the facts do not cover it, say you are not sure and suggest asking their bank.\n\nFacts:\n' + facts + '\n\nQuestion: ' + q.slice(0, 500), { modelTier: 'quick', cache: false })
+      .then(function (r) { if (r && r.text) b.textContent = r.text; }, function (e) { if (e && /not_granted|sampling_disabled|not_declared|capability_disabled/.test(e.code || '')) sample = null; });
+  }
+  function buildChat() {
+    var box = $('chatChips'); box.textContent = '';
+    (country.faq || []).slice(0, 5).forEach(function (f) { var c = el('button', 'chip', f.q); c.type = 'button'; c.addEventListener('click', function () { askChat(f.q); }); box.append(c); });
+    $('chatQ').placeholder = t('chat.placeholder');
+  }
+
   // ---- Start ------------------------------------------------------------------------------------
   function setLang(code, first) {
     lang = LANGS[code] ? code : 'en';
     var p = lang === 'en' ? Promise.resolve(en) : getJSON('i18n/' + lang + '.json').catch(function () { return {}; });
     return p.then(function (s) {
       strings = s; if (!first) store(LANGKEY, lang);
-      $('lang').value = lang; applyStrings(); buildFields(); buildPapers(); buildExamples(); buildExtras(); render();
+      $('lang').value = lang; applyStrings(); buildFields(); buildPapers(); buildExamples(); buildExtras(); buildChat(); render();
     });
   }
 
@@ -392,6 +409,8 @@
     $('joinBtn').addEventListener('click', join);
     $('skipBtn').addEventListener('click', function () { skipJoin = true; go(0); });
     $('songBtn').addEventListener('click', toggleSong);
+    $('chatBtn').addEventListener('click', function () { askChat(); });
+    $('chatQ').addEventListener('keydown', function (e) { if (e.key === 'Enter') askChat(); });
     $('speakBtn').addEventListener('click', toggleSpeak);
     $('listenBtn').addEventListener('click', toggleListen);
     $('copyBtn').addEventListener('click', function () {

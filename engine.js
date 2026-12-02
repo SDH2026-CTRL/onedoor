@@ -288,10 +288,17 @@
       '\n\nStory:\n' + String(story).slice(0, 4000);
   }
 
+  // The chat helper: answers come from the country file's FAQ, so every country writes its own.
+  function answerQuestion(country, q) {
+    var s = String(q || '').toLowerCase(), list = country.faq || [];
+    for (var i = 0; i < list.length; i++) if (new RegExp(list[i].match).test(s)) return list[i].a;
+    return country.faqFallback || '';
+  }
+
   var api = {
     SECTORS: SECTORS, NEEDS: NEEDS, test: test, matchProducts: matchProducts, matchGrants: matchGrants, lenderAdvice: lenderAdvice,
     nextStep: nextStep, bankScript: bankScript, documents: documents, replaceTips: replaceTips, grantStatus: grantStatus,
-    planText: planText, spokenPlan: spokenPlan, applicationDocument: applicationDocument, exportApplication: exportApplication, fields: fields, validAnswers: validAnswers,
+    answerQuestion: answerQuestion, planText: planText, spokenPlan: spokenPlan, applicationDocument: applicationDocument, exportApplication: exportApplication, fields: fields, validAnswers: validAnswers,
     readStory: readStory, claudePrompt: claudePrompt, money: money, wholeMoney: wholeMoney
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.OneDoor = api;

@@ -142,6 +142,9 @@ details.boxed[open] { padding-bottom: 16px }
 @keyframes od-rise { from { transform: translateY(46px) } to { transform: translateY(0) } }
 @keyframes od-arrive { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: translateY(0) } }
 @keyframes od-open { from { transform: scaleX(1) } to { transform: scaleX(.18) } }
+.bubble { border-radius: 14px; padding: 10px 14px; max-width: 92%; overflow-wrap: anywhere }
+.bubble.me { align-self: flex-end; background: var(--hero-bg); color: var(--hero-ink) }
+.bubble.bot { align-self: flex-start; background: var(--tint); color: var(--ink) }
 .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px }
 .tabs button { background: transparent; color: var(--hero-ink); border-color: var(--hero-ink); border-radius: 999px; min-height: 44px; padding: 8px 6px; font-size: .95rem }
 .tabs button[aria-pressed="true"] { background: var(--bg); color: var(--ink); border-color: var(--bg) }
@@ -349,6 +352,13 @@ details.boxed[open] { padding-bottom: 16px }
     <section>
       <h2 data-t="help.title"></h2>
       <p class="note" data-t="help.note"></p>
+      <div class="card" id="chatCard">
+        <h3 data-t="chat.title"></h3>
+        <div class="stack" id="chatLog" role="log" aria-live="polite"></div>
+        <label for="chatQ"><span data-t="chat.label"></span><input type="text" id="chatQ" autocomplete="off"></label>
+        <button class="primary wide" id="chatBtn" type="button" data-t="chat.ask"></button>
+        <div class="row" id="chatChips"></div>
+      </div>
       <div class="stack" id="resources"></div>
       <footer>
         <p><strong data-t="foot.fee"></strong></p>
