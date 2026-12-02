@@ -1133,8 +1133,8 @@
   "bankAsk": "At any of these banks, ask for the business banker who handles DBJ loans. Each bank can name its own OneDoor representative here.",
   "helpers": [
     {
-      "who": "A OneDoor community helper",
-      "what": "Sits with you and fills it in with you, on their phone. Good if you have no data or find reading hard."
+      "who": "A community hub helper",
+      "what": "A helper at a OneDoor community hub, with a working connection, who sits with you and fills it in with you. Good if you have no data or find reading hard."
     },
     {
       "who": "A Justice of the Peace",
