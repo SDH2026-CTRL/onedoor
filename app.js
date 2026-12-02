@@ -433,6 +433,7 @@
     $('look').addEventListener('change', function () { setLook($('look').value, true); });
     $('tileStart').addEventListener('click', function () { setTab('find'); go(step, true); });
     $('tileNews').addEventListener('click', function () { setTab('news'); });
+    $('tileSpeak').addEventListener('click', function () { skipJoin = true; setTab('find'); go(steps().indexOf('st1')); if (!listening) toggleSpeak(); });
     $('tileHelp').addEventListener('click', function () { setTab('help'); });
     $('tileOpen').addEventListener('click', function () { skipJoin = true; setTab('find'); go(steps().indexOf('st1')); var d = document.querySelector('#st1 details.more'); d.open = true; $('openId').focus(); $('openId').scrollIntoView({ block: 'center' }); });
     $('clearBtn').addEventListener('click', function () { resetPerson(); render(); story.focus(); });
@@ -469,7 +470,7 @@
   function capabilities() {
     $('listenBtn').hidden = !synth;
     $('openBox').hidden = $('tileOpen').hidden = !API;
-    $('speakBtn').hidden = !SR;
+    $('speakBtn').hidden = $('tileSpeak').hidden = !SR;
     $('saveBtn').hidden = $('fileBtn').hidden = $('pdfBtn').hidden = inClaude;   // a page inside Claude can only save through the downloads capability
     if (!inClaude) return;
     var use = function (n) { return window.claude.use(n).catch(function () { return null; }); };
@@ -477,7 +478,7 @@
     use('tts').then(function (x) { if (x) { tts = x; $('listenBtn').hidden = false; } });
     use('downloads').then(function (d) { if (d) { dl = d; $('saveBtn').hidden = $('fileBtn').hidden = $('pdfBtn').hidden = false; } });
     use('dictation').then(function (d) {
-      if (!d) return; dict = d; $('speakBtn').hidden = false;
+      if (!d) return; dict = d; $('speakBtn').hidden = $('tileSpeak').hidden = false;
       d.onFinal(function (e) { addWords(e.text); });
       d.onState(function (e) { var was = listening; setListening(e.state === 'listening'); if (was && !listening) render(); });
     });

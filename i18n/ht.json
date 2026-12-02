@@ -238,5 +238,9 @@
   "chat.ask": "Mande",
   "sound.mute": "Koupe son",
   "sound.play": "Jwe chante a",
-  "tab.home": "Akèy"
+  "tab.home": "Akèy",
+  "tile.speak": "Pale istwa ou",
+  "tile.speakNote": "Sèvi ak vwa ou, san ekri",
+  "tile.call": "Liy telefòn",
+  "tile.callNote": "Byento: rakonte istwa ou nan telefòn. Poko gen nimewo."
 }

@@ -238,5 +238,9 @@
   "chat.ask": "Preguntar",
   "sound.mute": "Silenciar",
   "sound.play": "Tocar canción",
-  "tab.home": "Inicio"
+  "tab.home": "Inicio",
+  "tile.speak": "Cuente su historia hablando",
+  "tile.speakNote": "Use su voz, sin escribir",
+  "tile.call": "Línea telefónica",
+  "tile.callNote": "Próximamente: cuente su historia por teléfono. Aún no hay número."
 }

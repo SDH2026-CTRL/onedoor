@@ -129,6 +129,7 @@ details.boxed[open] { padding-bottom: 16px }
 .tile { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px; min-height: 88px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; text-align: left }
 .tile b { font-family: var(--display); font-size: 1.05rem }
 .tile span { font-weight: 400; font-size: .9rem; color: var(--muted) }
+.tile.soon { border-style: dashed; background: transparent }
 .tile:first-child { background: var(--gold); border-color: var(--gold); color: #2a1205 }
 .tile:first-child span { color: #2a1205 }
 .hope { border-radius: 20px; overflow: hidden; border: 1.5px solid var(--line); line-height: 0 }
@@ -204,7 +205,9 @@ details.boxed[open] { padding-bottom: 16px }
           <button type="button" class="tile" id="tileStart"><b data-t="tile.start"></b><span data-t="tile.startNote"></span></button>
           <button type="button" class="tile" id="tileNews"><b data-t="tab.news"></b><span data-t="tile.newsNote"></span></button>
           <button type="button" class="tile" id="tileHelp"><b data-t="tab.help"></b><span data-t="tile.helpNote"></span></button>
+          <button type="button" class="tile" id="tileSpeak" hidden><b data-t="tile.speak"></b><span data-t="tile.speakNote"></span></button>
           <button type="button" class="tile" id="tileOpen" hidden><b data-t="open.title"></b><span data-t="tile.openNote"></span></button>
+          <div class="tile soon" id="tileCall"><b data-t="tile.call"></b><span data-t="tile.callNote"></span></div>
         </div>
       <button class="ghost wide" id="songBtn" type="button"></button>
     </section>
