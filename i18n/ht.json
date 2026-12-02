@@ -255,5 +255,10 @@
   "banks.generic": "Yon bank pou mande sou pwogram DBJ yo.",
   "banks.rep": "Reprezantan OneDoor: egzanp pou demonstrasyon. Bank lan ap nome youn.",
   "banks.ask": "Mande bank sa a rele m",
-  "banks.msg": "Tanpri fè yon reprezantan {bank} rele m."
+  "banks.msg": "Tanpri fè yon reprezantan {bank} rele m.",
+  "people.title": "Moun ki ka ede ou",
+  "people.ask": "Mande èd sa a",
+  "people.msg": "Tanpri mete m an kontak ak: {who}.",
+  "person.whatsapp": "Voye demann mwen sou WhatsApp",
+  "person.waDone": "WhatsApp louvri. Chwazi ki moun pou voye l."
 }

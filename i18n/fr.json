@@ -255,5 +255,10 @@
   "banks.generic": "Un prêteur à qui demander les programmes de DBJ.",
   "banks.rep": "Représentant OneDoor : exemple de démonstration. La banque en nommera un.",
   "banks.ask": "Demander à cette banque de m'appeler",
-  "banks.msg": "Merci de demander à un représentant de {bank} de m'appeler."
+  "banks.msg": "Merci de demander à un représentant de {bank} de m'appeler.",
+  "people.title": "Les personnes qui peuvent vous aider",
+  "people.ask": "Demander cette aide",
+  "people.msg": "Merci de me mettre en contact avec : {who}.",
+  "person.whatsapp": "Envoyer ma demande par WhatsApp",
+  "person.waDone": "WhatsApp est ouvert. Choisissez à qui l'envoyer."
 }

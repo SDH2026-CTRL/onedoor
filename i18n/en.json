@@ -255,5 +255,10 @@
   "banks.generic": "A lender to ask about DBJ programmes.",
   "banks.rep": "OneDoor representative: demo placeholder. The bank will name one.",
   "banks.ask": "Ask this bank to call me",
-  "banks.msg": "Please have a representative from {bank} call me."
+  "banks.msg": "Please have a representative from {bank} call me.",
+  "people.title": "People who can help you",
+  "people.ask": "Ask for this help",
+  "people.msg": "Please connect me with: {who}.",
+  "person.whatsapp": "Send my request on WhatsApp",
+  "person.waDone": "WhatsApp opened. Choose who to send it to."
 }

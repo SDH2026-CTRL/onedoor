@@ -177,14 +177,21 @@
       var nums = el('p'); L.numbers.forEach(function (n) { var a = el('a', null, n[0]); a.href = 'tel:' + n[1]; nums.append(a); }); row.append(nums); cl.append(row);
     });
     if (country.callNote) cl.append(el('p', 'note', country.callNote));
-    $('personForm').hidden = !API;
+    $('personForm').hidden = false; $('hBtn').textContent = API ? t('person.button') : t('person.whatsapp');
+    var pl = $('peopleList'); pl.textContent = '';
+    (country.helpers || []).forEach(function (h) {
+      var row = el('div', 'res'); row.append(el('p', 'for', h.who), el('p', 'note', h.what));
+      var bt = el('button', 'ghost', t('people.ask')); bt.type = 'button';
+      bt.addEventListener('click', function () { $('hMsg').value = t('people.msg', { who: h.who }); $('personCard').scrollIntoView({ block: 'start' }); $('hName').focus(); });
+      row.append(bt); pl.append(row);
+    });
     // Banks and what each is a named lender for, worked out from the products in the country file.
     var bl = $('bankList'); bl.textContent = ''; $('bankNote').textContent = country.bankAsk || '';
     Object.keys(country.lenders).forEach(function (k) {
       if (k === 'none' || k === 'otherbank') return;
       var names = country.products.filter(function (p) { return (p.lenders || []).indexOf(k) >= 0; }).map(function (p) { return p.name; });
       var row = el('div', 'res'); row.append(el('p', 'for', country.lenders[k]), el('p', 'note', names.length ? t('banks.named') + ' ' + names.join(', ') : t('banks.generic')), el('p', 'note', t('banks.rep')));
-      if (API) { var bt = el('button', 'ghost', t('banks.ask')); bt.type = 'button'; bt.addEventListener('click', function () { $('hMsg').value = t('banks.msg', { bank: country.lenders[k] }); $('personCard').scrollIntoView({ block: 'start' }); $('hName').focus(); }); row.append(bt); }
+      if (true) { var bt = el('button', 'ghost', t('banks.ask')); bt.type = 'button'; bt.addEventListener('click', function () { $('hMsg').value = t('banks.msg', { bank: country.lenders[k] }); $('personCard').scrollIntoView({ block: 'start' }); $('hName').focus(); }); row.append(bt); }
       bl.append(row);
     });
     var rb = $('resources'), hb = $('homeResources'); rb.textContent = ''; hb.textContent = '';
@@ -464,6 +471,10 @@
     $('hBtn').addEventListener('click', function () {
       var name = $('hName').value.trim(), phone = $('hPhone').value.trim(), st = $('hStatus');
       if (!name || phone.replace(/\D/g, '').length < 7) { st.textContent = t('save.needContact'); return; }
+      if (!API) {   // the public site has no server, so the request goes out through the person's own WhatsApp
+        var w = el('a'); w.href = 'https://wa.me/?text=' + encodeURIComponent(t('appName') + ': ' + ($('hMsg').value.trim() || t('person.title')) + ' - ' + name + ', ' + phone); w.target = '_blank'; w.rel = 'noopener';
+        document.body.append(w); w.click(); w.remove(); st.textContent = t('person.waDone'); return;
+      }
       $('hBtn').disabled = true;
       fetch(API + '/help', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, phone: phone, message: $('hMsg').value.trim(), language: lang, applicationId: appId }) })
         .then(function (r) { if (!r.ok) throw new Error(String(r.status)); st.textContent = t('person.done'); $('hMsg').value = ''; }, function () { st.textContent = t('save.failed'); })

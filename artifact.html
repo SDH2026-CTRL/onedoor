@@ -361,7 +361,7 @@ details.boxed[open] { padding-bottom: 16px }
           <label for="hName"><span data-t="save.name"></span><input type="text" id="hName" autocomplete="name"></label>
           <label for="hPhone"><span data-t="save.phone"></span><input type="text" id="hPhone" inputmode="tel" autocomplete="tel"></label>
           <label for="hMsg"><span data-t="person.what"></span><input type="text" id="hMsg" maxlength="300" autocomplete="off"></label>
-          <button class="primary wide" id="hBtn" type="button" data-t="person.button"></button>
+          <button class="primary wide" id="hBtn" type="button"></button>
           <p class="idline" id="hStatus" role="status"></p>
         </div>
       </div>
@@ -369,6 +369,10 @@ details.boxed[open] { padding-bottom: 16px }
         <h3 data-t="banks.title"></h3>
         <p class="note" id="bankNote"></p>
         <div class="stack" id="bankList"></div>
+      </div>
+      <div class="card" id="peopleCard">
+        <h3 data-t="people.title"></h3>
+        <div class="stack" id="peopleList"></div>
       </div>
       <div class="card" id="chatCard">
         <h3 data-t="chat.title"></h3>

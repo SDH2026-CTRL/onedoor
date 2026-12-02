@@ -1130,5 +1130,31 @@
     }
   ],
   "callNote": "OneDoor's own call-in line is coming next. Until then, this line is answered by people at the Ministry. Your own bank's branch can also help.",
-  "bankAsk": "At any of these banks, ask for the business banker who handles DBJ loans. Each bank can name its own OneDoor representative here."
+  "bankAsk": "At any of these banks, ask for the business banker who handles DBJ loans. Each bank can name its own OneDoor representative here.",
+  "helpers": [
+    {
+      "who": "A OneDoor community helper",
+      "what": "Sits with you and fills it in with you, on their phone. Good if you have no data or find reading hard."
+    },
+    {
+      "who": "A Justice of the Peace",
+      "what": "Can confirm who you are and vouch for you when your papers are lost."
+    },
+    {
+      "who": "Your pastor or church leader",
+      "what": "Can vouch that you were running your business before the hurricane."
+    },
+    {
+      "who": "A business banker at your bank",
+      "what": "Takes your loan application and knows the DBJ programmes."
+    },
+    {
+      "who": "A JBDC business adviser",
+      "what": "Helps you register your business and write a recovery plan."
+    },
+    {
+      "who": "A RADA or fisheries officer",
+      "what": "For farmers and fishers: knows which support lists you are on."
+    }
+  ]
 }
