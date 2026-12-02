@@ -163,11 +163,11 @@
     });
     var nl = $('newsLinks'); nl.textContent = '';
     (country.newsLinks || []).forEach(function (x, i) { var a = el('a', null, x[0]); a.href = x[1]; a.target = '_blank'; a.rel = 'noopener'; if (i) nl.append(' · '); nl.append(a); });
-    var rb = $('resources'); rb.textContent = '';
+    var rb = $('resources'), hb = $('homeResources'); rb.textContent = ''; hb.textContent = '';
     (country.resources || []).forEach(function (r) {
       var c = el('article', 'card res'); c.append(el('p', 'for', r['for']), el('p', null, r.name), el('p', 'note', r.how));
       if (r.url) { var p = el('p'), a = el('a', null, r.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; p.append(a); c.append(p); }
-      rb.append(c);
+      rb.append(c); hb.append(c.cloneNode(true));
     });
   }
 
