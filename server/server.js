@@ -114,8 +114,8 @@ function applicationPdf(row) {
 }
 
 // ---- HTTP ---------------------------------------------------------------------------------------
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json' };
-const STATIC = /^\/(index\.html|app\.js|engine\.js|pdf\.js|sw\.js|manifest\.webmanifest|i18n\/[a-z]{2}\.json|countries\/[a-z0-9-]+\.json)$/;
+const TYPES = { '.jpg': 'image/jpeg', '.m4a': 'audio/mp4', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json' };
+const STATIC = /^\/(index\.html|app\.js|engine\.js|pdf\.js|sw\.js|manifest\.webmanifest|i18n\/[a-z]{2}\.json|assets\/[a-z0-9-]+\.(jpg|m4a)|countries\/[a-z0-9-]+\.json)$/;
 function send(res, code, body, type) {
   const h = { 'Content-Type': type || 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
   if (ALLOW_ORIGIN) { h['Access-Control-Allow-Origin'] = ALLOW_ORIGIN; h['Access-Control-Allow-Headers'] = 'content-type, x-staff-key'; h['Access-Control-Allow-Methods'] = 'GET, POST, PUT, PATCH, OPTIONS'; }

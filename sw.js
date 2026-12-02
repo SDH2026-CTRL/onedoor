@@ -1,7 +1,7 @@
 /* Offline support for a weak signal: try the network first, fall back to the last copy we saved.
    The country file is saved the first time it loads, so no country is named here. */
 var CACHE = 'onedoor-v1';
-var SHELL = ['./', 'index.html', 'config.js', 'engine.js', 'pdf.js', 'app.js', 'i18n/en.json', 'i18n/es.json', 'i18n/fr.json', 'i18n/ht.json'];
+var SHELL = ['./', 'index.html', 'config.js', 'engine.js', 'pdf.js', 'app.js', 'assets/family.jpg', 'i18n/en.json', 'i18n/es.json', 'i18n/fr.json', 'i18n/ht.json'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {

@@ -336,9 +336,19 @@
     go(0);
   }
   // A short original tune, made on the phone itself so there is no sound file to download.
-  var song = null;
-  function setSongLabel() { $('songBtn').textContent = song ? t('join.songStop') : t('join.song'); }
+  var song = null, player = null;
+  function setSongLabel() { $('songBtn').textContent = (song || player) ? t('join.songStop') : t('join.song'); }
+  // The team's own recording is fetched only when someone taps the button; the built-in tune is the fallback.
   function toggleSong() {
+    if (player) { player.pause(); player = null; setSongLabel(); return; }
+    if (song) { synthSong(); return; }
+    var a = new Audio('assets/song.m4a'); player = a; setSongLabel();
+    var fail = function () { if (player === a) { player = null; synthSong(); } };
+    a.addEventListener('ended', function () { if (player === a) { player = null; setSongLabel(); } });
+    a.addEventListener('error', fail);
+    var p = a.play(); if (p && p.catch) p.catch(fail);
+  }
+  function synthSong() {
     if (song) { try { song.close(); } catch (e) {} song = null; setSongLabel(); return; }
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     var ctx = new AC(), t0 = ctx.currentTime + 0.05, beat = 0.42;
