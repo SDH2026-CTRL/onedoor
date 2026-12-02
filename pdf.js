@@ -52,9 +52,9 @@
   }
 
   function make(blocks) {
-    var pages = [[]], y = H - M;
+    var pages = [[]], links = [[]], y = H - M;
     function page() { return pages[pages.length - 1]; }
-    function need(h) { if (y - h < M) { pages.push([]); y = H - M; } }
+    function need(h) { if (y - h < M) { pages.push([]); links.push([]); y = H - M; } }
     blocks.forEach(function (b) {
       if (b.style === 'gap') { y -= 8; return; }
       if (b.style === 'logo') {
@@ -72,7 +72,12 @@
       wrap(b.text, s.size, s.bold).forEach(function (line) {
         need(lh);
         y -= lh;
-        page().push((s.grey ? '0.38 g' : '0.06 0.15 0.11 rg') + ' BT /' + (s.bold ? 'F2' : 'F1') + ' ' + s.size + ' Tf ' + M + ' ' + y.toFixed(1) + ' Td (' + bytes(line) + ') Tj ET');
+        if (b.link) {   // a clickable web address: coloured, underlined, with a link area over the line
+          var lw = Math.min(MAXW, width(line, s.size, s.bold));
+          page().push('0.043 0.447 0.522 rg ' + M + ' ' + (y - 1.6).toFixed(1) + ' ' + lw.toFixed(1) + ' 0.6 re f');
+          links[links.length - 1].push('<< /Type /Annot /Subtype /Link /Rect [' + M + ' ' + (y - 3).toFixed(1) + ' ' + (M + lw).toFixed(1) + ' ' + (y + s.size).toFixed(1) + '] /Border [0 0 0] /A << /S /URI /URI (' + bytes(b.link) + ') >> >>');
+        }
+        page().push((b.link ? '0.043 0.447 0.522 rg' : s.grey ? '0.38 g' : '0.06 0.15 0.11 rg') + ' BT /' + (s.bold ? 'F2' : 'F1') + ' ' + s.size + ' Tf ' + M + ' ' + y.toFixed(1) + ' Td (' + bytes(line) + ') Tj ET');
       });
       y -= s.after;
     });
@@ -85,9 +90,11 @@
     pages.forEach(function (ops, i) {
       var foot = '0.38 g BT /F1 8 Tf ' + M + ' 26 Td (' + bytes('OneDoor  -  page ' + (i + 1) + ' of ' + pages.length) + ') Tj ET';
       var stream = ops.concat([foot]).join('\n');
-      var pageNo = objs.length + 1, contentNo = pageNo + 1;
-      objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + contentNo + ' 0 R >>');
+      var pageNo = objs.length + 1, contentNo = pageNo + 1, an = links[i] || [];
+      var annots = an.length ? ' /Annots [' + an.map(function (x, k) { return (contentNo + 1 + k) + ' 0 R'; }).join(' ') + ']' : '';
+      objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + contentNo + ' 0 R' + annots + ' >>');
       objs.push('<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream');
+      an.forEach(function (x) { objs.push(x); });
       kids.push(pageNo + ' 0 R');
     });
     objs[1] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + pages.length + ' >>';
