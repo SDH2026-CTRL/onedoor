@@ -11,6 +11,7 @@
 
   var en = {}, strings = {}, country = null, lang = 'en', FIELDS = [];
   var answers = {}, papers = {}, isExample = true, helper = false, helped = 0, step = 0, lastRead = null;
+  var appId = null, API = CFG.apiBase || '';
   var sample = null, tts = null, dict = null, dl = null, listening = false, speaking = false, rec = null;
   var story;
 
@@ -39,7 +40,7 @@
     $('lang').setAttribute('aria-label', t('lang'));
     var src = $('sources'); src.textContent = t('foot.sources') + ': ';
     country.sources.forEach(function (s, i) { var a = el('a', null, s[0]); a.href = s[1]; a.target = '_blank'; a.rel = 'noopener'; if (i) src.append(' · '); src.append(a); });
-    setSpeakLabel(); setListenLabel();
+    setSpeakLabel(); setListenLabel(); setSendLabel();
   }
 
   function buildFields() {
@@ -89,25 +90,26 @@
   function current() { return { ms: E.matchProducts(country, answers), gs: E.matchGrants(country, answers) }; }
   function saveProfile() {
     if (helper) return;
-    if (isExample) store(KEY, null); else store(KEY, JSON.stringify({ story: story.value, answers: answers, papers: papers }));
+    if (isExample) store(KEY, null); else store(KEY, JSON.stringify({ story: story.value, answers: answers, papers: papers, appId: appId }));
   }
   function loadProfile() {
     try {
       var p = JSON.parse(read(KEY) || 'null');
       if (!p || typeof p.story !== 'string') return null;
       var pp = {}; country.papers.forEach(function (x) { var v = p.papers && p.papers[x.id]; if (v === 'have' || v === 'lost' || v === 'never') pp[x.id] = v; });
-      return { story: p.story, answers: E.validAnswers(FIELDS, p.answers), papers: pp };
+      return { story: p.story, answers: E.validAnswers(FIELDS, p.answers), papers: pp, appId: typeof p.appId === 'string' ? p.appId : null };
     } catch (e) { return null; }
   }
   function resetPerson(keepSaved) {
-    story.value = ''; answers = {}; papers = {}; isExample = false; lastRead = null;
-    ['v1name', 'v1role', 'v2name', 'v2role'].forEach(function (id) { $(id).value = ''; });
+    story.value = ''; answers = {}; papers = {}; isExample = false; lastRead = null; appId = null;
+    $('consent').checked = false; $('saveStatus').textContent = '';
+    ['cName', 'cPhone', 'v1name', 'v1role', 'v2name', 'v2role'].forEach(function (id) { $(id).value = ''; });
     if (!keepSaved) store(KEY, null);
   }
   function useExample() { var ex = country.examples[0]; story.value = ex.story; answers = E.readStory(country, ex.story); lastRead = ex.story; papers = {}; isExample = true; }
   function restoreOwn() {
     var s = loadProfile();
-    if (s && s.story.trim()) { story.value = s.story; answers = s.answers; papers = s.papers; lastRead = s.story; isExample = false; } else useExample();
+    if (s && s.story.trim()) { story.value = s.story; answers = s.answers; papers = s.papers; appId = s.appId; lastRead = s.story; isExample = false; } else useExample();
   }
 
   // ---- Screens ----------------------------------------------------------------------------------
@@ -172,7 +174,7 @@
     var gb = $('grants'); gb.textContent = ''; $('grantBlock').hidden = !gs.length; gs.forEach(function (g) { gb.append(grantCard(g)); });
     $('reliefBlock').hidden = !(E.test(country.reliefWhen, answers) || answers.need === 'refinance');
     var mb = $('matches'); mb.textContent = ''; $('loanHead').hidden = !ms.length; ms.forEach(function (m, i) { mb.append(card(m, i === 0)); });
-    renderOutputs(); saveProfile(); go(step, true);
+    renderOutputs(); setSendLabel(); saveProfile(); go(step, true);
   }
 
   // ---- Reading the story --------------------------------------------------------------------------
@@ -241,6 +243,40 @@
     } catch (e) { st.textContent = t('take.notSaved'); }
   }
 
+  // ---- Saving with the bank's team: an application ID that can be opened and changed later ----------
+  function setSendLabel() { $('sendBtn').textContent = appId ? t('save.update') : t('save.button'); if (appId && !$('saveStatus').textContent) $('saveStatus').textContent = t('save.id', { id: appId }); }
+  function payload() {
+    var c = current(), x = extra();
+    var app = E.exportApplication(country, lang, story.value, answers, papers, x.vouchers, c.ms, c.gs);
+    app.voucherDetail = [['v1name', 'v1role'], ['v2name', 'v2role']].map(function (ids) { return { name: $(ids[0]).value.trim(), role: $(ids[1]).value }; });
+    return { application: app, contact: { name: $('cName').value.trim(), phone: $('cPhone').value.trim() }, consent: $('consent').checked, channel: helper ? 'helper' : 'web' };
+  }
+  function sendApplication() {
+    var st = $('saveStatus');
+    if (!$('consent').checked) { st.textContent = t('save.needConsent'); return; }
+    $('sendBtn').disabled = true;
+    fetch(API + '/applications' + (appId ? '/' + encodeURIComponent(appId) : ''), { method: appId ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload()) })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function (d) { appId = d.id; isExample = false; st.textContent = t('save.done', { id: d.id }); setSendLabel(); saveProfile(); },
+            function () { st.textContent = t('save.failed'); })
+      .then(function () { $('sendBtn').disabled = false; });
+  }
+  function openApplication() {
+    var id = $('openId').value.trim().toUpperCase(), st = $('openStatus'); if (!id) return;
+    fetch(API + '/applications/' + encodeURIComponent(id)).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(function (d) {
+      var app = d.application || {}, a = app.answers || {};
+      resetPerson(true);
+      story.value = app.story || ''; lastRead = story.value.trim();
+      answers = E.validAnswers(FIELDS, { sector: a.sector, disaster: a.disaster, need: a.need, amount: a.amountBand, sales: a.salesBand, years: a.yearsBand, collateral: a.collateral, bank: a.bank, region: a.region });
+      country.papers.forEach(function (p) { var v = app.papers && app.papers[p.id]; if (v === 'have' || v === 'lost' || v === 'never') papers[p.id] = v; });
+      (app.voucherDetail || []).slice(0, 2).forEach(function (v, i) { $('v' + (i + 1) + 'name').value = String(v.name || ''); $('v' + (i + 1) + 'role').value = String(v.role || ''); });
+      $('cName').value = (d.contact && d.contact.name) || ''; $('cPhone').value = (d.contact && d.contact.phone) || ''; $('consent').checked = true;
+      appId = d.id; isExample = false; $('saveStatus').textContent = t('save.id', { id: d.id });
+      st.textContent = t('open.loaded', { id: d.id, status: t('status.' + d.status) });
+      render(); go(1);
+    }, function () { st.textContent = t('open.notFound'); });
+  }
+
   // ---- Start ------------------------------------------------------------------------------------
   function setLang(code, first) {
     lang = LANGS[code] ? code : 'en';
@@ -265,6 +301,8 @@
     $('forgetBtn').addEventListener('click', function () { resetPerson(); useExample(); render(); });
     $('helper').addEventListener('change', function () { helper = $('helper').checked; resetPerson(true); if (!helper) restoreOwn(); render(); if (helper) story.focus(); });
     ['v1name', 'v1role', 'v2name', 'v2role'].forEach(function (id) { $(id).addEventListener('input', renderOutputs); $(id).addEventListener('change', renderOutputs); });
+    $('sendBtn').addEventListener('click', sendApplication);
+    $('openBtn').addEventListener('click', openApplication);
     $('speakBtn').addEventListener('click', toggleSpeak);
     $('listenBtn').addEventListener('click', toggleListen);
     $('copyBtn').addEventListener('click', function () {
@@ -281,6 +319,7 @@
 
   function capabilities() {
     $('listenBtn').hidden = !synth;
+    $('saveCard').hidden = $('openBox').hidden = !API;
     $('speakBtn').hidden = !SR;
     $('saveBtn').hidden = $('fileBtn').hidden = inClaude;   // a page inside Claude can only save through the downloads capability
     if (!inClaude) return;

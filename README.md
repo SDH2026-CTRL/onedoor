@@ -76,6 +76,16 @@ onedoor/
   LICENSE                 MIT
 ```
 
+## Saving applications to a database
+
+The public site keeps everything on the person's phone. To receive applications, run the registry:
+
+```
+node server/server.js
+```
+
+It serves the same app with a "Save my application" step, gives each application an ID such as `OD-7K3M-9QTX` that the person can use to open and change it later, stores applications in a local SQLite database, and gives staff a screen at `/staff` with counts, statuses, a spreadsheet export and a QR code. See `docs/REGISTRY.md`.
+
 ## Tests
 
 ```

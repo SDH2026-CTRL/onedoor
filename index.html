@@ -104,6 +104,8 @@ footer { border-top: 1px solid var(--line); padding-top: 14px; font-size: .92rem
   padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)) }
 .nav > div { max-width: 640px; margin: 0 auto; display: flex; gap: 10px }
 .nav .primary { flex: 1 }
+.idline { font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere }
+.idline:empty { display: none }
 .langsel { width: auto; min-height: 40px; padding: 6px 10px; font-size: .9rem }
 .brand .row { gap: 8px; flex-wrap: nowrap }
 details.boxed { background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 0 16px }
@@ -139,6 +141,11 @@ details.boxed[open] { padding-bottom: 16px }
     <details class="more">
       <summary data-t="s1.more"></summary>
       <div>
+        <div class="stack" id="openBox" hidden>
+          <label for="openId"><span data-t="open.title"></span><input type="text" id="openId" autocapitalize="characters" autocomplete="off" placeholder="OD-XXXX-XXXX"></label>
+          <button class="ghost wide" id="openBtn" type="button" data-t="open.button"></button>
+          <p class="note" id="openStatus" role="status"></p>
+        </div>
         <label class="check" for="helper"><input type="checkbox" id="helper"><span data-t="s1.helper"></span></label>
         <button class="ghost wide" id="clearBtn" type="button" data-t="s1.clear"></button>
       </div>
@@ -185,6 +192,17 @@ details.boxed[open] { padding-bottom: 16px }
         </div>
       </div>
     </details>
+    <div class="card" id="saveCard" hidden>
+      <h3 data-t="save.title"></h3>
+      <p class="note" data-t="save.note"></p>
+      <div class="grid">
+        <label for="cName"><span data-t="save.name"></span><input type="text" id="cName" autocomplete="name"></label>
+        <label for="cPhone"><span data-t="save.phone"></span><input type="text" id="cPhone" inputmode="tel" autocomplete="tel"></label>
+      </div>
+      <label class="check" for="consent"><input type="checkbox" id="consent"><span data-t="save.consent"></span></label>
+      <button class="primary wide" id="sendBtn" type="button"></button>
+      <p class="idline" id="saveStatus" role="status"></p>
+    </div>
     <h3 data-t="take.title"></h3>
     <div class="script">
       <p class="sub" data-t="take.say"></p>

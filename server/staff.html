@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OneDoor staff</title>
+<style>
+:root { --bg: #f5f8f4; --surface: #fff; --ink: #10261d; --muted: #4c5f56; --line: #d3ddd5; --brand: #0c6b47; --brand-ink: #fff; --tint: #e6f1ea; --warn-bg: #fdf3d3; --warn-ink: #5c4500 }
+@media (prefers-color-scheme: dark) { :root { --bg: #0d1713; --surface: #15231d; --ink: #e8f1ec; --muted: #a9bbb1; --line: #2a3d34; --brand: #3fbf8a; --brand-ink: #06231a; --tint: #1b2f27; --warn-bg: #3a2f0c; --warn-ink: #f6e2a0; color-scheme: dark } }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 20px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)) }
+.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px }
+h1 { font-size: 1.5rem; margin: 0 } h2 { font-size: 1.05rem; margin: 0 }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.spread { justify-content: space-between }
+input, select, button, textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 10px; min-height: 40px }
+button { cursor: pointer; font-weight: 600 } button.primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand) }
+a { color: var(--brand) }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px }
+.tile { background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px }
+.tile b { display: block; font-size: 1.8rem; font-variant-numeric: tabular-nums } .tile span { color: var(--muted); font-size: .85rem }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px }
+.list { background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px } .list div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; font-variant-numeric: tabular-nums } .list div span:first-child { min-width: 0; overflow-wrap: anywhere }
+.scroll { overflow-x: auto; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px }
+table { border-collapse: collapse; width: 100%; min-width: 980px } th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top } th { font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted) }
+td.id { font-family: ui-monospace, Menlo, monospace; font-weight: 600; white-space: nowrap } .muted { color: var(--muted) } .flag { background: var(--warn-bg); color: var(--warn-ink); border-radius: 999px; padding: 2px 8px; font-size: .78rem; font-weight: 600; white-space: nowrap }
+td input { width: 170px } .note { color: var(--muted); font-size: .9rem }
+#qr svg { width: 150px; height: 150px; background: #fff; padding: 8px; border-radius: 10px } pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; margin: 0; font-size: .85rem }
+[hidden] { display: none !important }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row spread"><h1>OneDoor: applications received</h1><span class="note" id="when"></span></div>
+
+  <div class="tile" id="gate">
+    <h2>Staff key</h2>
+    <p class="note">The key is printed in the window where the server was started.</p>
+    <div class="row"><input id="key" type="password" autocomplete="off" aria-label="Staff key"><button class="primary" id="enter" type="button">Open</button><span class="note" id="gateMsg" role="status"></span></div>
+  </div>
+
+  <div id="main" hidden class="wrap">
+    <div class="tiles" id="tiles"></div>
+    <div class="cols" id="groups"></div>
+
+    <div class="row spread">
+      <div class="row">
+        <label>Status <select id="fStatus"><option value="">All</option></select></label>
+        <label>Bank <select id="fBank"><option value="">All</option></select></label>
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+      <a id="export" href="#">Download all as a spreadsheet (CSV)</a>
+    </div>
+    <div class="scroll"><table><thead><tr><th>Application ID</th><th>Received</th><th>Applicant</th><th>Business</th><th>Need</th><th>Best match</th><th>Bank</th><th>Flags</th><th>Status</th><th>Staff note</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="note" id="empty" hidden>No applications yet. Scan the code below on a phone and save one.</p>
+    <pre id="detail" hidden></pre>
+
+    <div class="tile row">
+      <div id="qr"></div>
+      <div><h2>Scan to open the app</h2><p class="note" id="qrUrl"></p><p class="note">The code points at the address this page was opened from. Phones must be able to reach it.</p></div>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, key = '', data = { applications: [], statuses: [] };
+  var LABEL = { received: 'Received', review: 'Being reviewed', lender: 'Sent to lender', approved: 'Approved', declined: 'Not approved', paid: 'Money paid out' };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function api(path, opt) { opt = opt || {}; opt.headers = Object.assign({ 'x-staff-key': key, 'Content-Type': 'application/json' }, opt.headers || {}); return fetch(path, opt).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }); }
+  function tile(n, label) { var t = el('div', 'tile'); t.append(el('b', null, String(n)), el('span', null, label)); return t; }
+  function group(title, rows) { var g = el('div', 'list'); g.append(el('h2', null, title)); rows.slice(0, 8).forEach(function (r) { var d = el('div'); d.append(el('span', null, LABEL[r.k] || r.k), el('span', null, String(r.n))); g.append(d); }); return g; }
+
+  function drawStats(s) {
+    var t = $('tiles'); t.textContent = '';
+    t.append(tile(s.total, 'applications'), tile(s.noMatch, 'matched nothing'), tile(s.papersMissing, 'with papers missing'));
+    var g = $('groups'); g.textContent = '';
+    g.append(group('By status', s.byStatus), group('By parish', s.byRegion), group('By type of business', s.bySector), group('By programme', s.byProgramme), group('By channel', s.byChannel));
+  }
+  function drawRows() {
+    var fs = $('fStatus').value, fb = $('fBank').value, body = $('rows'); body.textContent = '';
+    var list = data.applications.filter(function (a) { return (!fs || a.status === fs) && (!fb || a.bank === fb); });
+    $('empty').hidden = data.applications.length > 0;
+    list.forEach(function (a) {
+      var tr = el('tr');
+      var id = el('td', 'id'); var link = el('a', null, a.id); link.href = '#'; link.addEventListener('click', function (e) { e.preventDefault(); showDetail(a.id); }); id.append(link);
+      var who = el('td'); who.append(el('div', null, a.contact_name || 'No name given'), el('div', 'muted', a.contact_phone || ''));
+      var biz = el('td'); biz.append(el('div', null, a.sector || 'not given'), el('div', 'muted', a.region || ''));
+      var need = el('td'); need.append(el('div', null, a.need || 'not given'), el('div', 'muted', a.amount_band ? 'band ' + a.amount_band + 'M' : ''));
+      var flags = el('td');
+      if (a.channel !== 'web') flags.append(el('span', 'flag', a.channel), ' ');
+      if (a.papers_missing) flags.append(el('span', 'flag', a.papers_missing + ' papers missing'), ' ');
+      if (a.collateral === 'no' || a.collateral === 'some') flags.append(el('span', 'flag', 'needs guarantee'), ' ');
+      if (!a.matches) flags.append(el('span', 'flag', 'no match'));
+      var st = el('td'), sel = el('select'); data.statuses.forEach(function (s) { var o = el('option', null, LABEL[s] || s); o.value = s; sel.append(o); }); sel.value = a.status; sel.setAttribute('aria-label', 'Status for ' + a.id);
+      sel.addEventListener('change', function () { api('/api/staff/applications/' + a.id, { method: 'PATCH', body: JSON.stringify({ status: sel.value }) }).then(load); }); st.append(sel);
+      var nt = el('td'), inp = el('input'); inp.value = a.staff_note || ''; inp.setAttribute('aria-label', 'Note for ' + a.id);
+      inp.addEventListener('change', function () { api('/api/staff/applications/' + a.id, { method: 'PATCH', body: JSON.stringify({ note: inp.value }) }); }); nt.append(inp);
+      tr.append(id, el('td', null, new Date(a.created_at).toLocaleString()), who, biz, need, el('td', null, a.top_match_name || 'none'), el('td', null, a.bank || 'not given'), flags, st, nt);
+      body.append(tr);
+    });
+  }
+  function showDetail(id) { api('/api/staff/applications/' + id).then(function (d) { $('detail').hidden = false; $('detail').textContent = JSON.stringify(d, null, 2); $('detail').scrollIntoView({ behavior: 'smooth' }); }); }
+  function fill(sel, values, labels) { var keep = sel.value; while (sel.options.length > 1) sel.remove(1); values.forEach(function (v) { var o = el('option', null, (labels && labels[v]) || v); o.value = v; sel.append(o); }); sel.value = keep; }
+  function load() {
+    return Promise.all([api('/api/staff/applications'), api('/api/staff/stats')]).then(function (r) {
+      data = r[0]; drawStats(r[1]);
+      fill($('fStatus'), data.statuses, LABEL);
+      fill($('fBank'), data.applications.map(function (a) { return a.bank; }).filter(function (v, i, arr) { return v && arr.indexOf(v) === i; }));
+      drawRows(); $('when').textContent = 'Updated ' + new Date().toLocaleTimeString();
+    });
+  }
+  function open() {
+    key = $('key').value.trim(); if (!key) return;
+    load().then(function () {
+      try { sessionStorage.setItem('onedoor-staff', key); } catch (e) {}
+      $('gate').hidden = true; $('main').hidden = false; $('export').href = '/api/staff/export.csv?key=' + encodeURIComponent(key);
+      var url = location.origin + '/'; $('qrUrl').textContent = url;
+      if (window.qrcode) { var q = qrcode(0, 'M'); q.addData(url); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
+      setInterval(function () { load().catch(function () {}); }, 8000);
+    }, function () { $('gateMsg').textContent = 'That key was not accepted.'; });
+  }
+  $('enter').addEventListener('click', open); $('key').addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
+  $('refresh').addEventListener('click', load); $('fStatus').addEventListener('change', drawRows); $('fBank').addEventListener('change', drawRows);
+  try { var k = sessionStorage.getItem('onedoor-staff'); if (k) { $('key').value = k; open(); } } catch (e) {}
+})();
+</script>
+</body>
+</html>
